@@ -1,11 +1,12 @@
 # chanu
 
-A modernized rebuild of **Chanu**, the Holo-era 4chan browser originally created by
-[grzegorznittner](https://github.com/grzegorznittner/chanu). The goal is to keep the
-original look and feel while moving the project to a current Android toolchain, a
-QUIC-capable network stack and a Glide-backed gallery.
+A modernized rebuild of **Chanu**, the Holo-era 4chan browser  
+originally created by `grzegorznittner` https://github.com/grzegorznittner/chanu.  
+The goal is to keep the original look and feel  
+while moving the project to a current Android toolchain,  
+a QUIC-capable network stack, and a Glide-backed gallery.
 
-The application id is `com.karako.chanu`; the version is read from [`version.txt`](version.txt).
+<hr/>
 
 ## Features
 
@@ -22,12 +23,16 @@ The application id is `com.karako.chanu`; the version is read from [`version.txt
 - Current 4chan JSON API (boards, catalog, threads, posting, reporting, deletion).
 - No ads, analytics or third-party tracking SDKs.
 
+<hr/>
+
 ## Requirements
 
 - JDK 17
 - Android SDK with platform **37** and build-tools **37.0.0**
 - Gradle wrapper **9.9.0** (included)
 - Android Gradle Plugin **9.5.3**
+
+<hr/>
 
 ## Build
 
@@ -50,6 +55,10 @@ keyAlias=...
 keyPassword=...
 ```
 
+(you can generate a password with `openssl rand -base64 24`, use same password for both `storePassword` and `keyPassword`)
+
+<hr/>
+
 ## Project layout
 
 | Path | Purpose |
@@ -61,11 +70,20 @@ keyPassword=...
 | `app/src/main/res/xml/preferences.xml` | Network and image-cache tuning |
 | `libs/pulltorefresh/` | Vendored pull-to-refresh library module |
 
+<hr/>
+
 ## Changes
+
+The application id is `com.karako.chanu` .  
+the version is read from [`version.txt`](version.txt).
 
 See [`changelog.txt`](changelog.txt) for the release history and the commits that make up
 the `26.11.27` modernization.
 
+<hr/>
+
 ## License
 
 See [`LICENSE`](LICENSE).
+
+
