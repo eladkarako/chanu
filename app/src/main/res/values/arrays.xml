@@ -80,5 +80,14 @@
         <item>@string/block_type_id</item>
         <item>@string/thread_activity</item>
     </string-array>
+    <string-array name="pref_network_engine_entries">
+        <item>@string/pref_network_engine_cronet</item>
+        <item>@string/pref_network_engine_okhttp</item>
+    </string-array>
+
+    <string-array name="pref_network_engine_entry_values">
+        <item>cronet</item>
+        <item>okhttp</item>
+    </string-array>
 
 </resources>

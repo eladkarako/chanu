@@ -39,7 +39,7 @@
                     android:paddingTop="0dp"
                     android:scrollbars="none" />
 
-                <com.chanapps.four.component.CaptchaView
+                <com.karako.chanu.component.CaptchaView
                     android:id="@+id/post_reply_recaptcha_webview"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />

@@ -12,7 +12,7 @@
             android:layout_height="wrap_content"
             >
 
-        <com.chanapps.four.component.LetterSpacingTextView
+        <com.karako.chanu.component.LetterSpacingTextView
                 android:id="@+id/grid_item_board_code"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -95,7 +95,7 @@
                     android:contentDescription="@string/thread_country_flag"
                     />
 
-            <com.chanapps.four.component.LetterSpacingTextView
+            <com.karako.chanu.component.LetterSpacingTextView
                     android:id="@+id/grid_item_thread_subject_header_abbr"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

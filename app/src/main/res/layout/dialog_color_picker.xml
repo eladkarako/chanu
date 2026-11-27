@@ -34,7 +34,7 @@
           android:layout_below="@+id/title"
           android:background="@color/blue_base" />
 
-    <com.chanapps.four.mColorPicker.views.ColorPickerView
+    <com.karako.chanu.mColorPicker.views.ColorPickerView
 		android:id="@+id/color_picker_view"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
 	android:layout_marginTop="10dp">
 
 	
-		<com.chanapps.four.mColorPicker.views.ColorPanelView
+		<com.karako.chanu.mColorPicker.views.ColorPanelView
 			android:id="@+id/old_color_panel"
 			android:layout_width="0px"
 			android:layout_height="match_parent"
@@ -73,7 +73,7 @@
 			android:layout_marginRight="10dp"
 		/>
 	
-		<com.chanapps.four.mColorPicker.views.ColorPanelView
+		<com.karako.chanu.mColorPicker.views.ColorPanelView
 			android:id="@+id/new_color_panel"
 			android:layout_width="0px"
 			android:layout_height="match_parent"

@@ -8,7 +8,7 @@
               android:paddingTop="6dp"
               android:paddingBottom="6dp"
               android:paddingRight="?android:attr/scrollbarSize">
-    <com.chanapps.four.component.StretchyImageView android:id="@+id/icon"
+    <com.karako.chanu.component.StretchyImageView android:id="@+id/icon"
                android:layout_width="match_parent"
                android:layout_height="wrap_content"
                android:layout_marginLeft="6dp"

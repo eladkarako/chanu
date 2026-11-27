@@ -1,4 +1,4 @@
-<resources xmlns:android="http://schemas.android.com/apk/res/com.chanapps.four.activity">
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- titles -->
     <string name="thread_activity">Thread</string>
@@ -88,6 +88,7 @@
     <string name="scroll_to_bottom_menu">Jump to bottom</string>
     <string name="new_thread_menu">New thread</string>
     <string name="board_thread_gallery_menu">Gallery</string>
+    <string name="no_images_to_display">No images to display</string>
     <string name="board_add_to_favorites_menu">Add to favorites</string>
     <string name="favorites_remove_board_menu">Remove from favorites</string>
     <string name="watch_thread_menu">Add to watchlist</string>
@@ -1447,5 +1448,41 @@ We will remove anything that remotely breaks this rule.</p>
 
     <string name="board_biz">Business &amp; Finance</string>
     <string name="board_desc_biz">Get rich or die trying</string>
+
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+
+    <!-- network and image cache tuning -->
+    <string name="pref_network_category">Network and caching</string>
+    <string name="pref_network_engine">Network engine</string>
+    <string name="pref_network_engine_summ">Cronet enables HTTP/3 (QUIC); OkHttp is used as a fallback</string>
+    <string name="pref_network_engine_cronet">Cronet (HTTP/3 + QUIC)</string>
+    <string name="pref_network_engine_okhttp">OkHttp</string>
+    <string name="pref_enable_quic">Enable QUIC</string>
+    <string name="pref_enable_quic_summ_on">HTTP/3 over QUIC is allowed when the server supports it</string>
+    <string name="pref_enable_quic_summ_off">QUIC is disabled, requests use TCP</string>
+    <string name="pref_prefer_http2">Enable HTTP/2</string>
+    <string name="pref_prefer_http2_summ_on">HTTP/2 multiplexing is allowed</string>
+    <string name="pref_prefer_http2_summ_off">HTTP/1.1 is used</string>
+    <string name="pref_enable_brotli">Enable Brotli</string>
+    <string name="pref_enable_brotli_summ_on">Compressed responses are requested with Brotli</string>
+    <string name="pref_enable_brotli_summ_off">Only gzip compression is used</string>
+    <string name="pref_api_cache_ttl">API buffer (minutes)</string>
+    <string name="pref_api_cache_ttl_summ">How long an unchanged 4chan API response is served from disk</string>
+    <string name="pref_api_cache_size">API cache size (MB)</string>
+    <string name="pref_api_cache_size_summ">Maximum disk space for buffered API responses</string>
+    <string name="pref_http_cache_size">HTTP cache size (MB)</string>
+    <string name="pref_http_cache_size_summ">Maximum disk space for the HTTP cache</string>
+    <string name="pref_glide_disk_cache">Image disk cache (MB)</string>
+    <string name="pref_glide_disk_cache_summ">Maximum disk space for downloaded images</string>
+    <string name="pref_glide_memory_percent">Image memory cache (% of heap)</string>
+    <string name="pref_glide_memory_percent_summ">Percentage of the app heap used for decoded bitmaps</string>
+    <string name="pref_read_timeout">Read timeout (seconds)</string>
+    <string name="pref_read_timeout_summ">How long to wait for data before failing a request</string>
+    <string name="pref_connect_timeout">Connect timeout (seconds)</string>
+    <string name="pref_connect_timeout_summ">How long to wait while opening a connection</string>
+    <string name="pref_image_preload">Preload images</string>
+    <string name="pref_image_preload_summ_on">Thumbnails are fetched ahead of scrolling</string>
+    <string name="pref_image_preload_summ_off">Images are only loaded when visible</string>
 
 </resources>

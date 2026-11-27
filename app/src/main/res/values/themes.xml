@@ -63,5 +63,11 @@
         <item name="themedBoardGridNumReplies">@color/PaletteLightGray</item>
         <item name="themedThreadCollapseImageIcon">@drawable/av_return_from_full_screen</item>
     </style>
+    <style name="GalleryTheme" parent="@android:style/Theme.Holo">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowActionBarOverlay">true</item>
+        <item name="android:windowNoTitle">false</item>
+        <item name="android:actionBarStyle">@android:style/Widget.Holo.ActionBar.Solid</item>
+    </style>
 
 </resources>

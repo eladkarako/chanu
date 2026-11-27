@@ -24,7 +24,7 @@
             android:layout_height="2dp"
             android:background="@color/blue_base" />
 
-    <com.chanapps.four.component.EnhancedListView
+    <com.karako.chanu.component.EnhancedListView
             android:id="@+id/items"
             style="@style/ListViewTemplate"
             android:dividerHeight="0dp"

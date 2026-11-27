@@ -1,4 +1,4 @@
-<resources xmlns:android="http://schemas.android.com/apk/res/com.chanapps.four.activity">
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
 
     <string name="dialog_color_picker_title">Pick a Colour</string>
     <string name="authorize_pass_successful">Authorised</string>

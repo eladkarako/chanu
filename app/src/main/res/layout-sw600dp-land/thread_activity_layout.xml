@@ -17,7 +17,7 @@
                 style="@style/BoardGridViewTablet"
                 />
 
-        <com.chanapps.four.component.ControllableViewPager
+        <com.karako.chanu.component.ControllableViewPager
                 android:id="@+id/pager"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

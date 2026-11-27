@@ -6,5 +6,5 @@
                     android:previewImage="@drawable/widget_preview_4x1"
                     android:initialLayout="@layout/widget_board_layout"
                     android:resizeMode="none"
-                    android:configure="com.chanapps.four.widget.WidgetConfigureActivity"
+                    android:configure="com.karako.chanu.widget.WidgetConfigureActivity"
         />

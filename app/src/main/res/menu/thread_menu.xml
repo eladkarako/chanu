@@ -6,7 +6,7 @@
           android:showAsAction="collapseActionView"
           android:actionViewClass="android.widget.SearchView"/>
     <item android:id="@+id/thread_share_menu"
-          android:icon="@drawable/ic_menu_share_holo_light"
+          android:icon="@android:drawable/ic_menu_share"
           android:title="@string/share_image"
           android:enabled="true"
           android:actionProviderClass="android.widget.ShareActionProvider"
