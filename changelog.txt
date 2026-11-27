@@ -1,2 +1,26 @@
+26.11.27
+
++ Modern Android toolchain: Gradle 9.9.0, AGP 9.5.3, compile/target SDK 37, minSdk 24,
+  Java 17 and core-library desugaring. Version name/code now come from version.txt.
+  (eb1f5a0)
++ New application identity com.karako.chanu, updated manifest with SDK 37 exported flags,
+  scoped-storage permissions and POST_NOTIFICATIONS. Holo theme, board/thread layouts,
+  gallery layouts, menus and preference screens refreshed; legacy resource namespaces and
+  ids repaired. (2690e9b)
++ QUIC-capable networking: ChanHttpClient on OkHttp with optional bundled Cronet, a
+  disk-backed API cache that returns unchanged results for five minutes and revalidates
+  conditionally, an OkHttp CookieJar, rewritten multipart uploads and Jackson 2 parsing
+  for the current 4chan API. Network engine, QUIC and cache tuning are exposed in
+  Settings. (932365d)
++ Glide gallery replacing gallery3d and Universal Image Loader: ViewPager2/RecyclerView
+  viewer for every gallery mode, custom model/fetcher, deterministic disk cache and an
+  aggressively buffered Glide module. Legacy gallery and image-loader modules removed.
+  (80dbbc2)
++ Project cleanup: removed obsolete design sources, the old Travis configuration, a saved
+  web page and the checked-in release key. (2cfd453)
++ Removed the superseded Commons IO, Commons Lang, Jackson 1.x and NineOldAndroids jars;
+  these are now resolved as Gradle dependencies. (8fb7087)
++ Removed ads, analytics and tracking remnants.
+
 23.0.2
 + initial
