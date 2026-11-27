@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Chanu only talks to 4chan over HTTPS. QUIC/HTTP3 is negotiated by Cronet, and
-    certificate pinning is intentionally not enabled so CDN rotation keeps working.
--->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="false">
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
+            <certificates src="user" />
         </trust-anchors>
     </base-config>
-    <domain-config cleartextTrafficPermitted="false">
-        <domain includeSubdomains="true">4chan.org</domain>
-        <domain includeSubdomains="true">4cdn.org</domain>
-    </domain-config>
 </network-security-config>
