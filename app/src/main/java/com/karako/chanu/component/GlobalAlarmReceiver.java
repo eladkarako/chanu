@@ -132,7 +132,7 @@ public class GlobalAlarmReceiver extends BroadcastReceiver {
     private static PendingIntent getPendingIntentForGlobalAlarm(Context context) {
         Intent intent = new Intent(context, GlobalAlarmReceiver.class);
         intent.setAction(GLOBAL_ALARM_RECEIVER_SCHEDULE_ACTION);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         return pendingIntent;
     }
 

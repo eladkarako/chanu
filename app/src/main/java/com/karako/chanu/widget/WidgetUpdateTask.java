@@ -109,7 +109,7 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         viewIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetConf.appWidgetId);
         viewIntent.putExtra(ThreadActivity.BOARD_CODE, widgetConf.boardCode);
         viewIntent.setData(Uri.parse(viewIntent.toUri(Intent.URI_INTENT_SCHEME)));
-        PendingIntent viewPendingIntent = PendingIntent.getActivity(context, 0, viewIntent, 0);
+        PendingIntent viewPendingIntent = PendingIntent.getActivity(context, 0, viewIntent, PendingIntent.FLAG_IMMUTABLE);
         remoteViews.setPendingIntentTemplate(R.id.stack_view_coverflow, viewPendingIntent);
 
         try {
@@ -141,7 +141,7 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         viewIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetConf.appWidgetId);
         viewIntent.putExtra(ThreadActivity.BOARD_CODE, widgetConf.boardCode);
         viewIntent.setData(Uri.parse(viewIntent.toUri(Intent.URI_INTENT_SCHEME)));
-        PendingIntent viewPendingIntent = PendingIntent.getActivity(context, 0, viewIntent, 0);
+        PendingIntent viewPendingIntent = PendingIntent.getActivity(context, 0, viewIntent, PendingIntent.FLAG_IMMUTABLE);
         remoteViews.setPendingIntentTemplate(R.id.stack_view_coverflow, viewPendingIntent);
 
         if (DEBUG) Log.i(TAG, "updateCoverFlowWidget() id=" + widgetConf.appWidgetId + " /" + widgetConf.boardCode
@@ -215,7 +215,7 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         intent.putExtra(ActivityDispatcher.IGNORE_DISPATCH, true);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         int uniqueId = (100 * widgetConf.appWidgetId) + 5 + i;
-        return PendingIntent.getActivity(context, uniqueId, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        return PendingIntent.getActivity(context, uniqueId, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private PendingIntent makeBoardIntent() {
@@ -223,7 +223,7 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         intent.putExtra(ActivityDispatcher.IGNORE_DISPATCH, true);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         int uniqueId = (100 * widgetConf.appWidgetId) + 2;
-        return PendingIntent.getActivity(context, uniqueId, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        return PendingIntent.getActivity(context, uniqueId, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private PendingIntent makeRefreshIntent() {
@@ -242,7 +242,7 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         intent.putExtra(BaseChanService.BACKGROUND_LOAD, true);
         intent.putExtra(ActivityDispatcher.IGNORE_DISPATCH, true);
         int uniqueId = (100 * widgetConf.appWidgetId) + 3;
-        return PendingIntent.getService(context, uniqueId, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        return PendingIntent.getService(context, uniqueId, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private PendingIntent makeConfigureIntent() {
@@ -260,7 +260,7 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetConf.appWidgetId);
         intent.putExtra(ActivityDispatcher.IGNORE_DISPATCH, true);
         int uniqueId = (100 * widgetConf.appWidgetId) + 4;
-        return PendingIntent.getActivity(context, uniqueId, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        return PendingIntent.getActivity(context, uniqueId, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private void updateImages(final int maxThreads, final int containerId, final int layoutId, final int[] imageIds) {

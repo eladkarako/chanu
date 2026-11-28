@@ -86,7 +86,7 @@ public class NotificationComponent {
 
         Intent threadActivityIntent = ThreadActivity.createIntent(context, board, threadNo, "");
         PendingIntent pendingIntent = PendingIntent.getActivity(context, (int)System.currentTimeMillis(),
-                threadActivityIntent, Intent.FLAG_ACTIVITY_NEW_TASK);
+                threadActivityIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder notifBuilder = new Notification.Builder(context)
                 .setSmallIcon(R.drawable.app_icon_notification)
                 .setContentTitle(title)
@@ -132,7 +132,7 @@ public class NotificationComponent {
     private static Notification makeNotification(Context context, String contentText) {
         Intent intent = BoardActivity.createIntent(context, ChanBoard.defaultBoardCode(context), "");
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification notification = new NotificationCompat.Builder(context)
                 .setSmallIcon(R.drawable.app_icon_notification)
                 .setContentTitle(context.getString(R.string.pref_clear_cache_notification_title))
@@ -197,7 +197,7 @@ public class NotificationComponent {
             notifBuilder.setContentText
                     (String.format(context.getString(R.string.download_all_images_complete_detail), board, threadNo));
             PendingIntent pendingIntent = PendingIntent.getActivity(context, 0,
-                    threadActivityIntent, Intent.FLAG_ACTIVITY_NEW_TASK | PendingIntent.FLAG_UPDATE_CURRENT);
+                    threadActivityIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             notifBuilder.setContentIntent(pendingIntent);
             Notification noti = buildNotification(notifBuilder);
             notificationManager.notify(notificationId, noti);
@@ -284,7 +284,7 @@ public class NotificationComponent {
 
         PendingIntent pendingIntent = PendingIntent.getActivity(context, 0,
                 CancelDownloadActivity.createIntent(context, notificationId, board, threadNo),
-        		Intent.FLAG_ACTIVITY_NEW_TASK | PendingIntent.FLAG_UPDATE_CURRENT);
+        		PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         notifBuilder.setContentIntent(pendingIntent);
 
 		notificationManager.notify(notificationId, notifBuilder.build());
@@ -313,7 +313,7 @@ public class NotificationComponent {
 
         Intent threadActivityIntent = ThreadActivity.createIntent(context, thread.board, thread.no, "");
         PendingIntent pendingIntent = PendingIntent.getActivity(context, 0,
-                threadActivityIntent, Intent.FLAG_ACTIVITY_NEW_TASK);
+                threadActivityIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         notifBuilder.setContentIntent(pendingIntent);
 
         Notification noti = buildNotification(notifBuilder);

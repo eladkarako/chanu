@@ -244,7 +244,7 @@ public class SettingsFragment
                 Intent mStartActivity = new Intent(context, StartupActivity.class);
                 int mPendingIntentId = STARTUP_INTENT;
                 PendingIntent mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity,
-                        PendingIntent.FLAG_CANCEL_CURRENT);
+                        PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 AlarmManager mgr = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
                 mgr.set(AlarmManager.RTC, System.currentTimeMillis() + RESTART_DELAY_MS, mPendingIntent);
                 System.exit(0);
