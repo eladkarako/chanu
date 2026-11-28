@@ -39,6 +39,7 @@ import com.karako.chanu.data.ChanFileStorage;
 import com.karako.chanu.data.ChanPost;
 import com.karako.chanu.data.ChanThread;
 import com.karako.chanu.data.LastActivity;
+import com.karako.chanu.gallery.ChanMedia;
 import com.karako.chanu.loader.ChanImageUrl;
 import com.karako.chanu.service.NetworkProfileManager;
 import com.karako.chanu.service.ThreadImageDownloadService;
@@ -48,7 +49,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Glide/ViewPager2 based image gallery.
@@ -390,10 +390,11 @@ public class GalleryViewActivity extends Activity implements ChanIdentifiedActiv
     }
 
     private static boolean isImageExtension(String ext) {
-        if (ext == null) {
+        String normalized = ChanMedia.normalizeExtension(ext);
+        if (normalized == null) {
             return false;
         }
-        switch (ext.toLowerCase(Locale.US)) {
+        switch (normalized) {
             case "jpg":
             case "jpeg":
             case "png":
