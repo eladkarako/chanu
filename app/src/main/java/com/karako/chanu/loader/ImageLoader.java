@@ -107,7 +107,7 @@ public class ImageLoader {
         try {
             RequestManager manager = Glide.with(context);
             RequestBuilder<Drawable> request = manager
-                    .load(new ChanImageUrl(uri, options == null ? null : options.fullSizeImageLocation))
+                    .load(glideModel(uri, options == null ? null : options.fullSizeImageLocation))
                     .diskCacheStrategy(DiskCacheStrategy.ALL);
 
             if (options != null) {
@@ -155,7 +155,7 @@ public class ImageLoader {
         final String imageUri = uri;
         try {
             RequestBuilder<Drawable> request = Glide.with(appContext)
-                    .load(new ChanImageUrl(uri))
+                    .load(glideModel(uri, null))
                     .diskCacheStrategy(DiskCacheStrategy.ALL);
             if (size != null) {
                 request = request.override(size.getWidth(), size.getHeight());
@@ -171,6 +171,17 @@ public class ImageLoader {
                         new FailReason(FailReason.FailType.UNKNOWN, e));
             }
         }
+    }
+
+    private static Object glideModel(String uri, String localPath) {
+        if (uri != null && uri.startsWith("drawable://")) {
+            try {
+                return Integer.parseInt(uri.substring("drawable://".length()));
+            } catch (NumberFormatException ignored) {
+                // Fall through to the URL model below.
+            }
+        }
+        return new ChanImageUrl(uri, localPath);
     }
 
     private static class ListenerAdapter implements RequestListener<Drawable> {

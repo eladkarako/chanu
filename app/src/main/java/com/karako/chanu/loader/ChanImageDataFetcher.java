@@ -37,6 +37,14 @@ public class ChanImageDataFetcher implements DataFetcher<InputStream> {
     @Override
     public void loadData(@NonNull Priority priority, @NonNull DataCallback<? super InputStream> callback) {
         try {
+            String url = model.getUrl();
+            if (url != null && url.startsWith("drawable://")) {
+                int resourceId = Integer.parseInt(url.substring("drawable://".length()));
+                stream = context.getResources().openRawResource(resourceId);
+                callback.onDataReady(stream);
+                return;
+            }
+
             File local = resolveLocalFile();
             if (local != null) {
                 stream = new FileInputStream(local);
