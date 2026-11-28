@@ -86,7 +86,6 @@ public class ChanHttpClient {
                 .addInterceptor(chain -> {
                     Request request = chain.request().newBuilder()
                             .header("User-Agent", userAgent())
-                            .header("Accept-Encoding", "gzip")
                             .build();
                     return chain.proceed(request);
                 });
@@ -252,13 +251,19 @@ public class ChanHttpClient {
         if (cronetEngine == null) {
             synchronized (this) {
                 if (cronetEngine == null) {
+                    File cronetDir = new File(context.getCacheDir(), "cronet");
+                    if (!cronetDir.isDirectory() && !cronetDir.mkdirs()) {
+                        Log.w(TAG, "Could not create Cronet storage path " + cronetDir);
+                    }
                     CronetEngine.Builder builder = new CronetEngine.Builder(context)
                             .enableQuic(ChanNetworkSettings.isQuicEnabled(context))
                             .enableHttp2(ChanNetworkSettings.isHttp2Enabled(context))
-                            .enableBrotli(ChanNetworkSettings.isBrotliEnabled(context))
-                            .setStoragePath(new File(context.getCacheDir(), "cronet").getAbsolutePath())
-                            .enableHttpCache(CronetEngine.Builder.HTTP_CACHE_DISK,
-                                    ChanNetworkSettings.getHttpCacheBytes(context));
+                            .enableBrotli(ChanNetworkSettings.isBrotliEnabled(context));
+                    if (cronetDir.isDirectory()) {
+                        builder.setStoragePath(cronetDir.getAbsolutePath())
+                                .enableHttpCache(CronetEngine.Builder.HTTP_CACHE_DISK,
+                                        ChanNetworkSettings.getHttpCacheBytes(context));
+                    }
                     cronetEngine = builder.build();
                 }
             }
@@ -351,7 +356,7 @@ public class ChanHttpClient {
                     headers.put(header.getKey(), header.getValue().get(0));
                 }
             }
-            contentType.set(headers.get("Content-Type"));
+            contentType.set(contentTypeHeader(headers));
             buffer.clear();
             request.read(buffer);
         }
@@ -394,6 +399,19 @@ public class ChanHttpClient {
             if (finished.compareAndSet(false, true)) {
                 latch.countDown();
             }
+        }
+
+        /**
+         * Cronet reports header names in lowercase, so a plain {@code get("Content-Type")}
+         * would always miss. Match case-insensitively.
+         */
+        private static String contentTypeHeader(Map<String, String> headers) {
+            for (Map.Entry<String, String> header : headers.entrySet()) {
+                if ("content-type".equalsIgnoreCase(header.getKey())) {
+                    return header.getValue();
+                }
+            }
+            return null;
         }
     }
 }
