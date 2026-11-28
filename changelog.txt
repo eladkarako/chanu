@@ -1,3 +1,6 @@
+26.11.28
+
+
 26.11.27
 + Modern Android toolchain: Gradle `9.9.0`, AGP `9.5.3`, compile/target SDK 37, minSdk 24, Java 17 and core-library desugaring. Version name/code now come from `version.txt`. (eb1f5a0)
 + New application identity com.karako.chanu, updated manifest with SDK 37 exported flags, scoped-storage permissions and `POST_NOTIFICATIONS`. Holo theme, board/thread layouts, gallery layouts, menus and preference screens refreshed; legacy resource namespaces and ids repaired. (2690e9b)
