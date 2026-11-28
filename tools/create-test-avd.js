@@ -237,7 +237,8 @@ runMain(async () => {
     const kept = config.filter((line) => !/^hw\.ramSize=/.test(line)
         && !/^vm\.heapSize=/.test(line)
         && !/^disk\.dataPartition\.size=/.test(line)
-        && !/^hw\.gpu\.mode=/.test(line));
+        && !/^hw\.gpu\.mode=/.test(line)
+        && !/^hw\.keyboard=/.test(line));
     kept.push(
         `hw.ramSize=${ramMb}`,
         'vm.heapSize=256',
