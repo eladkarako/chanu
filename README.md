@@ -82,6 +82,14 @@ the `26.11.27` modernization.
 
 <hr/>
 
+## Known limitations
+
+- **Popular Threads** still uses the legacy scrape of the 4chan front page, which now returns
+  `403` to non-browser clients. The screen reports the error without crashing; 4chan exposes
+  no JSON equivalent, so the feature cannot be restored through the API.
+
+<hr/>
+
 ## License
 
 See [`LICENSE`](LICENSE).
