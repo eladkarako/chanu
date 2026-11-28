@@ -84,9 +84,10 @@ public class ChanHttpClient {
                 .readTimeout(ChanNetworkSettings.getReadTimeoutMs(this.context), TimeUnit.MILLISECONDS)
                 .writeTimeout(ChanNetworkSettings.getReadTimeoutMs(this.context), TimeUnit.MILLISECONDS)
                 .addInterceptor(chain -> {
-                    Request request = chain.request().newBuilder()
-                            .header("User-Agent", userAgent())
-                            .build();
+                    Request request = chain.request();
+                    if (request.header("User-Agent") == null) {
+                        request = request.newBuilder().header("User-Agent", userAgent()).build();
+                    }
                     return chain.proceed(request);
                 });
 
@@ -159,12 +160,15 @@ public class ChanHttpClient {
         if (request.isGet() && ChanNetworkSettings.isCronetEngine(context) && !cronetFailed) {
             try {
                 return executeCronet(request, cached);
+            } catch (IOException e) {
+                // Network errors are real failures; do not disable Cronet permanently.
+                throw e;
             } catch (Exception e) {
                 Log.w(TAG, "Cronet request failed, falling back to OkHttp", e);
-                if (e instanceof IOException) {
-                    // Network errors are real failures; do not disable Cronet permanently.
-                    throw (IOException) e;
-                }
+                cronetFailed = true;
+            } catch (LinkageError e) {
+                // The bundled native library could not be loaded on this device/ABI.
+                Log.w(TAG, "Cronet native library unavailable, falling back to OkHttp", e);
                 cronetFailed = true;
             }
         }
@@ -223,7 +227,9 @@ public class ChanHttpClient {
                 request.getUrl(), callback, CRONET_EXECUTOR)
                 .setHttpMethod(request.getMethod());
 
-        builder.addHeader("User-Agent", userAgent());
+        if (!hasHeader(headers, "User-Agent")) {
+            builder.addHeader("User-Agent", userAgent());
+        }
         for (Map.Entry<String, String> header : headers.entrySet()) {
             builder.addHeader(header.getKey(), header.getValue());
         }
@@ -324,6 +330,15 @@ public class ChanHttpClient {
         } catch (Exception e) {
             Log.w(TAG, "Could not clear OkHttp cache", e);
         }
+    }
+
+    private static boolean hasHeader(Map<String, String> headers, String name) {
+        for (String key : headers.keySet()) {
+            if (name.equalsIgnoreCase(key)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static final class CronetCallback extends UrlRequest.Callback {
