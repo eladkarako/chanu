@@ -2,7 +2,7 @@
 
 #### `com.karako.chanu`
 
-![](resources/icon.png)
+<img width="48" src="resources/icon.png" />
 
 
 <br/>
