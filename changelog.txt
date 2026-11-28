@@ -13,6 +13,11 @@
 + Bundled `drawable://` resources load directly through Glide instead of the network fetcher. (9223f56)
 + **Popular Threads**, **Latest** and **Latest Images** are now assembled from the public `/{board}/catalog.json` API of a small set of active boards, ranked by replies and images normalized by thread age and stored in the existing virtual board buffers. The retired front page is no longer scraped. (31210c5)
 + Networking no longer needs Play Services, Chrome or a system Cronet: catalog requests carry browser-like headers, a caller supplied `User-Agent` is honored, and a missing bundled native library or engine failure falls back to OkHttp. (e06bc56)
++ Build and tools structure now mirrors PDFr: Gradle output under `build/app`, a `build/release` mirror, ABI splits for four ABIs plus a universal APK, per-output version codes (`base * 10 + ABI suffix`), and a keystore loader that reads `keystore.properties` or `CHANU_*` environment variables. (5f8568b)
++ Permissive R8 release policy: shrinking and optimisation stay enabled, but `-dontobfuscate` and the `Signature`, `InnerClasses`, `EnclosingMethod`, `Exceptions`, `SourceFile` and `LineNumberTable` attributes keep decompiled APKs readable. (5f8568b)
++ `buildSrc` generates the supported-language list and `locales_config.xml` from the real `values-*` folders, and the manifest exposes Android 13+ per-app language selection. (5f8568b)
++ JVM tests cover request building, alphanumeric ordering and board codes; instrumented tests cover the application class, the 4chan deep link, the generated language list and the five-minute API cache. (dcf6c45)
++ Node.js `tools\` suite: 1500 MB `chanu_test` AVD creation, emulator start/stop, ABI-aware install, unit and instrumented test runners, clean logged release builds, keystore generation/verification, APK signature verification, logcat, cache listing, deep-link opener, screenshots and an interactive manual menu. (b100031)
 
 23.0.2
 + initial

@@ -27,6 +27,13 @@ a QUIC-capable network stack, and a Glide-backed gallery.
 - No ads, analytics or third-party tracking SDKs.
 - No Google Play Services, Chrome or system Cronet requirement: the bundled Cronet native
   library is used when it loads and OkHttp takes over otherwise.
+- Split APKs for `armeabi-v7a`, `arm64-v8a`, `x86` and `x86_64`, plus a universal APK, each
+  with its own version code derived from `version.txt`.
+- Permissive release shrinking: R8 optimises and removes unused code, but `-dontobfuscate`
+  and the line-number/signature attributes stay, so release APKs remain readable for
+  inspection.
+- Android 13+ per-app language selection, generated automatically from the real
+  `values-*` translation folders.
 
 <hr/>
 
@@ -46,25 +53,53 @@ Cronet native library is bundled in the APK for `arm64-v8a`, `armeabi-v7a`, `x86
 ## Build
 
 ```powershell
-# debug
+# debug (all ABI splits plus a universal APK)
 .\gradlew.bat :app:assembleDebug
 
-# release (unsigned unless keystore.properties is present)
+# release (signed when keystore.properties is present)
 .\gradlew.bat :app:assembleRelease
+
+# or the low-RAM helper: stops the daemon, builds, mirrors and logs
+tools\__build.cmd
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+Outputs live under `build/app`, not `app/build`:
 
-Release signing is optional and configured through an untracked `keystore.properties`:
+| Output | Path |
+| --- | --- |
+| Debug APKs | `build/app/outputs/apk/debug/app-<abi>-debug.apk` and `app-universal-debug.apk` |
+| Release APKs | `build/app/outputs/apk/release/app-<abi>-release.apk` and `app-universal-release.apk` |
+| Release mirror | `build/release/` |
+| Build log | `build/logs/__build.log` |
+
+Each APK gets its own version code from `version.txt`:
+
+```
+base = major * 10000 + minor * 100 + patch
+code = base * 10 + abiSuffix
+```
+
+`universal = 0`, `armeabi-v7a = 1`, `arm64-v8a = 2`, `x86 = 3`, `x86_64 = 4`.
+For `26.11.27` the universal APK is `2611270` and the arm64 split is `2611272`.
+
+Release signing is optional and configured through an untracked
+`keystore.properties` at the repository root:
 
 ```properties
-storeFile=path/to/release.jks
-storePassword=...
-keyAlias=...
-keyPassword=...
+storeFile     = keystore/release.jks
+storePassword = ...
+keyAlias      = alias
+keyPassword   = ...
 ```
 
-(you can generate a password with `openssl rand -base64 24`, use same password for both `storePassword` and `keyPassword`)
+The same values can come from `CHANU_STORE_FILE`, `CHANU_STORE_PASSWORD`,
+`CHANU_KEY_ALIAS` and `CHANU_KEY_PASSWORD`. Without them the release build falls
+back to debug signing. To create or verify the keystore:
+
+```powershell
+tools\__keystore_generate.cmd
+tools\__verify_apk.cmd
+```
 
 <hr/>
 
@@ -78,7 +113,47 @@ keyPassword=...
 | `app/src/main/java/com/karako/chanu/loader/` | Glide model, fetcher and disk cache |
 | `app/src/main/java/com/karako/chanu/activity/GalleryViewActivity.java` | ViewPager2/RecyclerView gallery |
 | `app/src/main/res/xml/preferences.xml` | Network and image-cache tuning |
+| `app/src/test/` | JVM tests for request building, ordering and board codes |
+| `app/src/androidTest/` | Device tests for the manifest, generated languages and API cache |
+| `buildSrc/` | `GenerateLanguageResources`: scans `values-*` and writes the language list |
+| `tools/` | Node.js helpers for builds, AVDs, installation, tests and diagnostics |
 | `libs/pulltorefresh/` | Vendored pull-to-refresh library module |
+
+<hr/>
+
+## Tests
+
+```powershell
+tools\run-unit-tests.bat
+tools\run-instrumented-tests.bat --start-emulator
+```
+
+Unit tests are pure JVM and need no emulator. Instrumented tests build both APKs,
+then install and run on the connected device; the test package is
+`com.karako.chanu.debug.test`. See [`app/src/test/README.md`](app/src/test/README.md)
+and [`app/src/androidTest/README.md`](app/src/androidTest/README.md).
+
+<hr/>
+
+## Tools
+
+The `tools\` folder follows the same Node.js-wrapper layout as PDFr. Every script
+works from the repository root and from `tools\`; Node.js 18+ is the only extra
+requirement.
+
+```powershell
+tools\create-test-avd.bat        :: chanu_test, 1500 MB RAM
+tools\start-emulator.bat
+tools\install-debug.bat
+tools\open-board.bat popular
+tools\show-cache.bat
+tools\logcat-app.bat
+tools\manual-testing.bat
+tools\__clean_hard.cmd
+```
+
+See [`tools/README.md`](tools/README.md) for every helper and its environment
+variables.
 
 <hr/>
 
