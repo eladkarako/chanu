@@ -1,28 +1,39 @@
-# built application files
+# Downloaded helper binaries, never committed.
+/tools/*.exe
+/tools/*.dll
+/tools/*.zip
+
+# Built application files
 *.apk
 *.ap_
+*.aab
 
-# files for the dex VM
+# Files for the dex VM
 *.dex
 
 # Java class files
 *.class
 
-.DS_Store
-
-# generated files
+# Generated files
 bin/
 gen/
 out/
 target/
 build/
-.classpath
-.project
-.settings
+/build*
+# buildSrc is source (the language-resource generator), not build output.
+!/buildSrc/
+.gradle/
+.kotlin/
+.externalNativeBuild/
+.cxx/
 
-# Local configuration file (sdk path, etc)
+# Local configuration (SDK path, etc.)
 local.properties
+
+# Release signing material - never commit these.
 keystore.properties
+keystore/release.jks
 *.jks
 *.keystore
 
@@ -30,4 +41,11 @@ keystore.properties
 *.iws
 *.iml
 .idea/
-.gradle/
+.DS_Store
+
+captures/
+/*.log
+/__build.log
+/__clean_hard.log
+/__verify.log
+/gradle/gradle-daemon-jvm.properties

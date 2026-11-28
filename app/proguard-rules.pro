@@ -1,4 +1,29 @@
 # Chanu release rules.
+
+# I do not need to obfuscate or rename the classes since this is an opensource
+# code, I want to make reverse engineering from APK to source easier for
+# inspection. R8 still shrinks and optimises, it just keeps the original names.
+-dontobfuscate
+
+# Keep generic signatures, nested-class links and checked exceptions in the
+# dex. Without these attributes a decompiler sees erased types and synthetic
+# names, which makes the un-obfuscated build much harder to read. The cost is a
+# few kilobytes, not runtime performance.
+-keepattributes Signature,InnerClasses,EnclosingMethod,Exceptions
+
+# Keep source file names and line numbers so stack traces and decompiled
+# output point back to the original Java file. This is a deliberate
+# readability trade-off; remove these two attributes if APK size matters more
+# than crash diagnostics.
+-keepattributes SourceFile,LineNumberTable
+
+# JNI entry points are bound by class, method and signature name. Keep them
+# even though the app currently ships no hand-written native bridge; the
+# bundled Cronet library registers a few callbacks through JNI.
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
 -keep class com.karako.chanu.data.** { *; }
 -keepclassmembers class com.karako.chanu.data.** { *; }
 
