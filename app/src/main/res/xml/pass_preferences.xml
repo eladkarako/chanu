@@ -25,7 +25,7 @@
                 android:title="@string/pref_pass_enabled"
                 android:summaryOn="@string/pref_pass_enabled_summ_on"
                 android:summaryOff="@string/pref_pass_enabled_summ_off"
-                android:defaultValue="false" />
+                android:defaultValue="@bool/pref_default_pass_enabled" />
         -->
         <Preference
             android:key="pref_pass_auth_button"

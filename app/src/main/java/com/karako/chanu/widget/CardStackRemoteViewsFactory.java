@@ -41,7 +41,7 @@ public class CardStackRemoteViewsFactory implements RemoteViewsService.RemoteVie
         widgetConf = WidgetProviderUtils.loadWidgetConf(context, appWidgetId);
         if (widgetConf == null)
             widgetConf = new WidgetConf(appWidgetId); // new widget or no config;
-        threads = WidgetProviderUtils.viableThreads(context, widgetConf.boardCode, BoardCoverFlowCardWidgetProvider.MAX_THREADS);
+        threads = WidgetProviderUtils.viableThreads(context, widgetConf.boardCode, BoardCoverFlowCardWidgetProvider.maxThreads(context));
         if (DEBUG) Log.i(TAG, "initWidget() threadCount=" + threads.size());
     }
 

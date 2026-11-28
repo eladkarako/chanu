@@ -35,6 +35,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import okhttp3.brotli.BrotliInterceptor;
 
 /**
  * Central HTTP stack for Chanu.
@@ -43,6 +44,11 @@ import okhttp3.Response;
  * API GETs when selected in settings, which enables HTTP/3 over QUIC. All API responses
  * flow through {@link ChanApiCache} so identical requests within the TTL never leave the
  * device.</p>
+ *
+ * <p>Both transports compress responses: Cronet is configured with Brotli, HTTP/2 and
+ * QUIC, and OkHttp is wrapped with {@code BrotliInterceptor} so the fallback and image
+ * downloads also request {@code Accept-Encoding: br, gzip}. Smaller bodies matter on
+ * metered mobile connections and make the five-minute API cache hold more entries.</p>
  */
 public class ChanHttpClient {
 
@@ -55,6 +61,8 @@ public class ChanHttpClient {
     private final PersistentCookieStore cookieStore;
     private final ChanApiCache apiCache;
     private final OkHttpClient okHttpClient;
+    /** Lazily built copy of {@link #okHttpClient} that also negotiates Brotli. */
+    private volatile OkHttpClient brotliOkHttpClient;
 
     private volatile CronetEngine cronetEngine;
     private volatile boolean cronetFailed;
@@ -106,7 +114,35 @@ public class ChanHttpClient {
     }
 
     public OkHttpClient okHttpClient() {
-        return okHttpClient;
+        return okHttpClientFor(ChanNetworkSettings.isBrotliEnabled(context));
+    }
+
+    /**
+     * Returns the shared client, adding transparent Brotli support when enabled.
+     *
+     * <p>OkHttp only advertises gzip by itself. {@code BrotliInterceptor} adds
+     * {@code Accept-Encoding: br, gzip} and decodes either encoding, so API calls,
+     * posting, HTML scraping and image downloads all shrink on HTTP/1.1 and
+     * HTTP/2. {@code newBuilder()} shares the connection pool, dispatcher and
+     * cache with the base client, and the setting is read per request so toggling
+     * it in Settings takes effect without restarting the app. Cronet already
+     * negotiates Brotli and HTTP/3 over QUIC through {@code enableBrotli()} and
+     * {@code enableQuic()}.</p>
+     */
+    private OkHttpClient okHttpClientFor(boolean brotli) {
+        if (!brotli) {
+            return okHttpClient;
+        }
+        if (brotliOkHttpClient == null) {
+            synchronized (this) {
+                if (brotliOkHttpClient == null) {
+                    brotliOkHttpClient = okHttpClient.newBuilder()
+                            .addInterceptor(BrotliInterceptor.INSTANCE)
+                            .build();
+                }
+            }
+        }
+        return brotliOkHttpClient;
     }
 
     public ChanApiCache apiCache() {
@@ -198,7 +234,7 @@ public class ChanHttpClient {
         }
         builder.method(request.getMethod(), body);
 
-        try (Response response = okHttpClient.newCall(builder.build()).execute()) {
+        try (Response response = okHttpClient().newCall(builder.build()).execute()) {
             byte[] bytes = response.body() == null ? new byte[0] : response.body().bytes();
             String contentType = response.header("Content-Type");
             Map<String, String> responseHeaders = new LinkedHashMap<>();
@@ -290,7 +326,7 @@ public class ChanHttpClient {
         }
         File part = new File(target.getPath() + ".part");
         Request request = new Request.Builder().url(url).build();
-        try (Response response = okHttpClient.newCall(request).execute()) {
+        try (Response response = okHttpClient().newCall(request).execute()) {
             if (!response.isSuccessful() || response.body() == null) {
                 throw new IOException("HTTP " + response.code() + " for " + url);
             }
@@ -315,7 +351,7 @@ public class ChanHttpClient {
 
     public byte[] download(String url) throws IOException {
         Request request = new Request.Builder().url(url).build();
-        try (Response response = okHttpClient.newCall(request).execute()) {
+        try (Response response = okHttpClient().newCall(request).execute()) {
             if (!response.isSuccessful() || response.body() == null) {
                 throw new IOException("HTTP " + response.code() + " for " + url);
             }

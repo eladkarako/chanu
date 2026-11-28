@@ -46,15 +46,21 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-            android:key="pref_about_developer_category"
-            android:title="@string/pref_about_developer_category"
+            android:key="pref_about_credits_category"
+            android:title="@string/pref_about_credits_category"
             android:persistent="true"
             >
 
         <Preference
-                android:key="pref_about_store_chanapps"
-                android:title="@string/pref_about_store_chanapps"
-                android:summary="@string/pref_about_store_chanapps_sum"
+                android:key="pref_about_credit_rebuild"
+                android:title="@string/pref_about_credit_rebuild"
+                android:summary="@string/pref_about_credit_rebuild_sum"
+                />
+
+        <Preference
+                android:key="pref_about_credit_original"
+                android:title="@string/pref_about_credit_original"
+                android:summary="@string/pref_about_credit_original_sum"
                 />
 
     </PreferenceCategory>
@@ -78,9 +84,9 @@
                 />
 
         <Preference
-                android:key="pref_about_data_pulltorefresh"
-                android:title="@string/pref_about_data_pulltorefresh"
-                android:summary="@string/pref_about_data_pulltorefresh_sum"
+                android:key="pref_about_data_glide"
+                android:title="@string/pref_about_data_glide"
+                android:summary="@string/pref_about_data_glide_sum"
                 />
 
         <Preference

@@ -452,8 +452,8 @@
     <string name="pref_about_data_4chan">4chan API</string>
     <string name="pref_about_data_uil">Universal Image Loader</string>
     <string name="pref_about_data_uil_sum">Sergey Tarasevich</string>
-    <string name="pref_about_data_pulltorefresh">ActionBar-PullToRefresh</string>
-    <string name="pref_about_data_pulltorefresh_sum">Chris Banes</string>
+    <string name="pref_about_data_glide">Glide</string>
+    <string name="pref_about_data_glide_sum">Bumptech</string>
     <string name="pref_about_data_color">mColorPicker</string>
     <string name="pref_about_data_color_sum">Daniel Nilsson</string>
 

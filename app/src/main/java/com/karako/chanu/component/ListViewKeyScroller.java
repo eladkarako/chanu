@@ -1,5 +1,8 @@
 package com.karako.chanu.component;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import android.view.KeyEvent;
 import android.widget.AbsListView;
 
@@ -11,9 +14,6 @@ import android.widget.AbsListView;
 * To change this template use File | Settings | File Templates.
 */
 public class ListViewKeyScroller {
-
-    protected static final int PAGE_SCROLL_OFFSET_PX = 200;
-    protected static final int PAGE_SCROLL_DURATION_MS = 1000;
 
     public static boolean dispatchKeyEvent(KeyEvent event, AbsListView absListView) {
         if (absListView == null)
@@ -39,18 +39,22 @@ public class ListViewKeyScroller {
     private static void scrollToPrevious(AbsListView absListView) {
         if (absListView == null)
             return;
-        int height = absListView.getHeight() - PAGE_SCROLL_OFFSET_PX;
+        int offset = ResConfig.integer(absListView.getContext(), R.integer.page_scroll_offset_px);
+        int duration = ResConfig.integer(absListView.getContext(), R.integer.page_scroll_duration_ms);
+        int height = absListView.getHeight() - offset;
         if (height <= 0)
             height = absListView.getHeight();
-        absListView.smoothScrollBy(-1 * height, PAGE_SCROLL_DURATION_MS);
+        absListView.smoothScrollBy(-1 * height, duration);
     }
 
     private static void scrollToNext(AbsListView absListView) {
         if (absListView == null)
             return;
-        int height = absListView.getHeight() - PAGE_SCROLL_OFFSET_PX;
+        int offset = ResConfig.integer(absListView.getContext(), R.integer.page_scroll_offset_px);
+        int duration = ResConfig.integer(absListView.getContext(), R.integer.page_scroll_duration_ms);
+        int height = absListView.getHeight() - offset;
         if (height <= 0)
             height = absListView.getHeight();
-        absListView.smoothScrollBy(height, PAGE_SCROLL_DURATION_MS);
+        absListView.smoothScrollBy(height, duration);
     }
 }

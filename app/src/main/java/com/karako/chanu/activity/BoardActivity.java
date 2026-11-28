@@ -1,5 +1,6 @@
 package com.karako.chanu.activity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 
 import java.io.IOException;
 import java.util.Date;
@@ -43,7 +44,7 @@ import com.karako.chanu.viewer.BoardViewer;
 import com.karako.chanu.viewer.ViewType;
 import com.karako.chanu.loader.ImageLoader;
 import com.karako.chanu.loader.PauseOnScrollListener;
-import uk.co.senab.actionbarpulltorefresh.library.PullToRefreshAttacher;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 public class BoardActivity extends AbstractDrawerActivity implements ChanIdentifiedActivity
 {
@@ -80,7 +81,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
     protected View boardTitleBar;
     protected View boardSearchResultsBar;
     protected int gridViewOptions;
-    protected PullToRefreshAttacher mPullToRefreshAttacher;
+    protected SwipeRefreshLayout swipeRefresh;
     protected int checkedPos = -1;
     protected BoardSortType boardSortType;
     protected int viewPosition = -1;
@@ -338,11 +339,11 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             hideBoardTitle();
     }
 
-    protected PullToRefreshAttacher.OnRefreshListener pullToRefreshListener
-            = new PullToRefreshAttacher.OnRefreshListener() {
+    protected SwipeRefreshLayout.OnRefreshListener pullToRefreshListener
+            = new SwipeRefreshLayout.OnRefreshListener() {
         @Override
-        public void onRefreshStarted(View view) {
-            if (DEBUG) Log.i(TAG, "pullToRefreshListener.onRefreshStarted()");
+        public void onRefresh() {
+            if (DEBUG) Log.i(TAG, "pullToRefreshListener.onRefresh()");
             onRefresh();
         }
     };
@@ -478,7 +479,8 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         absListView.setSelector(android.R.color.transparent);
         //absListView.setChoiceMode(AbsListView.CHOICE_MODE_SINGLE);
         absListView.setFastScrollEnabled(PreferenceManager.getDefaultSharedPreferences(this)
-                .getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL, false));
+                .getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL,
+                        ResConfig.bool(this, R.bool.pref_default_use_fast_scroll)));
         emptyText = (TextView)findViewById(R.id.board_grid_empty_text);
         bindPullToRefresh();
         bindSwipeToDismiss();
@@ -504,8 +506,6 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         });
     }
 
-    protected static final int UNDO_DELAY_MS = 3000;
-
     protected void bindSwipeToDismiss() {
         // Set the callback that handles dismisses.
         if (DEBUG) Log.i(TAG, "bindSwipeToDismiss absListView=" + absListView);
@@ -526,7 +526,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         mListView.setDismissCallback(callback);
         mListView.enableSwipeToDismiss();
         mListView.setSwipeDirection(EnhancedListView.SwipeDirection.END);
-        mListView.setUndoHideDelay(UNDO_DELAY_MS);
+        mListView.setUndoHideDelay(ResConfig.integer(this, R.integer.undo_delay_ms));
         mListView.setRequireTouchBeforeDismiss(false);
         mListView.discardUndo();
     }
@@ -604,15 +604,10 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
     };
 
     protected void bindPullToRefresh() {
-        if (mPullToRefreshAttacher == null) {
-            PullToRefreshAttacher.Options options = new PullToRefreshAttacher.Options();
-            mPullToRefreshAttacher = new PullToRefreshAttacher(this, options);
-        }
-        mPullToRefreshAttacher.setRefreshableView(absListView, pullToRefreshListener);
-        //if ((gridViewOptions & BoardViewer.CATALOG_GRID) > 0) {
-        //    mPullToRefreshAttacher = null; // doesn't work well with grids
-        //}
-        //else
+        swipeRefresh = (SwipeRefreshLayout) layout.findViewById(R.id.swipe_refresh);
+        if (swipeRefresh == null)
+            return;
+        swipeRefresh.setOnRefreshListener(pullToRefreshListener);
         boolean enabled;
         if (ChanBoard.isPopularBoard(boardCode))
             enabled = true;
@@ -624,7 +619,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             enabled = true;
         else
             enabled = false;
-        mPullToRefreshAttacher.setEnabled(enabled);
+        swipeRefresh.setEnabled(enabled);
     }
 
     @Override
@@ -1108,28 +1103,32 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             return true;
         } else if (itemId == R.id.use_abbrev_boards_menu) {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-            Boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_ABBREV_BOARDS, false);
+            Boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_ABBREV_BOARDS,
+                    ResConfig.bool(this, R.bool.pref_default_use_abbrev_boards));
             pref = !pref;
             prefs.edit().putBoolean(SettingsActivity.PREF_USE_ABBREV_BOARDS, pref).apply();
             updateAbbrev(this, pref);
             return true;
         } else if (itemId == R.id.hide_last_replies_menu) {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-            Boolean pref = prefs.getBoolean(SettingsActivity.PREF_HIDE_LAST_REPLIES, false);
+            Boolean pref = prefs.getBoolean(SettingsActivity.PREF_HIDE_LAST_REPLIES,
+                    ResConfig.bool(this, R.bool.pref_default_hide_last_replies));
             pref = !pref;
             prefs.edit().putBoolean(SettingsActivity.PREF_HIDE_LAST_REPLIES, pref).apply();
             updateHideLastReplies(this, pref);
             return true;
         } else if (itemId == R.id.use_volume_scroll_menu) {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-            Boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL, false);
+            Boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL,
+                    ResConfig.bool(this, R.bool.pref_default_use_volume_scroll));
             pref = !pref;
             prefs.edit().putBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL, pref).apply();
             recreate();
             return true;
         } else if (itemId == R.id.use_fast_scroll_menu) {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
-            Boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL, false);
+            Boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL,
+                    ResConfig.bool(this, R.bool.pref_default_use_fast_scroll));
             pref = !pref;
             prefs.edit().putBoolean(SettingsActivity.PREF_USE_FAST_SCROLL, pref).apply();
             updateFastScroll(this, pref);
@@ -1372,7 +1371,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                     public void run() {
                         TextView refreshText = (TextView)refreshLayout.findViewById(R.id.board_refresh_text);
                         if (refreshText != null)
-                            refreshText.setText("Board is up to date");
+                            refreshText.setText(R.string.board_up_to_date);
                         refreshLayout.setVisibility(LinearLayout.GONE);
                     }
                 });
@@ -1507,9 +1506,9 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         if (DEBUG) Log.i(TAG, "setProgress(" + on + ")");
         //if (handler != null)
         //    setProgressBarIndeterminateVisibility(on);
-        if (mPullToRefreshAttacher != null) {
-            if (DEBUG) Log.i(TAG, "mPullToRefreshAttacher.setRefreshing(" + on + ")");
-            mPullToRefreshAttacher.setRefreshing(on);
+        if (swipeRefresh != null) {
+            if (DEBUG) Log.i(TAG, "swipeRefresh.setRefreshing(" + on + ")");
+            swipeRefresh.setRefreshing(on);
         }
     }
 
@@ -1908,7 +1907,8 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             return super.dispatchKeyEvent(event);
         }
         boolean handled = PreferenceManager.getDefaultSharedPreferences(this)
-                .getBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL, false)
+                .getBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL,
+                        ResConfig.bool(this, R.bool.pref_default_use_volume_scroll))
                 && ListViewKeyScroller.dispatchKeyEvent(event, absListView);
         if (handled)
             return true;

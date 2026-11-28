@@ -1,5 +1,6 @@
 package com.karako.chanu;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 
 import java.util.Locale;
 
@@ -47,7 +48,8 @@ public class ChanuApp extends Application {
     private void forceLocaleIfConfigured() {
         SharedPreferences settings = PreferenceManager.getDefaultSharedPreferences(this);
         Configuration config = getBaseContext().getResources().getConfiguration();
-        boolean forceEnglish = settings.getBoolean(SettingsActivity.PREF_FORCE_ENGLISH, false);
+        boolean forceEnglish = settings.getBoolean(SettingsActivity.PREF_FORCE_ENGLISH,
+                ResConfig.bool(this, R.bool.pref_default_force_english));
         String lang = getString(R.string.pref_force_english_lang);
         if (forceEnglish && !"".equals(lang)
                 && !config.getLocales().get(0).getLanguage().equals(lang)) {

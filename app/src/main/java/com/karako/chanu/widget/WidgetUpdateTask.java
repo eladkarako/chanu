@@ -11,6 +11,7 @@ import android.view.View;
 import android.widget.RemoteViews;
 import com.karako.chanu.activity.BoardActivity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.ThreadActivity;
 import com.karako.chanu.component.ActivityDispatcher;
 import com.karako.chanu.data.ChanBoard;
@@ -34,16 +35,15 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
 
     private static final String TAG = WidgetUpdateTask.class.getSimpleName();
     private static final boolean DEBUG = false;
-    private static final int NUM_TOP_THREADS = 6;
-
     private Context context;
     private WidgetConf widgetConf;
-    private ChanPost[] threads = new ChanPost[NUM_TOP_THREADS];
+    private ChanPost[] threads;
 
     public WidgetUpdateTask(Context context, WidgetConf widgetConf) {
         if (DEBUG) Log.i(TAG, "WidgetUpdateTask() id=" + widgetConf.appWidgetId + " /" + widgetConf.boardCode + "/ type=" + widgetConf.widgetType);
         this.context = context;
         this.widgetConf = widgetConf;
+        this.threads = new ChanPost[ResConfig.integer(context, R.integer.widget_num_top_threads)];
         if (widgetConf.boardCode == null) {
             Log.e(TAG, "WidgetUpdateTask() id=" + widgetConf.appWidgetId + " null board code, defaulting to /a/");
             widgetConf.boardCode = "a";
@@ -83,7 +83,7 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         bindClickTargets(R.id.widget_board_container, remoteViews, false);
         AppWidgetManager.getInstance(context).updateAppWidget(widgetConf.appWidgetId, remoteViews);
         int[] imageIds = {R.id.image_left, R.id.image_center, R.id.image_right};
-        updateImages(BoardWidgetProvider.MAX_THREADS, 0, R.layout.widget_board_layout, imageIds);
+        updateImages(BoardWidgetProvider.maxThreads(context), 0, R.layout.widget_board_layout, imageIds);
     }
 
     private void updateOneImageWidget() {
@@ -92,7 +92,7 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         bindClickTargets(R.id.widget_board_oneimage_container, remoteViews, true);
         AppWidgetManager.getInstance(context).updateAppWidget(widgetConf.appWidgetId, remoteViews);
         int[] imageIds = {R.id.image_left1};
-        updateImages(BoardOneImageWidgetProvider.MAX_THREADS, 0, R.layout.widget_board_oneimage_layout, imageIds);
+        updateImages(BoardOneImageWidgetProvider.maxThreads(context), 0, R.layout.widget_board_oneimage_layout, imageIds);
     }
 
     private void updateCoverFlowWidget() {
@@ -156,7 +156,8 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
     
     private void loadBoard() {
         try {
-            threads = WidgetProviderUtils.loadBestWidgetThreads(context, widgetConf.boardCode, NUM_TOP_THREADS);
+            threads = WidgetProviderUtils.loadBestWidgetThreads(context, widgetConf.boardCode,
+                    ResConfig.integer(context, R.integer.widget_num_top_threads));
             if (DEBUG) Log.i(TAG, "loadBoard() id=" + widgetConf.appWidgetId + " /" + widgetConf.boardCode
                     + "/ threadCount=" + threads.length);
         } catch (Exception e) {

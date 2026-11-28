@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Integer tuning values.
+
+    Only values that are read at runtime with a Context live here. Compile-time
+    constants stay in Java on purpose: Android resource ids are not compile-time
+    constants, so they cannot be used in `switch` labels, annotations, Intent
+    request codes, loader/message ids, database column indexes or bit flags.
+    Values that are only used from a static initializer (for example the cache
+    map capacities in ChanFileStorage) also stay in Java because there is no
+    Context at class-initialization time.
+
+    Read them with `com.karako.chanu.util.ResConfig.integer(context, R.integer.x)`.
+-->
+<resources>
+
+    <!-- Network and cache defaults; also mirrored by res/xml/preferences.xml -->
+    <integer name="default_api_cache_ttl_minutes">5</integer>
+    <integer name="default_api_cache_size_mb">32</integer>
+    <integer name="default_http_cache_size_mb">64</integer>
+    <integer name="default_glide_disk_cache_mb">512</integer>
+    <integer name="default_glide_memory_percent">25</integer>
+    <integer name="default_read_timeout_seconds">30</integer>
+    <integer name="default_connect_timeout_seconds">15</integer>
+
+    <!-- Delays and intervals (milliseconds) -->
+    <integer name="undo_delay_ms">3000</integer>
+    <integer name="settings_restart_delay_ms">250</integer>
+    <integer name="thread_autoupdate_delay_ms">30000</integer>
+    <integer name="widget_image_delay_ms">5000</integer>
+    <integer name="notification_update_time_ms">3000</integer>
+    <integer name="page_scroll_offset_px">200</integer>
+    <integer name="page_scroll_duration_ms">1000</integer>
+
+    <!-- Retention and download buffers -->
+    <integer name="max_thread_retention_per_board">200</integer>
+    <integer name="image_buffer_size">20480</integer>
+    <integer name="min_download_progress_update_ms">300</integer>
+
+    <!-- Layout and request limits -->
+    <integer name="gallery_grid_columns">3</integer>
+    <integer name="max_http_get_url_len">1000</integer>
+
+    <!-- Widgets -->
+    <integer name="widget_max_threads_board">3</integer>
+    <integer name="widget_max_threads_one_image">1</integer>
+    <integer name="widget_max_threads_coverflow">20</integer>
+    <integer name="widget_max_threads_coverflow_card">30</integer>
+    <integer name="widget_num_top_threads">6</integer>
+    <integer name="widget_max_config_threads">6</integer>
+
+</resources>

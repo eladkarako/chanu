@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.data.ChanThread;
 import com.karako.chanu.viewer.BoardViewHolder;
@@ -36,7 +37,8 @@ public class BoardCursorAdapter extends AbstractBoardCursorAdapter {
     public BoardCursorAdapter(Context context, ViewBinder viewBinder) {
         super(context, viewBinder);
         hideLastReplies = PreferenceManager.getDefaultSharedPreferences(context)
-                .getBoolean(SettingsActivity.PREF_HIDE_LAST_REPLIES, false);
+                .getBoolean(SettingsActivity.PREF_HIDE_LAST_REPLIES,
+                        ResConfig.bool(context, R.bool.pref_default_hide_last_replies));
     }
 
     @Override

@@ -37,8 +37,6 @@
   <string name="delete_post_response_error">Beitrag konnte nicht gelöscht, unbekannte Antwort vom Server</string>
   <string name="delete_post_only_image">Nur das Bild löschen?</string>
   <string name="connect_to_billing_msg">Verbinde zu Google Play...</string>
-  <string name="purchase_error">Der Kauf konnte nicht durchgeführt werden, probiere es später erneut</string>
-  <string name="purchase_success">Die Werbung ist nun deaktiviert</string>
   <string name="dialog_color_picker_title">Wähle eine Farbe</string>
   <string name="report_post_title_type">Grund für das Melden des Beitrages</string>
   <string name="report_post">Meldung</string>
@@ -308,12 +306,6 @@ Boards, die als NSFW (not safe for work, nicht sicher für die Arbeit) klassifiz
   <string name="pref_about_application_gplus_sum">Besuche Chanu bei Google Plus</string>
   <string name="pref_about_data_category">Verwendet</string>
   <string name="pref_about_data_4chan_sum">Live Daten via der 4chan API beziehen</string>
-  <string name="pref_about_developer_category">Produktinformation</string>
-  <string name="pref_about_developer_chanapps">Chanapps Software</string>
-  <string name="pref_about_developer_chanapps_sum">Schaue dir unsere anderen Angebote an</string>
-  <string name="pref_about_store_chanapps">Chanapps Store</string>
-  <string name="pref_about_store_chanapps_sum">Kaufe ein Chanu T-Shirt</string>
-  <string name="pref_about_contact_us">Kontakt</string>
   <string name="pref_about_send_email">Sende eine E-Mail</string>
   <string name="pref_about_translations_category">Übersetzungen</string>
   <string name="pref_about_translations_de">Deutsch</string>

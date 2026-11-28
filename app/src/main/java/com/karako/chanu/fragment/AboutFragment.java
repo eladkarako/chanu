@@ -41,11 +41,11 @@ public class AboutFragment extends PreferenceFragment
         linkPreference("pref_about_application_version", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.MARKET_APP_URL));
         linkPreference("pref_about_application_rate", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.MARKET_APP_URL));
         linkPreference("pref_about_application_gplus", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.GOOGLE_PLUS_CHANU_URL));
+        linkPreference("pref_about_credit_rebuild", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.GITHUB_CHANU_REBUILD_URL));
+        linkPreference("pref_about_credit_original", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.GITHUB_CHANU_ORIGINAL_URL));
         linkPreference("pref_about_data_4chan", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.GITHUB_CHAN_API_URL));
         linkPreference("pref_about_data_glide", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.GITHUB_GLIDE_URL));
-        linkPreference("pref_about_data_pulltorefresh", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.GITHUB_ABPTR_URL));
         linkPreference("pref_about_data_color", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.GOOGLE_CODE_COLOR_PICKER_URL));
-        linkPreference("pref_about_store_chanapps", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.SKREENED_CHANU_STORE_URL));
         linkPreference("pref_about_translations_de", URLFormatComponent.getUrl(getActivity(), URLFormatComponent.GERMAN_TRANSLATOR_URL));
     }
 

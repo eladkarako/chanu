@@ -3,6 +3,9 @@
  */
 package com.karako.chanu.service;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -392,7 +395,8 @@ public class FetchChanDataService extends BaseChanService implements ChanIdentif
         Context context = getBaseContext();
         if (PreferenceManager
                 .getDefaultSharedPreferences(context)
-                .getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST, true)) {
+                .getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST,
+                        ResConfig.bool(context, R.bool.pref_default_automatically_manage_watchlist))) {
             ChanFileStorage.cleanDeadWatchedThreads(context);
             BoardActivity.refreshWatchlist(context);
         }

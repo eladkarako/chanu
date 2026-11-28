@@ -6,6 +6,7 @@ import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.SettingsActivity;
 
 /**
@@ -27,7 +28,8 @@ public class PreferenceDialogs {
 
     public void showNSFWDialog() {
         final SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(mActivity);
-        final boolean showNSFW = pref.getBoolean(SettingsActivity.PREF_SHOW_NSFW_BOARDS, false);
+        final boolean showNSFW = pref.getBoolean(SettingsActivity.PREF_SHOW_NSFW_BOARDS,
+                ResConfig.bool(mActivity, R.bool.pref_default_show_nsfw_boards));
         AlertDialog.Builder builder = new AlertDialog.Builder(mActivity)
                 .setTitle(R.string.pref_show_nsfw_boards)
                 .setMessage(R.string.pref_show_nsfw_boards_summ_message)

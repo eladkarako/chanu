@@ -15,7 +15,6 @@
  */
 
 package com.karako.chanu.mColorPicker.drawables;
-import com.karako.chanu.R;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;

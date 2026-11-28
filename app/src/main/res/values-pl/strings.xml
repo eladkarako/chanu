@@ -38,8 +38,6 @@
   <string name="delete_post_response_error">Nie można usunąć wpisu, nieznana odpowiedź</string>
   <string name="delete_post_only_image">Usunąc tylko obraz?</string>
   <string name="connect_to_billing_msg">Łączenie z Google Play...</string>
-  <string name="purchase_error">Nie można dokonać zakupu, spróbuj ponownie później</string>
-  <string name="purchase_success">Reklamy zostały wyłączone</string>
   <string name="dialog_color_picker_title">Wybierz kolor</string>
   <string name="report_post_title_type">Powód zgłoszenia</string>
   <string name="report_post">Zgłoszenie</string>
@@ -310,12 +308,6 @@ Tablice uznawane jako NSFW (ryzykowne w pracy) są domyślnie ukryte. Te tablice
   <string name="pref_about_application_gplus_sum">Dołącz do społeczności Chanu w Google Plus</string>
   <string name="pref_about_data_category">Używa</string>
   <string name="pref_about_data_4chan_sum">Dane pobierane na bieżąco z pośrednictwem interfejsu API 4chan</string>
-  <string name="pref_about_developer_category">Informacje o zakupie</string>
-  <string name="pref_about_developer_chanapps">Chanapps Software</string>
-  <string name="pref_about_developer_chanapps_sum">Zobacz nasze inne oferty</string>
-  <string name="pref_about_store_chanapps">Sklep Chanapps</string>
-  <string name="pref_about_store_chanapps_sum">Kup koszulkę Chanu</string>
-  <string name="pref_about_contact_us">Skontaktuj się z nami</string>
   <string name="pref_about_send_email">Wyślij e-mail</string>
   <string name="pref_about_translations_category">Tłumaczenia</string>
   <string name="pref_about_translations_de">Niemiecki</string>

@@ -11,6 +11,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.*;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.loader.ChanImageLoader;
 
 import java.util.Arrays;
@@ -25,7 +26,6 @@ public class WidgetConfigureCoverFlowActivity extends AbstractWidgetConfigureAct
 
     public static final String TAG = WidgetConfigureCoverFlowActivity.class.getSimpleName();
     private static final boolean DEBUG = false;
-    protected static final int MAX_CONFIG_THREADS = 6;
 
     private StackView stackView = null;
     private View emptyView = null;
@@ -46,7 +46,8 @@ public class WidgetConfigureCoverFlowActivity extends AbstractWidgetConfigureAct
         new Thread(new Runnable() {
             @Override
             public void run() {
-                urls = boardThreadUrls(context, widgetConf.boardCode, MAX_CONFIG_THREADS);
+                urls = boardThreadUrls(context, widgetConf.boardCode,
+                        ResConfig.integer(context, R.integer.widget_max_config_threads));
                 if (DEBUG) Log.i(TAG, "setBoardImages() /" + widgetConf.boardCode + "/ found " + urls.length
                         + " urls=" + Arrays.toString(urls));
                 handler.post(new Runnable() {

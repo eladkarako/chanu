@@ -1,5 +1,6 @@
 package com.karako.chanu.fragment;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 
 import android.app.FragmentTransaction;
 import android.content.DialogInterface;
@@ -100,7 +101,8 @@ public class PassSettingsFragment extends PreferenceFragment
     }
 
     private boolean isPassEnabled() {
-        return ensurePrefs().getBoolean(SettingsActivity.PREF_PASS_ENABLED, false);
+        return ensurePrefs().getBoolean(SettingsActivity.PREF_PASS_ENABLED,
+                ResConfig.bool(getActivity(), R.bool.pref_default_pass_enabled));
     }
 
     private boolean isPassAvailable() {

@@ -40,7 +40,7 @@ public class StackRemoteViewsFactory implements RemoteViewsService.RemoteViewsFa
         widgetConf = WidgetProviderUtils.loadWidgetConf(context, appWidgetId);
         if (widgetConf == null)
             widgetConf = new WidgetConf(appWidgetId); // new widget or no config;
-        threads = WidgetProviderUtils.viableThreads(context, widgetConf.boardCode, BoardCoverFlowWidgetProvider.MAX_THREADS);
+        threads = WidgetProviderUtils.viableThreads(context, widgetConf.boardCode, BoardCoverFlowWidgetProvider.maxThreads(context));
         if (DEBUG) Log.i(TAG, "initWidget() threadCount=" + threads.size());
     }
 

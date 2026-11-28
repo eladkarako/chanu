@@ -33,6 +33,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.component.ActivityDispatcher;
 import com.karako.chanu.data.ChanBoard;
 import com.karako.chanu.data.ChanFileStorage;
@@ -81,8 +82,6 @@ public class GalleryViewActivity extends Activity implements ChanIdentifiedActiv
     public static final int FINISHED_DOWNLOAD_MSG = 2;
     public static final int DOWNLOAD_ERROR_MSG = 3;
     public static final int UPDATE_POSTNO_MSG = 4;
-
-    private static final int GRID_COLUMNS = 3;
 
     private ViewType viewType = ViewType.PHOTO_VIEW;
     private String boardCode = null;
@@ -169,7 +168,7 @@ public class GalleryViewActivity extends Activity implements ChanIdentifiedActiv
         pager = findViewById(R.id.gallery_pager);
         grid = findViewById(R.id.gallery_grid);
 
-        grid.setLayoutManager(new GridLayoutManager(this, GRID_COLUMNS));
+        grid.setLayoutManager(new GridLayoutManager(this, ResConfig.integer(this, R.integer.gallery_grid_columns)));
         gridAdapter = new GridAdapter();
         grid.setAdapter(gridAdapter);
 

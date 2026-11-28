@@ -37,8 +37,6 @@
   <string name="delete_post_response_error">पोस्ट को मिटा न सके । अंजना उत्तर । </string>
   <string name="delete_post_only_image">सिर्फ चित्र  को मिटाया जाए?</string>
   <string name="connect_to_billing_msg">गूगल प्ले से कनेक्ट हो रहा है.. </string>
-  <string name="purchase_error">खरीद नहीं कर सका है, बाद में पुन: प्रयास करें</string>
-  <string name="purchase_success">विज्ञापन अब अक्षम हैं</string>
   <string name="dialog_color_picker_title">एक रंग चुनें</string>
   <string name="report_post_title_type">रिपोर्ट के लिए कारण</string>
   <string name="report_post">रिपोर्ट</string>
@@ -310,12 +308,6 @@
 </string>
   <string name="pref_about_data_category">उपयोग</string>
   <string name="pref_about_data_4chan_sum">डेटा को फोर्चान एपीआई से लाइव लिया गया </string>
-  <string name="pref_about_developer_category">खरीद की जानकारी </string>
-  <string name="pref_about_developer_chanapps">चानापपस सॉफ्टवेयर </string>
-  <string name="pref_about_developer_chanapps_sum">हमारे अन्य प्रसाद देखें</string>
-  <string name="pref_about_store_chanapps">चानापपस बाज़ार </string>
-  <string name="pref_about_store_chanapps_sum">एक चानू टीशर्ट खरीदो </string>
-  <string name="pref_about_contact_us">हमसे संपर्क करें</string>
   <string name="pref_about_send_email">ईमेल भेजें</string>
   <string name="pref_about_translations_category">अनुवाद</string>
   <string name="pref_about_translations_de">जर्मन</string>

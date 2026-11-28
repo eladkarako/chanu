@@ -38,8 +38,6 @@
   <string name="delete_post_response_error">Не удалось удалить сообщение, неизвестная ошибка</string>
   <string name="delete_post_only_image">Удалить только изображение?</string>
   <string name="connect_to_billing_msg">Подключение к Google Play...</string>
-  <string name="purchase_error">Не удалось провести оплату, попробуйте позже</string>
-  <string name="purchase_success">Объявления отключены</string>
   <string name="dialog_color_picker_title">Выбрать цвет</string>
   <string name="report_post_title_type">Причина для жалобы</string>
   <string name="report_post">Пожаловаться</string>
@@ -308,12 +306,6 @@
   <string name="pref_about_application_gplus_sum">Присоединяйтесь к сообществу Chanu на Google Plus</string>
   <string name="pref_about_data_category">Использовано</string>
   <string name="pref_about_data_4chan_sum">Информация получена автоматически через API 4chan</string>
-  <string name="pref_about_developer_category">Информация об оплате</string>
-  <string name="pref_about_developer_chanapps">Chanapps Software</string>
-  <string name="pref_about_developer_chanapps_sum">Посмотреть наши предложения</string>
-  <string name="pref_about_store_chanapps">Chanapps магазин</string>
-  <string name="pref_about_store_chanapps_sum">Купить футболку Chanu</string>
-  <string name="pref_about_contact_us">Свяжитесь с нами</string>
   <string name="pref_about_send_email">Отправить Email</string>
   <string name="pref_about_translations_category">Переводы</string>
   <string name="pref_about_translations_de">немецкий</string>

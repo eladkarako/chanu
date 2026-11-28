@@ -1,5 +1,6 @@
 package com.karako.chanu.component;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -36,11 +37,10 @@ public class NotificationComponent {
     private static final boolean DEBUG = false;
 
     private static final int CLEAR_CACHE_NOTIFY_ID = 0x870932; // a unique notify idea is needed for each notify to "clump" together
-    private static final long NOTIFICATION_UPDATE_TIME = 3000;  // 1s
 
     public static void notifyNewReplies(Context context, ChanPost watchedThread, ChanThread loadedThread) {
         if (DEBUG) Log.i(TAG, "notifyNewReplies() watched=" + watchedThread + " loaded=" + loadedThread);
-        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true))
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, ResConfig.bool(context, R.bool.pref_default_notifications)))
             return;
         if (watchedThread == null || loadedThread == null)
             return;
@@ -116,14 +116,14 @@ public class NotificationComponent {
     }
 
     public static void notifyClearCacheCancelled(Context context) {
-        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true))
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, ResConfig.bool(context, R.bool.pref_default_notifications)))
             return;
         NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.notify(CLEAR_CACHE_NOTIFY_ID, makeNotification(context, context.getString(R.string.pref_clear_cache_error)));
     }
 
     public static void notifyClearCacheResult(Context context, String result) {
-        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true))
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, ResConfig.bool(context, R.bool.pref_default_notifications)))
             return;
         NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         notificationManager.notify(CLEAR_CACHE_NOTIFY_ID, makeNotification(context, result));
@@ -143,7 +143,7 @@ public class NotificationComponent {
     }
 
     public static void notifyDownloadScheduled(Context context, int notificationId, String board, long threadNo) {
-        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true))
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, ResConfig.bool(context, R.bool.pref_default_notifications)))
             return;
 
         String titleText = context.getString(R.string.download_all_images_to_gallery_menu);
@@ -168,7 +168,7 @@ public class NotificationComponent {
                 + " " + thread.posts.length + " posts, file " + targetFile);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        if (!prefs.getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true))
+        if (!prefs.getBoolean(SettingsActivity.PREF_NOTIFICATIONS, ResConfig.bool(context, R.bool.pref_default_notifications)))
             return;
 
         //boolean useFriendlyIds = prefs.getBoolean(SettingsActivity.PREF_USE_FRIENDLY_IDS, true);
@@ -257,13 +257,13 @@ public class NotificationComponent {
 
     public static long notifyDownloadUpdated(Context context, int notificationId, String board, long threadNo,
                                              int totalNumImages, int downloadedImages, long lastUpdateTime) {
-        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true))
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, ResConfig.bool(context, R.bool.pref_default_notifications)))
             return lastUpdateTime;
         if (ThreadImageDownloadService.checkIfStopped(notificationId)) {
 			return lastUpdateTime;
 		}
 		long now = new Date().getTime();
-		if (now - lastUpdateTime < NOTIFICATION_UPDATE_TIME) {
+		if (now - lastUpdateTime < ResConfig.integer(context, R.integer.notification_update_time_ms)) {
 			return lastUpdateTime;
 		}
 		lastUpdateTime = now;
@@ -295,7 +295,7 @@ public class NotificationComponent {
         if (thread == null)
             return;
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        if (!prefs.getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true))
+        if (!prefs.getBoolean(SettingsActivity.PREF_NOTIFICATIONS, ResConfig.bool(context, R.bool.pref_default_notifications)))
             return;
 
         //boolean useFriendlyIds = prefs.getBoolean(SettingsActivity.PREF_USE_FRIENDLY_IDS, true);
@@ -326,7 +326,7 @@ public class NotificationComponent {
                                         final ChanThread newThread) {
         if (DEBUG) Log.i(TAG, "notifyNewThreads() /" + boardCode + "/ numThreads=" + numNewThreads);
         /*
-        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true))
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, ResConfig.bool(context, R.bool.pref_default_notifications)))
             return;
         if (boardCode == null || boardCode.isEmpty())
             return;

@@ -182,7 +182,7 @@ public class WebImageDialogFragment extends DialogFragment {
             }
             closeKeyboard();
             ((PostReplyActivity)getActivity()).setImageUri(fullImageUri);
-            Toast.makeText(view.getContext(), "Attached image", Toast.LENGTH_SHORT).show();
+            Toast.makeText(view.getContext(), R.string.post_attached_image, Toast.LENGTH_SHORT).show();
             dismiss();
         }
     };

@@ -55,7 +55,7 @@ public class DialogChooseDirectory implements AdapterView.OnItemClickListener, D
 
             if ( m_entries.get(position) == null )
             {
-                textview.setText( ".." );
+                textview.setText( m_context.getString( R.string.directory_parent ) );
                 //textview.setCompoundDrawablesWithIntrinsicBounds( m_context.getResources().getDrawable( R.drawable.collections_collection ), null, null, null );
             }
             else

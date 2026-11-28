@@ -1,5 +1,8 @@
 package com.karako.chanu.component;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import android.content.Context;
 import android.preference.PreferenceManager;
 import com.karako.chanu.activity.SettingsActivity;
@@ -36,8 +39,9 @@ public class URLFormatComponent {
     public static final String CHAN_WEB_POST_URL_FORMAT = "//boards.4chan.org/%s/res/%d#p%d";
     public static final String CHAN_WEB_THREAD_URL_FORMAT = "//boards.4chan.org/%s/res/%d";
     public static final String GERMAN_TRANSLATOR_URL = "//www.reddit.com/user/le_avx";
-    public static final String GITHUB_ABPTR_URL = "//github.com/chrisbanes/ActionBar-PullToRefresh";
     public static final String GITHUB_CHAN_API_URL = "//github.com/4chan/4chan-API";
+    public static final String GITHUB_CHANU_ORIGINAL_URL = "//github.com/grzegorznittner/chanu";
+    public static final String GITHUB_CHANU_REBUILD_URL = "//github.com/eladkarako/chanu";
     public static final String GITHUB_GLIDE_URL = "//github.com/bumptech/glide";
     public static final String GOOGLE_CHANU_RECAPTCHA_ID = "6Ldp2bsSAAAAAAJ5uyx_lx34lJeEpTLVkP5k04qc";
     public static final String GOOGLE_CHANU_RECAPTCHA_URL = "//www.google.com/recaptcha/api/fallback?k=" + GOOGLE_CHANU_RECAPTCHA_ID;
@@ -48,7 +52,6 @@ public class URLFormatComponent {
     public static final String GOOGLE_QUERY_IMAGE_URL_FORMAT = "//www.google.com/search?safe=off&site=imghp&tbm=isch&source=hp&q=%s";
     public static final String GOOGLE_RECAPTCHA_API_URL_FORMAT = "//www.google.com%s";
     public static final String GOOGLE_TRANSLATE_URL_FORMAT = "//translate.google.com/m?hl=%s&sl=auto&tl=%s&ie=UTF8&prev=_m&q=%s";
-    public static final String SKREENED_CHANU_STORE_URL = "//www.skreened.com/chanapps/";
     public static final String TINEYE_IMAGE_SEARCH_URL_FORMAT = "//tineye.com/search?url=%s";
 
     public static final String MARKET_APP_URL = "market://details?id=com.karako.chanu.activity";
@@ -68,7 +71,8 @@ public class URLFormatComponent {
             return url;
         boolean useHttps = PreferenceManager
                         .getDefaultSharedPreferences(context)
-                        .getBoolean(SettingsActivity.PREF_USE_HTTPS, true);
+                        .getBoolean(SettingsActivity.PREF_USE_HTTPS,
+                                ResConfig.bool(context, R.bool.pref_default_use_https));
         if (forceHttpsUrls.isEmpty() && FORCE_HTTPS_URLS.length > 0)
             forceHttpsUrls.addAll(Arrays.asList(FORCE_HTTPS_URLS));
         if (forceHttpsUrls.contains(url))

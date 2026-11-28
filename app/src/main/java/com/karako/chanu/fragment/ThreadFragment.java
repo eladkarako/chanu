@@ -12,7 +12,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import uk.co.senab.actionbarpulltorefresh.library.PullToRefreshAttacher;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.SearchManager;
@@ -49,6 +48,7 @@ import android.widget.ResourceCursorAdapter;
 import android.widget.ShareActionProvider;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.karako.chanu.activity.BoardActivity;
 import com.karako.chanu.activity.ChanActivityId;
@@ -56,6 +56,7 @@ import com.karako.chanu.activity.ChanIdentifiedActivity;
 import com.karako.chanu.activity.GalleryViewActivity;
 import com.karako.chanu.activity.PostReplyActivity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.activity.ThreadActivity;
 import com.karako.chanu.adapter.AbstractBoardCursorAdapter;
@@ -103,7 +104,6 @@ public class ThreadFragment extends Fragment implements ThreadViewable
 
     public static final boolean DEBUG = false;
 
-    public static final int MAX_HTTP_GET_URL_LEN = 1000;
     protected static final int LOADER_ID = 0;
 
     protected String boardCode;
@@ -122,7 +122,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
     //protected ShareActionProvider shareActionProvider = null;
     protected Map<String, Uri> checkedImageUris = new HashMap<String, Uri>(); // used for tracking what's in the media store
     protected ActionMode actionMode = null;
-    protected PullToRefreshAttacher mPullToRefreshAttacher;
+    protected SwipeRefreshLayout swipeRefresh;
     protected View boardTitleBar;
     protected View boardSearchResultsBar;
     protected ThreadListener threadListener;
@@ -157,10 +157,10 @@ public class ThreadFragment extends Fragment implements ThreadViewable
         return layout;
     }
 
-    protected PullToRefreshAttacher.OnRefreshListener pullToRefreshListener = new PullToRefreshAttacher.OnRefreshListener() {
+    protected SwipeRefreshLayout.OnRefreshListener pullToRefreshListener = new SwipeRefreshLayout.OnRefreshListener() {
         @Override
-        public void onRefreshStarted(View view) {
-            if (DEBUG) Log.i(TAG, "pullToRefreshListener.onRefreshStarted()");
+        public void onRefresh() {
+            if (DEBUG) Log.i(TAG, "pullToRefreshListener.onRefresh()");
             manualRefresh();
         }
     };
@@ -416,8 +416,6 @@ public class ThreadFragment extends Fragment implements ThreadViewable
         }).start();
     }
 
-    protected static final int AUTOUPDATE_THREAD_DELAY_MS = 30000;
-
     protected void scheduleAutoUpdate() {
         if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() checking /" + boardCode + "/" + threadNo + " q=" + query);
         Context context = getActivityContext();
@@ -425,7 +423,8 @@ public class ThreadFragment extends Fragment implements ThreadViewable
             return;
         boolean autoUpdate = PreferenceManager
                 .getDefaultSharedPreferences(context)
-                .getBoolean(SettingsActivity.PREF_AUTOUPDATE_THREADS, true);
+                .getBoolean(SettingsActivity.PREF_AUTOUPDATE_THREADS,
+                        ResConfig.bool(context, R.bool.pref_default_autoupdate_threads));
         if (!autoUpdate) {
             if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() autoupdate disabled, exiting /" + boardCode + "/" + threadNo);
             return;
@@ -446,7 +445,8 @@ public class ThreadFragment extends Fragment implements ThreadViewable
         if (handler != null)
             handler.removeCallbacks(autoUpdateRunnable); // deschedule any current updates
         if (handler != null)
-            handler.postDelayed(autoUpdateRunnable, AUTOUPDATE_THREAD_DELAY_MS);
+            handler.postDelayed(autoUpdateRunnable,
+                ResConfig.integer(getActivity(), R.integer.thread_autoupdate_delay_ms));
         if (handler == null) {
             if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() null handler exiting /" + boardCode + "/" + threadNo);
         }
@@ -621,16 +621,17 @@ public class ThreadFragment extends Fragment implements ThreadViewable
         absListView.setOnCreateContextMenuListener(this);
         absListView.setOnScrollListener(new PauseOnScrollListener(imageLoader, true, true));
         absListView.setFastScrollEnabled(PreferenceManager
-                .getDefaultSharedPreferences(getActivity()).getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL, false));
+                .getDefaultSharedPreferences(getActivity()).getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL,
+                        ResConfig.bool(getActivity(), R.bool.pref_default_use_fast_scroll)));
+        swipeRefresh = (SwipeRefreshLayout) layout.findViewById(R.id.swipe_refresh);
+        if (swipeRefresh != null)
+            swipeRefresh.setOnRefreshListener(pullToRefreshListener);
+        new Thread(setPullToRefreshEnabledAsync).start();
     }
 
-    public void setPullToRefreshAttacher(PullToRefreshAttacher mPullToRefreshAttacher) {
-        this.mPullToRefreshAttacher = mPullToRefreshAttacher;
-        if (mPullToRefreshAttacher == null)
-            return;
-        if (absListView != null)
-            mPullToRefreshAttacher.setRefreshableView(absListView, pullToRefreshListener);
-        new Thread(setPullToRefreshEnabledAsync).start();
+    public void setRefreshing(boolean on) {
+        if (swipeRefresh != null && swipeRefresh.isRefreshing() != on)
+            swipeRefresh.setRefreshing(on);
     }
 
     private Runnable setPullToRefreshEnabledAsync = new Runnable() {
@@ -650,8 +651,8 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                 handler.post(new Runnable() {
                     @Override
                     public void run() {
-                        if (mPullToRefreshAttacher != null)
-                            mPullToRefreshAttacher.setEnabled(isEnabled);
+                        if (swipeRefresh != null)
+                            swipeRefresh.setEnabled(isEnabled);
                     }
                 });
         }
@@ -716,8 +717,8 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                             MenuItem item;
                             //if ((item = menu.findItem(R.id.refresh_menu)) != null)
                             //    item.setVisible(undead);
-                            if (mPullToRefreshAttacher != null)
-                                mPullToRefreshAttacher.setEnabled(undead);
+                            if (swipeRefresh != null)
+                                swipeRefresh.setEnabled(undead);
                             if ((item = menu.findItem(R.id.post_reply_all_menu)) != null)
                                 item.setVisible(undead);
                             //if ((item = menu.findItem(R.id.web_menu)) != null)
@@ -844,14 +845,16 @@ public class ThreadFragment extends Fragment implements ThreadViewable
             return true;
         } else if (itemId == R.id.use_volume_scroll_menu) {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
-            boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL, false);
+            boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL,
+                    ResConfig.bool(getActivity(), R.bool.pref_default_use_volume_scroll));
             pref = !pref;
             prefs.edit().putBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL, pref).apply();
             getActivity().recreate();
             return true;
         } else if (itemId == R.id.use_fast_scroll_menu) {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getActivity());
-            boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL, false);
+            boolean pref = prefs.getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL,
+                    ResConfig.bool(getActivity(), R.bool.pref_default_use_fast_scroll));
             pref = !pref;
             prefs.edit().putBoolean(SettingsActivity.PREF_USE_FAST_SCROLL, pref).apply();
             if (absListView != null)
@@ -1114,8 +1117,9 @@ public class ThreadFragment extends Fragment implements ThreadViewable
         String translateUrl = String.format(
                 URLFormatComponent.getUrl(getActivityContext(), URLFormatComponent.GOOGLE_TRANSLATE_URL_FORMAT),
                 localeCode, localeCode, escaped);
-        if (translateUrl.length() > MAX_HTTP_GET_URL_LEN)
-            translateUrl = translateUrl.substring(0, MAX_HTTP_GET_URL_LEN);
+        int maxUrlLength = ResConfig.integer(getActivity(), R.integer.max_http_get_url_len);
+        if (translateUrl.length() > maxUrlLength)
+            translateUrl = translateUrl.substring(0, maxUrlLength);
         if (DEBUG) Log.i(TAG, "translatePosts() launching url=" + translateUrl);
         ActivityDispatcher.launchUrlInBrowser(getActivityContext(), translateUrl);
         return true;

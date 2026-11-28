@@ -8,6 +8,7 @@ import android.preference.PreferenceManager;
 import android.util.Log;
 
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.component.AlphanumComparator;
 import com.karako.chanu.component.URLFormatComponent;
@@ -169,7 +170,8 @@ public class ChanBoard {
 
     public static boolean showNSFW(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        return prefs.getBoolean(SettingsActivity.PREF_SHOW_NSFW_BOARDS, false);
+        return prefs.getBoolean(SettingsActivity.PREF_SHOW_NSFW_BOARDS,
+                ResConfig.bool(context, R.bool.pref_default_show_nsfw_boards));
     }
 
     public static List<ChanBoard> getBoardsByType(Context context, BoardType boardType) {
@@ -561,7 +563,8 @@ public class ChanBoard {
 
         boolean showAdult = PreferenceManager
                 .getDefaultSharedPreferences(context)
-                .getBoolean(SettingsActivity.PREF_SHOW_NSFW_BOARDS, false);
+                .getBoolean(SettingsActivity.PREF_SHOW_NSFW_BOARDS,
+                        ResConfig.bool(context, R.bool.pref_default_show_nsfw_boards));
         List<ChanBoard> filteredBoards = new ArrayList<ChanBoard>();
         for (ChanBoard board : boards) {
             if (board != null && (board.workSafe || showAdult))

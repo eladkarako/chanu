@@ -38,8 +38,6 @@
   <string name="delete_post_response_error">Não foi possível excluir o post, resposta desconhecida</string>
   <string name="delete_post_only_image">Excluir apenas a imagem?</string>
   <string name="connect_to_billing_msg">Conectando-se ao Google Play...</string>
-  <string name="purchase_error">Não foi possível realizar a compra, tente novamente mais tarde</string>
-  <string name="purchase_success">Os anúncios foram desativados</string>
   <string name="dialog_color_picker_title">Escolha uma cor</string>
   <string name="report_post_title_type">Razão da denúncia</string>
   <string name="report_post">Denunciar</string>
@@ -308,12 +306,6 @@ Esse número foi gerado para você, mas você pode mudá-lo se quiser.</string>
   <string name="pref_about_application_gplus_sum">Junte-se a comunidade do Chanu no Google Plus</string>
   <string name="pref_about_data_category">Utiliza</string>
   <string name="pref_about_data_4chan_sum">Dados originados em tempo real via 4chan API</string>
-  <string name="pref_about_developer_category">Informações de compra</string>
-  <string name="pref_about_developer_chanapps">Chanapps Software</string>
-  <string name="pref_about_developer_chanapps_sum">Consulte nossas outras ofertas</string>
-  <string name="pref_about_store_chanapps">Loja Chanapps</string>
-  <string name="pref_about_store_chanapps_sum">Compre uma camiseta Chanu</string>
-  <string name="pref_about_contact_us">Contate-nos</string>
   <string name="pref_about_send_email">Enviar e-mail</string>
   <string name="pref_about_translations_category">Traduções</string>
   <string name="pref_about_translations_de">Alemão</string>

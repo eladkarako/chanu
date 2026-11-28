@@ -3,6 +3,9 @@
  */
 package com.karako.chanu.service;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -47,8 +50,7 @@ public class BoardParserService extends BaseChanService implements ChanIdentifie
 
     protected static final String TAG = BoardParserService.class.getSimpleName();
     private static final boolean DEBUG = false;
-    protected static final int MAX_THREAD_RETENTION_PER_BOARD = 200;
-    
+
     private static final ObjectMapper MAPPER = new ObjectMapper();
     
     static {
@@ -179,15 +181,16 @@ public class BoardParserService extends BaseChanService implements ChanIdentifie
 //                if (DEBUG) Log.i(TAG, "Added " + board.stickyPosts.length + " sticky posts from storage");
 //            }
             if (board.threads != null && board.threads.length > 0) {
-                if (board.threads.length < MAX_THREAD_RETENTION_PER_BOARD) {
+                int maxThreads = ResConfig.integer(this, R.integer.max_thread_retention_per_board);
+                if (board.threads.length < maxThreads) {
                     Collections.addAll(threads, board.threads);
                     if (DEBUG) Log.i(TAG, "Added " + board.threads.length + " threads from storage");
                 }
                 else {
-                    for (int i = 0; i < MAX_THREAD_RETENTION_PER_BOARD; i++) {
+                    for (int i = 0; i < maxThreads; i++) {
                         threads.add(board.threads[i]);
                     }
-                    if (DEBUG) Log.i(TAG, "Hit thread retention limit, adding only " + MAX_THREAD_RETENTION_PER_BOARD + " threads from storage");
+                    if (DEBUG) Log.i(TAG, "Hit thread retention limit, adding only " + maxThreads + " threads from storage");
                 }
             }
         }
@@ -304,7 +307,8 @@ public class BoardParserService extends BaseChanService implements ChanIdentifie
         if (atLeastOne) {
             try {
                 if (PreferenceManager.getDefaultSharedPreferences(context)
-                        .getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST, true))
+                        .getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST,
+                                ResConfig.bool(context, R.bool.pref_default_automatically_manage_watchlist)))
                     ChanFileStorage.cleanDeadWatchedThreads(context);
             }
             catch (IOException e) {

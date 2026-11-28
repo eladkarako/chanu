@@ -1,5 +1,8 @@
 package com.karako.chanu.component;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -72,7 +75,8 @@ public class GlobalAlarmReceiver extends BroadcastReceiver {
         NetworkProfile profile = NetworkProfileManager.instance().getCurrentProfile();
         boolean backgroundDataOnMobile = PreferenceManager
                 .getDefaultSharedPreferences(context)
-                .getBoolean(SettingsActivity.PREF_BACKGROUND_DATA_ON_MOBILE, false);
+                .getBoolean(SettingsActivity.PREF_BACKGROUND_DATA_ON_MOBILE,
+                        ResConfig.bool(context, R.bool.pref_default_background_data_on_mobile));
         if (DEBUG) Log.i(TAG, "updateAndFetch network profile=" + profile + " health=" + profile.getConnectionHealth());
         if (profile.getConnectionHealth() == NetworkProfile.Health.NO_CONNECTION ||
                 profile.getConnectionHealth() == NetworkProfile.Health.BAD) {

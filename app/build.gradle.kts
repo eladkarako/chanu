@@ -371,7 +371,6 @@ println("[ABI] ============================================\n")
 // ============================================================================
 
 dependencies {
-    implementation(project(":pulltorefresh"))
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
     implementation(libs.androidx.core)
@@ -379,6 +378,7 @@ dependencies {
     implementation(libs.androidx.loader)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.viewpager2)
+    implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.androidx.drawerlayout)
     implementation(libs.androidx.localbroadcastmanager)
     implementation(libs.androidx.legacy.support.v4)
@@ -388,6 +388,7 @@ dependencies {
     implementation(libs.glide.okhttp3)
 
     implementation(libs.okhttp)
+    implementation(libs.okhttp.brotli)
     debugImplementation(libs.okhttp.logging)
 
     implementation(libs.jackson.databind)

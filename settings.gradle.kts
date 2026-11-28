@@ -22,5 +22,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "chanu"
 include(":app")
-include(":pulltorefresh")
-project(":pulltorefresh").projectDir = file("libs/pulltorefresh")

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Boolean defaults and feature flags.
+
+    These values used to live as literals inside Java calls such as
+    `prefs.getBoolean(KEY, true)`. Keeping them here means the default for a
+    preference is declared once, can be reviewed next to the other defaults, and
+    no longer has to be guessed from code. `res/xml/preferences*.xml` uses the
+    same values through `android:defaultValue`; the Java side reads them through
+    `com.karako.chanu.util.ResConfig.prefBoolean()`.
+-->
+<resources>
+
+    <!-- Board / thread display -->
+    <bool name="pref_default_show_nsfw_boards">false</bool>
+    <bool name="pref_default_use_abbrev_boards">false</bool>
+    <bool name="pref_default_hide_last_replies">false</bool>
+    <bool name="pref_default_use_volume_scroll">false</bool>
+    <bool name="pref_default_use_fast_scroll">false</bool>
+    <bool name="pref_default_autoupdate_threads">true</bool>
+
+    <!-- Notifications, background work and cache management -->
+    <bool name="pref_default_notifications">true</bool>
+    <bool name="pref_default_background_data_on_mobile">false</bool>
+    <bool name="pref_default_automatically_manage_watchlist">true</bool>
+
+    <!-- Accounts, posting and sharing -->
+    <bool name="pref_default_use_https">true</bool>
+    <bool name="pref_default_pass_enabled">false</bool>
+    <bool name="pref_default_share_image_url">false</bool>
+    <bool name="pref_default_download_nomedia">false</bool>
+
+    <!-- Advanced / diagnostics -->
+    <bool name="pref_default_force_english">false</bool>
+
+    <!-- Network engine -->
+    <bool name="pref_default_enable_quic">true</bool>
+    <bool name="pref_default_prefer_http2">true</bool>
+    <bool name="pref_default_enable_brotli">true</bool>
+    <bool name="pref_default_image_preload">true</bool>
+
+</resources>

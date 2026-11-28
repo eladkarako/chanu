@@ -1,5 +1,6 @@
 package com.karako.chanu.activity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
@@ -500,7 +501,8 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
     }
 
     private boolean isPassEnabled() {
-        return ensurePrefs().getBoolean(SettingsActivity.PREF_PASS_ENABLED, false);
+        return ensurePrefs().getBoolean(SettingsActivity.PREF_PASS_ENABLED,
+                ResConfig.bool(this, R.bool.pref_default_pass_enabled));
     }
 
     private boolean isPassAvailable() {
@@ -883,7 +885,7 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
     }
 
     private void sage() {
-        emailText.setText("sage"); // 4chan way to post without bumping
+        emailText.setText(R.string.post_email_sage); // 4chan way to post without bumping
     }
 
     private void startGallery() {
@@ -1304,7 +1306,8 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
             }
 
             // auto-add to watchlist
-            if (PreferenceManager.getDefaultSharedPreferences(PostReplyActivity.this).getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST, true)) new Thread(new Runnable() {
+            if (PreferenceManager.getDefaultSharedPreferences(PostReplyActivity.this).getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST,
+                    ResConfig.bool(PostReplyActivity.this, R.bool.pref_default_automatically_manage_watchlist))) new Thread(new Runnable() {
                 @Override
                 public void run() {
                     ChanThread thread = new ChanThread();

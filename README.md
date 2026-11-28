@@ -41,7 +41,12 @@ a QUIC-capable network stack, and a Glide-backed gallery.
 - API and image traffic through a single `ChanHttpClient`:
   - OkHttp for posting, multipart uploads, image downloads and fallback.
   - Bundled Cronet with optional QUIC for API `GET` requests.
-  - Selectable engine and QUIC toggle under **Settings → Network**.
+  - Brotli compression on both transports: Cronet negotiates it directly, and
+    OkHttp is wrapped with `okhttp-brotli`, so API responses, HTML scraping and
+    image downloads request `Accept-Encoding: br, gzip` and shrink on HTTP/1.1,
+    HTTP/2 and HTTP/3 over QUIC.
+  - Selectable engine, QUIC, HTTP/2 and Brotli toggles under
+    **Settings → Network**. All three default to on.
 - Disk-backed API cache that serves unchanged responses for **5 minutes** and then
   revalidates with `If-None-Match` / `If-Modified-Since`, falling back to the cached body
   when the network is unavailable.
@@ -52,6 +57,9 @@ a QUIC-capable network stack, and a Glide-backed gallery.
   views and configurable cache sizes.
 - Current 4chan JSON API (boards, catalog, threads, posting, reporting, deletion).
 - No ads, analytics or third-party tracking SDKs.
+- No in-app donations, store links or purchase prompts. The only purchase entry is the
+  optional **4chan Pass** sign-in under Settings; the legacy **Chanapps Store**
+  ("Buy a Chanu T-shirt") section and its dead fragment/resources were removed.
 - No Google Play Services, Chrome or system Cronet requirement: the bundled Cronet native
   library is used when it loads and OkHttp takes over otherwise.
 - Split APKs for `armeabi-v7a`, `arm64-v8a`, `x86` and `x86_64`, plus a universal APK, each
@@ -61,6 +69,25 @@ a QUIC-capable network stack, and a Glide-backed gallery.
   inspection.
 - Android 13+ per-app language selection, generated automatically from the real
   `values-*` translation folders.
+- Modern AndroidX `SwipeRefreshLayout` replaces the unmaintained 2013
+  ActionBar-PullToRefresh library. The old library moved the system decor view's
+  children into a custom `FrameLayout` while removing them by index; on a
+  configuration change such as `Activity.recreate()` it added a `null` child and
+  killed the app with `Cannot add a null child view to a ViewGroup`. Pull-to-refresh
+  now lives in the board and thread layouts as a normal one-child container, so
+  theme, font-size, autoload-image and NSFW changes can recreate the activity
+  safely. The old `libs/pulltorefresh` module has been removed from the repository;
+  its history remains in git.
+- Configuration lives in Android resources instead of scattered literals. User-facing
+  text such as “No application can play this video”, “Attached image”, “Board is up to
+  date” and “sage” is in `strings.xml`; preference defaults are in `bools.xml` and
+  referenced as `@bool/...`; runtime tuning values such as cache sizes, timeouts,
+  delays, retention limits and widget thread counts are in `integers.xml`. Java reads
+  them through `ResConfig`, so a value can be changed in one place without touching
+  code. Values that Android resources cannot safely express stay in Java on purpose:
+  resource ids are not compile-time constants, so `switch` labels, Intent request
+  codes, loader/message ids, database column indexes, bit flags and static-initializer
+  capacities remain literals.
 
 <hr/>
 
@@ -139,21 +166,42 @@ tools\__verify_apk.cmd
 | `app/src/main/java/com/karako/chanu/service/PopularThreadsScraper.java` | Catalog-based Popular/Latest board assembly |
 | `app/src/main/java/com/karako/chanu/loader/` | Glide model, fetcher and disk cache |
 | `app/src/main/java/com/karako/chanu/activity/GalleryViewActivity.java` | ViewPager2/RecyclerView gallery |
-| `app/src/main/res/xml/preferences.xml` | Network and image-cache tuning |
+| `app/src/main/res/values/strings.xml` | UI text and numeric preference defaults stored as strings |
+| `app/src/main/res/values/bools.xml` | Boolean preference and feature defaults |
+| `app/src/main/res/values/integers.xml` | Runtime integer tuning: timeouts, caches, delays, widget limits |
+| `app/src/main/java/com/karako/chanu/util/ResConfig.java` | Typed resource and preference-default reader |
+| `app/src/main/res/xml/preferences.xml` | Network and image-cache tuning, defaults referenced from resources |
 | `app/src/test/` | JVM tests for request building, ordering and board codes |
 | `app/src/androidTest/` | Device tests for the manifest, generated languages and API cache |
 | `buildSrc/` | `GenerateLanguageResources`: scans `values-*` and writes the language list |
 | `tools/` | Node.js helpers for builds, AVDs, installation, tests and diagnostics |
-| `libs/pulltorefresh/` | Vendored pull-to-refresh library module |
 
 <hr/>
 
 ## Tests
 
 ```powershell
+tools\run-tests.bat                 :: Node.js suite (static, build, device, Gradle)
+tools\run-tests.bat -Tag static,unit :: fast checks with no emulator or APK
 tools\run-unit-tests.bat
 tools\run-instrumented-tests.bat --start-emulator
 ```
+
+The Node.js suite in [`tools/test/`](tools/test/README.md) covers the version
+scheme, Gradle configuration, manifest, ProGuard keep rules, release APK
+packaging, signatures, bundled Cronet libraries, the R8 output and a real
+install/launch smoke test of the release APK. It also wraps the JVM and
+instrumented Gradle suites, so one command runs everything.
+
+Menu coverage is part of that suite. `menus.test.js` parses every file under
+`app/src/main/res/menu` and proves that every visible, clickable item has a Java
+handler, that every `R.id.*_menu` used by Java still exists, that every non-empty
+menu resource is inflated, and that the NSFW, theme, font-size and
+autoload-image entries still reach `PreferenceDialogs`. On a device,
+`device.test.js` opens the board overflow menu, expands **View Options**, toggles
+**NSFW Boards** twice and changes the theme, then asserts that the process
+survives each `recreate()` and that logcat contains no `FATAL EXCEPTION`. That is
+the direct regression test for the “clicking NSFW closes the app” crash.
 
 Unit tests are pure JVM and need no emulator. Instrumented tests build both APKs,
 then install and run on the connected device; the test package is

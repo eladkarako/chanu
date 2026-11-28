@@ -37,8 +37,6 @@
   <string name="delete_post_response_error">No se pudo borrar la publicación, respuesta desconocida</string>
   <string name="delete_post_only_image">¿Borrar sólo la imagen?</string>
   <string name="connect_to_billing_msg">Conectando a Google Play...</string>
-  <string name="purchase_error">No se pudo comprar, inténtelo más tarde</string>
-  <string name="purchase_success">Los anuncios fueron removidos</string>
   <string name="dialog_color_picker_title">Elegir un color</string>
   <string name="report_post_title_type">Motivo de la denuncia</string>
   <string name="report_post">Denunciar</string>
@@ -305,12 +303,6 @@
   <string name="pref_about_application_gplus_sum">Únete a la comunidad Chanu en Google Plus</string>
   <string name="pref_about_data_category">Usos</string>
   <string name="pref_about_data_4chan_sum">Los datos son suministrados en vivo a través de la API de 4chan</string>
-  <string name="pref_about_developer_category">Información de compra</string>
-  <string name="pref_about_developer_chanapps">Software Chanapps</string>
-  <string name="pref_about_developer_chanapps_sum">Vea nuestras otras ofertas</string>
-  <string name="pref_about_store_chanapps">Tienda Chanapps</string>
-  <string name="pref_about_store_chanapps_sum">Comprar una camiseta Chanu</string>
-  <string name="pref_about_contact_us">Contacte con nosotros</string>
   <string name="pref_about_send_email">Enviar correo electrónico</string>
   <string name="pref_about_translations_category">Traducciones</string>
   <string name="pref_about_translations_de">Alemán</string>

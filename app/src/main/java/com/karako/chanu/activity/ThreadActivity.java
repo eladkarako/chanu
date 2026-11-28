@@ -1,5 +1,6 @@
 package com.karako.chanu.activity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
@@ -41,7 +42,6 @@ import com.karako.chanu.viewer.BoardViewer;
 import com.karako.chanu.viewer.ThreadViewer;
 import com.karako.chanu.loader.ImageLoader;
 import com.karako.chanu.loader.PauseOnScrollListener;
-import uk.co.senab.actionbarpulltorefresh.library.PullToRefreshAttacher;
 
 /**
  * Created with IntelliJ IDEA.
@@ -76,7 +76,6 @@ public class ThreadActivity
     protected String query = "";
     protected MenuItem searchMenuItem;
     protected long postNo; // for direct jumps from latest post / recent images
-    protected PullToRefreshAttacher mPullToRefreshAttacher;
     protected boolean narrowTablet;
     protected View layout;
 
@@ -155,13 +154,6 @@ public class ThreadActivity
         layout = getLayoutInflater().inflate(R.layout.thread_activity_layout, null);
         contentFrame.addView(layout);
 
-        try {
-            mPullToRefreshAttacher = new PullToRefreshAttacher(this, new PullToRefreshAttacher.Options());
-        }
-        catch (OutOfMemoryError e) {
-            Log.e(TAG, "createViews() couldn't load pull to refresh, out of memory");
-            mPullToRefreshAttacher = null;
-        }
         ThreadViewer.initStatics(getApplicationContext(), ThemeSelector.instance(getApplicationContext()).isDark());
 
         narrowTablet = getResources().getBoolean(R.bool.narrow_tablet);
@@ -827,13 +819,9 @@ public class ThreadActivity
         public void setPrimaryItem(ViewGroup container, int position, Object object) {
             ThreadFragment fragment = (ThreadFragment)object;
             if (primaryItem != fragment && fragment.getChanActivityId().threadNo > 0) {
-                if (DEBUG) Log.i(TAG, "setPrimaryItem pos=" + position + " obj=" + fragment
-                        + " rebinding mPullToRefreshAttacher");
-                if (primaryItem != null)
-                    primaryItem.setPullToRefreshAttacher(null);
+                if (DEBUG) Log.i(TAG, "setPrimaryItem pos=" + position + " obj=" + fragment);
                 primaryItem = fragment;
                 primaryItem.fetchIfNeeded(handler);
-                fragment.setPullToRefreshAttacher(mPullToRefreshAttacher);
                 if (onTablet()) {
                     int first = boardGrid.getFirstVisiblePosition();
                     int last = boardGrid.getLastVisiblePosition();
@@ -884,9 +872,10 @@ public class ThreadActivity
     @Override
     public void setProgress(boolean on) {
         if (DEBUG) Log.i(TAG, "setProgress(" + on + ")");
-        if (mPullToRefreshAttacher != null) {
-            if (DEBUG) Log.i(TAG, "mPullToRefreshAttacher.setRefreshing(" + on + ")");
-            mPullToRefreshAttacher.setRefreshing(on);
+        ThreadFragment fragment = getCurrentFragment();
+        if (fragment != null) {
+            if (DEBUG) Log.i(TAG, "fragment.setRefreshing(" + on + ")");
+            fragment.setRefreshing(on);
         }
     }
 
@@ -924,7 +913,8 @@ public class ThreadActivity
         boardGrid.setOnItemClickListener(boardGridListener);
         boardGrid.setOnScrollListener(new PauseOnScrollListener(imageLoader, true, true));
         boardGrid.setFastScrollEnabled(PreferenceManager.getDefaultSharedPreferences(this)
-                .getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL, false));
+                .getBoolean(SettingsActivity.PREF_USE_FAST_SCROLL,
+                        ResConfig.bool(this, R.bool.pref_default_use_fast_scroll)));
     }
 
     protected void onBoardsTabletLoadFinished(Cursor data) {
@@ -1125,7 +1115,8 @@ public class ThreadActivity
         }
         AbsListView absListView = fragment.getAbsListView();
         boolean handled = PreferenceManager.getDefaultSharedPreferences(this)
-                .getBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL, false)
+                .getBoolean(SettingsActivity.PREF_USE_VOLUME_SCROLL,
+                        ResConfig.bool(this, R.bool.pref_default_use_volume_scroll))
             && ListViewKeyScroller.dispatchKeyEvent(event, absListView);
         if (handled)
             return true;

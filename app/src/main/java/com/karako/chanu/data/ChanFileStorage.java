@@ -1,5 +1,8 @@
 package com.karako.chanu.data;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import java.io.*;
 import java.nio.channels.FileChannel;
 import java.util.*;
@@ -666,13 +669,45 @@ public class ChanFileStorage {
 
     private static final String CHANU_FOLDER = "Chanu";
 
+    /**
+     * Creates {@code directory} if needed and reports whether it can be written.
+     *
+     * <p>Android 10 and newer block direct writes to public directories such as
+     * {@code Pictures} even when the legacy permission is declared, so callers
+     * must be prepared to fall back to app-specific external storage.</p>
+     */
+    private static boolean ensureWritableDirectory(File directory) {
+        if (directory == null) {
+            return false;
+        }
+        if (!directory.isDirectory() && !directory.mkdirs() && !directory.isDirectory()) {
+            return false;
+        }
+        return directory.canWrite();
+    }
+
     public static File getDownloadFolder(Context context, String boardCode, long threadNo, boolean isSingleImage) {
         String configuredPath = PreferenceManager.getDefaultSharedPreferences(context)
                 .getString(SettingsActivity.PREF_DOWNLOAD_LOCATION, null);
         String defaultPath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES) + FILE_SEP + CHANU_FOLDER;
         String suffix = getDownloadSubfolder(context, boardCode, threadNo, isSingleImage);
         String downloadPath = configuredPath != null ? configuredPath + suffix : defaultPath + suffix;
-        return new File(downloadPath);
+        File preferred = new File(downloadPath);
+        if (ensureWritableDirectory(preferred)) {
+            return preferred;
+        }
+
+        // Modern Android denies direct writes to shared collections. Keep the
+        // download working by using the app-specific external Pictures folder;
+        // the file manager and the in-app gallery can still reach it.
+        File fallbackBase = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (fallbackBase == null) {
+            fallbackBase = new File(context.getFilesDir(), "Pictures");
+        }
+        File fallback = new File(fallbackBase, CHANU_FOLDER + suffix);
+        ensureWritableDirectory(fallback);
+        Log.w(TAG, "Download folder " + preferred + " is not writable; using " + fallback);
+        return fallback;
     }
 
     private static String getDownloadSubfolder(Context context, String boardCode, long threadNo, boolean isSingleImage) {
@@ -913,7 +948,8 @@ public class ChanFileStorage {
             storeBoardData(context, watchlist);
             if (PreferenceManager
                     .getDefaultSharedPreferences(context)
-                    .getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST, true))
+                    .getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST,
+                            ResConfig.bool(context, R.bool.pref_default_automatically_manage_watchlist)))
                 ChanFileStorage.cleanDeadWatchedThreads(context);
             BoardActivity.refreshWatchlist(context);
         }

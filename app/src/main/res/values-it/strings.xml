@@ -37,8 +37,6 @@
   <string name="delete_post_response_error">Impossibile cancellare il messaggio, risposta sconosciuta</string>
   <string name="delete_post_only_image">Vuoi cancellare la Sola Immagine?</string>
   <string name="connect_to_billing_msg">Mi sto connettendo al Google Play...</string>
-  <string name="purchase_error">Non è stato possibile effettuare l\'acquisto, riprova più tardi</string>
-  <string name="purchase_success">Le pubblicità sono ora disabilitate</string>
   <string name="dialog_color_picker_title">Scegli un Colore</string>
   <string name="report_post_title_type">Ragione per il rapporto</string>
   <string name="report_post">Rapporto</string>
@@ -313,12 +311,6 @@ o è illegale visualizzare il contenuto limitato nella tua giurisdizione.
   <string name="pref_about_application_gplus_sum">Unisciti alla comunità Chanu su Google Plus</string>
   <string name="pref_about_data_category">Usi</string>
   <string name="pref_about_data_4chan_sum">Dati provenienti in tempo reale tramite l\'API di 4chan</string>
-  <string name="pref_about_developer_category">Informazioni sull\'Acquisto</string>
-  <string name="pref_about_developer_chanapps">Chanapps Software</string>
-  <string name="pref_about_developer_chanapps_sum">Vedi le nostre altre offerte</string>
-  <string name="pref_about_store_chanapps">Negozio Chanapps </string>
-  <string name="pref_about_store_chanapps_sum">Acquista una maglietta Chanu</string>
-  <string name="pref_about_contact_us">Contattaci</string>
   <string name="pref_about_send_email">Invia un\'email</string>
   <string name="pref_about_translations_category">Traduzioni</string>
   <string name="pref_about_translations_de">Tedesco</string>

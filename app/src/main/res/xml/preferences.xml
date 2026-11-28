@@ -110,21 +110,21 @@
             android:title="@string/pref_notifications"
             android:summaryOn="@string/pref_notifications_summ_on"
             android:summaryOff="@string/pref_notifications_summ_off"
-            android:defaultValue="true" />
+            android:defaultValue="@bool/pref_default_notifications" />
 
     <CheckBoxPreference
             android:key="pref_autoupdate_threads"
             android:title="@string/pref_autoupdate_threads"
             android:summaryOn="@string/pref_autoupdate_threads_summ_on"
             android:summaryOff="@string/pref_autoupdate_threads_summ_off"
-            android:defaultValue="true" />
+            android:defaultValue="@bool/pref_default_autoupdate_threads" />
 
     <CheckBoxPreference
             android:key="pref_background_data_on_mobile"
             android:title="@string/pref_background_data"
             android:summaryOn="@string/pref_background_data_summ_on"
             android:summaryOff="@string/pref_background_data_summ_off"
-            android:defaultValue="false" />
+            android:defaultValue="@bool/pref_default_background_data_on_mobile" />
 
     <com.karako.chanu.component.CacheSizePreference
                 android:key="pref_cache_size"
@@ -252,21 +252,21 @@
                 android:title="@string/pref_automatically_manage_watchlist"
                 android:summaryOn="@string/pref_automatically_manage_watchlist_summ_on"
                 android:summaryOff="@string/pref_automatically_manage_watchlist_summ_off"
-                android:defaultValue="true" />
+                android:defaultValue="@bool/pref_default_automatically_manage_watchlist" />
 
         <CheckBoxPreference
                 android:key="pref_use_https"
                 android:title="@string/pref_use_https"
                 android:summaryOn="@string/pref_use_https_summ_on"
                 android:summaryOff="@string/pref_use_https_summ_off"
-                android:defaultValue="true" />
+                android:defaultValue="@bool/pref_default_use_https" />
 
         <CheckBoxPreference
                 android:key="pref_share_image_url"
                 android:title="@string/pref_share_image_url"
                 android:summaryOn="@string/pref_share_image_url_summ_on"
                 android:summaryOff="@string/pref_share_image_url_summ_off"
-                android:defaultValue="false"
+                android:defaultValue="@bool/pref_default_share_image_url"
                 />
 
         <CheckBoxPreference
@@ -274,7 +274,7 @@
                 android:title="@string/pref_download_nomedia"
                 android:summaryOn="@string/pref_download_nomedia_summ_on"
                 android:summaryOff="@string/pref_download_nomedia_summ_off"
-                android:defaultValue="false"
+                android:defaultValue="@bool/pref_default_download_nomedia"
                 />
 
         <CheckBoxPreference
@@ -282,7 +282,7 @@
                 android:title="@string/pref_force_english"
                 android:summaryOn="@string/pref_force_english_summ_on"
                 android:summaryOff="@string/pref_force_english_summ_off"
-                android:defaultValue="false"
+                android:defaultValue="@bool/pref_default_force_english"
                 />
 
         <Preference
@@ -325,76 +325,76 @@
                 android:summary="@string/pref_network_engine_summ"
                 android:entries="@array/pref_network_engine_entries"
                 android:entryValues="@array/pref_network_engine_entry_values"
-                android:defaultValue="cronet" />
+                android:defaultValue="@string/pref_default_network_engine" />
 
         <CheckBoxPreference
                 android:key="pref_enable_quic"
                 android:title="@string/pref_enable_quic"
                 android:summaryOn="@string/pref_enable_quic_summ_on"
                 android:summaryOff="@string/pref_enable_quic_summ_off"
-                android:defaultValue="true" />
+                android:defaultValue="@bool/pref_default_enable_quic" />
 
         <CheckBoxPreference
                 android:key="pref_prefer_http2"
                 android:title="@string/pref_prefer_http2"
                 android:summaryOn="@string/pref_prefer_http2_summ_on"
                 android:summaryOff="@string/pref_prefer_http2_summ_off"
-                android:defaultValue="true" />
+                android:defaultValue="@bool/pref_default_prefer_http2" />
 
         <CheckBoxPreference
                 android:key="pref_enable_brotli"
                 android:title="@string/pref_enable_brotli"
                 android:summaryOn="@string/pref_enable_brotli_summ_on"
                 android:summaryOff="@string/pref_enable_brotli_summ_off"
-                android:defaultValue="true" />
+                android:defaultValue="@bool/pref_default_enable_brotli" />
 
         <EditTextPreference
                 android:key="pref_api_cache_ttl_minutes"
                 android:title="@string/pref_api_cache_ttl"
                 android:summary="@string/pref_api_cache_ttl_summ"
-                android:defaultValue="5"
+                android:defaultValue="@string/pref_default_api_cache_ttl_minutes"
                 android:inputType="number" />
 
         <EditTextPreference
                 android:key="pref_api_cache_size_mb"
                 android:title="@string/pref_api_cache_size"
                 android:summary="@string/pref_api_cache_size_summ"
-                android:defaultValue="32"
+                android:defaultValue="@string/pref_default_api_cache_size_mb"
                 android:inputType="number" />
 
         <EditTextPreference
                 android:key="pref_http_cache_size_mb"
                 android:title="@string/pref_http_cache_size"
                 android:summary="@string/pref_http_cache_size_summ"
-                android:defaultValue="64"
+                android:defaultValue="@string/pref_default_http_cache_size_mb"
                 android:inputType="number" />
 
         <EditTextPreference
                 android:key="pref_glide_disk_cache_mb"
                 android:title="@string/pref_glide_disk_cache"
                 android:summary="@string/pref_glide_disk_cache_summ"
-                android:defaultValue="512"
+                android:defaultValue="@string/pref_default_glide_disk_cache_mb"
                 android:inputType="number" />
 
         <EditTextPreference
                 android:key="pref_glide_memory_percent"
                 android:title="@string/pref_glide_memory_percent"
                 android:summary="@string/pref_glide_memory_percent_summ"
-                android:defaultValue="25"
+                android:defaultValue="@string/pref_default_glide_memory_percent"
                 android:inputType="number" />
 
         <EditTextPreference
                 android:key="pref_read_timeout_seconds"
                 android:title="@string/pref_read_timeout"
                 android:summary="@string/pref_read_timeout_summ"
-                android:defaultValue="30"
+                android:defaultValue="@string/pref_default_read_timeout_seconds"
                 android:inputType="number" />
 
         <EditTextPreference
                 android:key="pref_connect_timeout_seconds"
                 android:title="@string/pref_connect_timeout"
                 android:summary="@string/pref_connect_timeout_summ"
-                android:defaultValue="15"
+                android:defaultValue="@string/pref_default_connect_timeout_seconds"
                 android:inputType="number" />
 
         <CheckBoxPreference
@@ -402,7 +402,7 @@
                 android:title="@string/pref_image_preload"
                 android:summaryOn="@string/pref_image_preload_summ_on"
                 android:summaryOff="@string/pref_image_preload_summ_off"
-                android:defaultValue="true" />
+                android:defaultValue="@bool/pref_default_image_preload" />
 
     </PreferenceScreen>
 

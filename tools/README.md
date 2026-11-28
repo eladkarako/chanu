@@ -110,12 +110,45 @@ screenshot, force-stop, and clear app data.
 ## Tests
 
 ```bat
+tools\run-tests.bat                       :: everything (static, build, device, Gradle)
+tools\run-tests.bat -Tag static,unit      :: fast checks, no APK or emulator
+tools\run-tests.bat -Filter version       :: one topic
+tools\run-tests.bat -List                 :: print every registered test
+tools\run-tests.bat -RequireArtifacts     :: fail instead of skipping missing APKs
+tools\run-tests.bat -RequireDevice        :: fail instead of skipping without adb
 tools\run-unit-tests.bat
 tools\run-unit-tests.bat com.karako.chanu.component.AlphanumComparatorTest
 tools\run-instrumented-tests.bat
 tools\run-instrumented-tests.bat com.karako.chanu.ChanuSmokeInstrumentedTest
 tools\run-instrumented-tests.bat --start-emulator
 ```
+
+`run-tests.bat` is the Node.js suite in `tools\test\`. It uses only Node.js
+built-ins and registers every check in one runner; see
+[`tools\test\README.md`](test/README.md) for the suite list. Tests tagged
+`build` inspect the release APKs, tests tagged `device` install and launch the
+release build, and tests tagged `gradle` call the two wrappers below. Missing
+artifacts or devices are skipped by default, which keeps the fast pass useful on
+a fresh checkout.
+
+The `static` pass also includes `menus.test.js`, which walks every
+`res/menu/*.xml` file and proves that each visible item has a Java handler and
+that every `R.id.*_menu` used by code still exists. The `device` pass opens the
+board overflow menu and **View Options**, toggles **NSFW Boards** twice, changes
+the theme, and fails if any `recreate()` produces a `FATAL EXCEPTION`. That is the
+regression guard for the crash that happened when the old ActionBar-PullToRefresh
+library moved the decor view's children on a configuration change.
+
+The static pass also guards the resource-extraction work. `source.test.js` reads
+`values/strings.xml`, `values/bools.xml`, `values/integers.xml` and
+`res/xml/preferences.xml` and fails when a preference default goes back to a
+literal `true`, `false` or bare number, when a required string or integer is
+missing, or when the string form used by an `EditTextPreference` and the integer
+form used by Java drift apart. `repo-hygiene.test.js` checks that the changelog
+still documents both the refresh-library crash and the resource pass. Compile-time
+constants are deliberately not asserted here: resource ids cannot be used in
+`switch` labels, annotations, request codes, loader/message ids, database column
+indexes or bit flags, so those stay in Java.
 
 Unit tests run on the JVM and need no emulator. Instrumented tests build both
 APKs first, then install and run them on the connected device; `--start-emulator`

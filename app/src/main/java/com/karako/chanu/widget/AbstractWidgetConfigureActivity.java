@@ -11,6 +11,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.*;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.data.ChanBoard;
 import com.karako.chanu.data.ChanFileStorage;
 import com.karako.chanu.data.ChanPost;
@@ -32,7 +33,6 @@ public abstract class AbstractWidgetConfigureActivity extends FragmentActivity {
 
     public static final String TAG = AbstractWidgetConfigureActivity.class.getSimpleName();
     private static final boolean DEBUG = false;
-    private static final long DELAY_BOARD_IMAGE_MS = 5 * 1000; // give board fetch time to finish
 
     protected int appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID;
     protected WidgetConf widgetConf;
@@ -164,7 +164,7 @@ public abstract class AbstractWidgetConfigureActivity extends FragmentActivity {
                         public void run() {
                             setBoardImages();
                         }
-                    }, DELAY_BOARD_IMAGE_MS);
+                    }, ResConfig.integer(context, R.integer.widget_image_delay_ms));
                 }
             }
 

@@ -11,7 +11,6 @@ import android.util.Pair;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.widget.Toast;
 import android.util.Log;
 import com.karako.chanu.component.*;
 import com.karako.chanu.data.ChanBoard;
@@ -29,8 +28,6 @@ public class AboutActivity extends Activity implements ChanIdentifiedActivity, T
 
     protected static final boolean DEBUG = false;
     public static final String TAG = AboutActivity.class.getSimpleName();
-    public static final String PREF_PURCHASE_CATEGORY = "pref_about_developer_category";
-    public static final int PURCHASE_REQUEST_CODE = 1987;
 
     protected int themeId;
     protected ThemeSelector.ThemeReceiver broadcastThemeReceiver;
@@ -140,18 +137,6 @@ public class AboutActivity extends Activity implements ChanIdentifiedActivity, T
             return true;
         }
         return super.onOptionsItemSelected(item);
-    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        if (DEBUG) Log.i(TAG, "onActivityResult requestCode=" + requestCode + " resultCode=" + resultCode + " data=" + data);
-        if (requestCode != PURCHASE_REQUEST_CODE)
-            return;
-        if (resultCode != RESULT_OK) {
-            Log.e(TAG, "Error while processing purchase request resultCode=" + resultCode);
-            Toast.makeText(this, R.string.purchase_error, Toast.LENGTH_SHORT).show();
-            return;
-        }
     }
 
     @Override

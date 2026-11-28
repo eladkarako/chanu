@@ -45,9 +45,6 @@
 </string>
   <string name="delete_post_only_image">画像のみを削除しますか？</string>
   <string name="connect_to_billing_msg">Google Playに接続しています…</string>
-  <string name="purchase_error">購入できませんでした。後でやり直してください
-</string>
-  <string name="purchase_success">広告を非表示にしました</string>
   <string name="dialog_color_picker_title">色を選択</string>
   <string name="report_post_title_type">報告の理由</string>
   <string name="report_post">報告</string>
@@ -377,13 +374,6 @@
   <string name="pref_about_data_category">が使っているのは</string>
   <string name="pref_about_data_4chan_sum">リアルタイムデータは4chan APIで取得しています
 </string>
-  <string name="pref_about_developer_category">購入情報</string>
-  <string name="pref_about_developer_chanapps">Chanapps ソフトウェア</string>
-  <string name="pref_about_developer_chanapps_sum">他のおすすめを見る</string>
-  <string name="pref_about_store_chanapps">Chanapps ストア
-</string>
-  <string name="pref_about_store_chanapps_sum">Chanu Tシャツを購入</string>
-  <string name="pref_about_contact_us">お問い合わせ</string>
   <string name="pref_about_send_email">メールアドレス</string>
   <string name="pref_about_translations_category">翻訳</string>
   <string name="pref_about_translations_de">ドイツ語</string>

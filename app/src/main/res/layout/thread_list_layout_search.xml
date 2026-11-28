@@ -10,10 +10,16 @@
     <include layout="@layout/board_search_results_bar"
             />
 
-    <ListView
-            android:id="@+id/thread_list_view"
-            style="@style/ThreadListView"
-            android:layout_below="@+id/board_search_results_bar"
-    />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/board_search_results_bar">
+
+        <ListView
+                android:id="@+id/thread_list_view"
+                style="@style/ThreadListView"
+                />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
 </RelativeLayout>

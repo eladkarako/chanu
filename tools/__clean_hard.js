@@ -83,7 +83,6 @@ runMain(async () => {
         path.join(REPO_ROOT, 'app', 'build'),
         path.join(REPO_ROOT, 'buildSrc', 'build'),
         path.join(REPO_ROOT, 'buildSrc', '.gradle'),
-        path.join(REPO_ROOT, 'libs', 'pulltorefresh', 'build'),
         path.join(REPO_ROOT, '.gradle'),
         path.join(REPO_ROOT, '.kotlin'),
     ];

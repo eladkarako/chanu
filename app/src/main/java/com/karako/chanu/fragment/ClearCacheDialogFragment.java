@@ -12,6 +12,7 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.component.NotificationComponent;
 import com.karako.chanu.data.ChanFileStorage;
@@ -85,7 +86,8 @@ public class ClearCacheDialogFragment extends DialogFragment {
                 Toast.makeText(context, R.string.pref_clear_cache_already_running, Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS, true)) {
+            if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS,
+                    ResConfig.bool(context, R.bool.pref_default_notifications))) {
                 Toast.makeText(context, R.string.pref_clear_cache_pre_execute_no_notify, Toast.LENGTH_SHORT).show();
                 return;
             }

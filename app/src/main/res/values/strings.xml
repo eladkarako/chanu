@@ -42,8 +42,6 @@
 
     <!-- billing -->
     <string name="connect_to_billing_msg">Connecting to Google Play...</string>
-    <string name="purchase_error">Couldn\'t purchase, try again later</string>
-    <string name="purchase_success">Ads are now disabled</string>
     <string name="dialog_color_picker_title">Pick a Color</string>
 
     <!-- report post -->
@@ -342,13 +340,12 @@
     <string name="pref_about_application_gplus">Visit Us</string>
     <string name="pref_about_application_gplus_sum">Join the Chanu community on Google Plus</string>
     <string name="pref_about_data_category">Uses</string>
+    <string name="pref_about_credits_category">Credits</string>
+    <string name="pref_about_credit_rebuild">Chanu (modernized rebuild)</string>
+    <string name="pref_about_credit_rebuild_sum">Elad Karako — github.com/eladkarako/chanu</string>
+    <string name="pref_about_credit_original">Original Chanu</string>
+    <string name="pref_about_credit_original_sum">grzegorznittner — github.com/grzegorznittner/chanu</string>
     <string name="pref_about_data_4chan_sum">Data sourced live via the 4chan API</string>
-    <string name="pref_about_developer_category">Purchase Info</string>
-    <string name="pref_about_developer_chanapps">Chanapps Software</string>
-    <string name="pref_about_developer_chanapps_sum">See our other offerings</string>
-    <string name="pref_about_store_chanapps">Chanapps Store</string>
-    <string name="pref_about_store_chanapps_sum">Buy a Chanu T-shirt</string>
-    <string name="pref_about_contact_us">Contact Us</string>
     <string name="pref_about_send_email">Send email</string>
     <string name="pref_about_translations_category">Translations</string>
     <string name="pref_about_translations_de">German</string>
@@ -1484,5 +1481,25 @@ We will remove anything that remotely breaks this rule.</p>
     <string name="pref_image_preload">Preload images</string>
     <string name="pref_image_preload_summ_on">Thumbnails are fetched ahead of scrolling</string>
     <string name="pref_image_preload_summ_off">Images are only loaded when visible</string>
+
+    <!-- Numeric defaults for the network EditTextPreference widgets.
+         EditTextPreference stores strings, so these cannot be @integer resources.
+         They must stay in sync with the same-named values in integers.xml. -->
+    <string name="pref_default_api_cache_ttl_minutes" translatable="false">5</string>
+    <string name="pref_default_api_cache_size_mb" translatable="false">32</string>
+    <string name="pref_default_http_cache_size_mb" translatable="false">64</string>
+    <string name="pref_default_glide_disk_cache_mb" translatable="false">512</string>
+    <string name="pref_default_glide_memory_percent" translatable="false">25</string>
+    <string name="pref_default_read_timeout_seconds" translatable="false">30</string>
+    <string name="pref_default_connect_timeout_seconds" translatable="false">15</string>
+    <string name="pref_default_network_engine" translatable="false">cronet</string>
+
+    <!-- User-facing strings that used to be literals in Java -->
+    <string name="media_no_video_app">No application can play this video</string>
+    <string name="post_attached_image">Attached image</string>
+    <string name="board_up_to_date">Board is up to date</string>
+    <string name="directory_parent">..</string>
+    <!-- "sage" is the 4chan protocol value for a non-bumping e-mail, not prose. -->
+    <string name="post_email_sage" translatable="false">sage</string>
 
 </resources>

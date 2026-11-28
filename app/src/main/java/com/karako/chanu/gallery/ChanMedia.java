@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.widget.Toast;
 
+import com.karako.chanu.R;
+
 import java.util.Locale;
 
 /**
@@ -66,7 +68,7 @@ public final class ChanMedia {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             activity.startActivity(intent);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(activity, "No application can play this video", Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, R.string.media_no_video_app, Toast.LENGTH_SHORT).show();
         }
     }
 }

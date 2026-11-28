@@ -1,5 +1,10 @@
 package com.karako.chanu.widget;
 
+import android.content.Context;
+
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 /**
  * User: mpop
  * Date: 11/22/12
@@ -8,7 +13,11 @@ package com.karako.chanu.widget;
 public class BoardCoverFlowWidgetProvider extends AbstractBoardWidgetProvider {
 
     public static final String TAG = BoardCoverFlowWidgetProvider.class.getSimpleName();
-    public static final int MAX_THREADS = 20;
+
+    /** Number of threads shown by this widget; configured in res/values/integers.xml. */
+    public static int maxThreads(Context context) {
+        return ResConfig.integer(context, R.integer.widget_max_threads_coverflow);
+    }
 
     @Override
     protected String getWidgetType() {

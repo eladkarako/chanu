@@ -20,11 +20,19 @@
         android:text="Board Test"
         />
     -->
-    <GridView
-            android:id="@+id/board_grid_view"
-            style="@style/BoardGridViewSmall"
-            android:layout_below="@+id/board_title_bar"
-            />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/board_title_bar">
+
+        <GridView
+                android:id="@+id/board_grid_view"
+                style="@style/BoardGridViewSmall"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <TextView
             android:id="@+id/board_grid_empty_text"

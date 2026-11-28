@@ -16,7 +16,6 @@
 
 
 package com.karako.chanu.mColorPicker.views;
-import com.karako.chanu.R;
 
 import com.karako.chanu.mColorPicker.drawables.AlphaPatternDrawable;
 import android.content.Context;

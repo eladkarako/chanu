@@ -17,6 +17,7 @@ import android.widget.Toast;
 
 import com.karako.chanu.activity.AboutActivity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.activity.StartupActivity;
 import com.karako.chanu.data.ChanFileStorage;
@@ -38,7 +39,6 @@ public class SettingsFragment
     protected static final String TAG = SettingsFragment.class.getSimpleName();
 
     protected static final int STARTUP_INTENT = 0x80134148; // magic number
-    protected static final int RESTART_DELAY_MS = 250;
 
     protected Preference downloadLocationButton;
 
@@ -246,10 +246,11 @@ public class SettingsFragment
                 PendingIntent mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity,
                         PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 AlarmManager mgr = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
-                mgr.set(AlarmManager.RTC, System.currentTimeMillis() + RESTART_DELAY_MS, mPendingIntent);
+                mgr.set(AlarmManager.RTC, System.currentTimeMillis()
+                        + ResConfig.integer(getActivity(), R.integer.settings_restart_delay_ms), mPendingIntent);
                 System.exit(0);
             }
-        }, RESTART_DELAY_MS);
+        }, ResConfig.integer(getActivity(), R.integer.settings_restart_delay_ms));
     }
 
     /*

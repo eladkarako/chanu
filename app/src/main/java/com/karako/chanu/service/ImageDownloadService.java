@@ -3,6 +3,9 @@
  */
 package com.karako.chanu.service;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -34,8 +37,7 @@ public class ImageDownloadService extends BaseChanService implements ChanIdentif
 	private static final String TAG = ImageDownloadService.class.getSimpleName();
     private static final boolean DEBUG = false;
 
-    private static final int MIN_DOWNLOAD_PROGRESS_UPDATE = 300;
-	private static final int IMAGE_BUFFER_SIZE = 20480;
+    // Download buffer and progress interval live in res/values/integers.xml.
     public static final String IMAGE_PATH = "imagePath";
     public static final String IMAGE_URL = "imageUrl";
 
@@ -101,14 +103,14 @@ public class ImageDownloadService extends BaseChanService implements ChanIdentif
 			
 			in = conn.getInputStream();
 			out = new FileOutputStream(targetFile);
-			byte[] buffer = new byte[IMAGE_BUFFER_SIZE];
+			byte[] buffer = new byte[ResConfig.integer(this, R.integer.image_buffer_size)];
 			int len = -1;
 			int fileLength = 0;
 			long lastNotify = startTime;
 			while ((len = in.read(buffer)) != -1) {
 			    out.write(buffer, 0, len);
 			    fileLength += len;
-			    if (Calendar.getInstance().getTimeInMillis() - lastNotify > MIN_DOWNLOAD_PROGRESS_UPDATE) {
+			    if (Calendar.getInstance().getTimeInMillis() - lastNotify > ResConfig.integer(this, R.integer.min_download_progress_update_ms)) {
 			    	notifyDownloadProgress(fileLength);
 			    	lastNotify = Calendar.getInstance().getTimeInMillis();
 			    }

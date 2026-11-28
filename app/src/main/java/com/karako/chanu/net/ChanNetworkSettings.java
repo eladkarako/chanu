@@ -1,5 +1,8 @@
 package com.karako.chanu.net;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
@@ -25,14 +28,6 @@ public final class ChanNetworkSettings {
     public static final String ENGINE_CRONET = "cronet";
     public static final String ENGINE_OKHTTP = "okhttp";
 
-    public static final int DEFAULT_API_CACHE_TTL_MINUTES = 5;
-    public static final int DEFAULT_API_CACHE_SIZE_MB = 32;
-    public static final int DEFAULT_HTTP_CACHE_SIZE_MB = 64;
-    public static final int DEFAULT_GLIDE_DISK_CACHE_MB = 512;
-    public static final int DEFAULT_GLIDE_MEMORY_PERCENT = 25;
-    public static final int DEFAULT_READ_TIMEOUT_SECONDS = 30;
-    public static final int DEFAULT_CONNECT_TIMEOUT_SECONDS = 15;
-
     private ChanNetworkSettings() {
     }
 
@@ -49,55 +44,59 @@ public final class ChanNetworkSettings {
     }
 
     public static boolean isQuicEnabled(Context context) {
-        return prefs(context).getBoolean(PREF_ENABLE_QUIC, true);
+        return prefs(context).getBoolean(PREF_ENABLE_QUIC,
+                ResConfig.bool(context, R.bool.pref_default_enable_quic));
     }
 
     public static boolean isHttp2Enabled(Context context) {
-        return prefs(context).getBoolean(PREF_PREFER_HTTP2, true);
+        return prefs(context).getBoolean(PREF_PREFER_HTTP2,
+                ResConfig.bool(context, R.bool.pref_default_prefer_http2));
     }
 
     public static boolean isBrotliEnabled(Context context) {
-        return prefs(context).getBoolean(PREF_ENABLE_BROTLI, true);
+        return prefs(context).getBoolean(PREF_ENABLE_BROTLI,
+                ResConfig.bool(context, R.bool.pref_default_enable_brotli));
     }
 
     public static boolean isImagePreloadEnabled(Context context) {
-        return prefs(context).getBoolean(PREF_IMAGE_PRELOAD, true);
+        return prefs(context).getBoolean(PREF_IMAGE_PRELOAD,
+                ResConfig.bool(context, R.bool.pref_default_image_preload));
     }
 
     public static long getApiCacheTtlMs(Context context) {
         return Math.max(0, getInt(context, PREF_API_CACHE_TTL_MINUTES,
-                DEFAULT_API_CACHE_TTL_MINUTES)) * 60_000L;
+                ResConfig.integer(context, R.integer.default_api_cache_ttl_minutes))) * 60_000L;
     }
 
     public static long getApiCacheMaxBytes(Context context) {
         return Math.max(1, getInt(context, PREF_API_CACHE_SIZE_MB,
-                DEFAULT_API_CACHE_SIZE_MB)) * 1024L * 1024L;
+                ResConfig.integer(context, R.integer.default_api_cache_size_mb))) * 1024L * 1024L;
     }
 
     public static long getHttpCacheBytes(Context context) {
         return Math.max(1, getInt(context, PREF_HTTP_CACHE_SIZE_MB,
-                DEFAULT_HTTP_CACHE_SIZE_MB)) * 1024L * 1024L;
+                ResConfig.integer(context, R.integer.default_http_cache_size_mb))) * 1024L * 1024L;
     }
 
     public static long getGlideDiskCacheBytes(Context context) {
         return Math.max(16, getInt(context, PREF_GLIDE_DISK_CACHE_MB,
-                DEFAULT_GLIDE_DISK_CACHE_MB)) * 1024L * 1024L;
+                ResConfig.integer(context, R.integer.default_glide_disk_cache_mb))) * 1024L * 1024L;
     }
 
     public static int getGlideMemoryCachePercent(Context context) {
         int percent = getInt(context, PREF_GLIDE_MEMORY_PERCENT,
-                DEFAULT_GLIDE_MEMORY_PERCENT);
+                ResConfig.integer(context, R.integer.default_glide_memory_percent));
         return Math.max(5, Math.min(50, percent));
     }
 
     public static int getReadTimeoutMs(Context context) {
         return Math.max(1, getInt(context, PREF_READ_TIMEOUT_SECONDS,
-                DEFAULT_READ_TIMEOUT_SECONDS)) * 1000;
+                ResConfig.integer(context, R.integer.default_read_timeout_seconds))) * 1000;
     }
 
     public static int getConnectTimeoutMs(Context context) {
         return Math.max(1, getInt(context, PREF_CONNECT_TIMEOUT_SECONDS,
-                DEFAULT_CONNECT_TIMEOUT_SECONDS)) * 1000;
+                ResConfig.integer(context, R.integer.default_connect_timeout_seconds))) * 1000;
     }
 
     private static int getInt(Context context, String key, int defaultValue) {

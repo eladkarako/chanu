@@ -22,7 +22,6 @@ public class WidgetConfigureOneImageActivity extends AbstractWidgetConfigureActi
 
     public static final String TAG = WidgetConfigureOneImageActivity.class.getSimpleName();
     private static final boolean DEBUG = false;
-    private static final long DELAY_BOARD_IMAGE_MS = 5 * 1000; // give board fetch time to finish
 
     @Override
     protected int getContentViewLayout() {

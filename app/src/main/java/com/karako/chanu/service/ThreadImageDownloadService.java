@@ -3,6 +3,9 @@
  */
 package com.karako.chanu.service;
 
+import com.karako.chanu.R;
+import com.karako.chanu.util.ResConfig;
+
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
@@ -202,7 +205,7 @@ public class ThreadImageDownloadService extends BaseChanService implements ChanI
 			}
 
 			if (startPostNo != 0 || threadNo == 0) {
-                boolean downloadNomedia = PreferenceManager.getDefaultSharedPreferences(this).getBoolean(SettingsActivity.PREF_DOWNLOAD_NOMEDIA, false);
+                boolean downloadNomedia = PreferenceManager.getDefaultSharedPreferences(this).getBoolean(SettingsActivity.PREF_DOWNLOAD_NOMEDIA, ResConfig.bool(this, R.bool.pref_default_download_nomedia));
 				if (downloadImageTargetType == DownloadImageTargetType.TO_GALLERY && !downloadNomedia) {
                     if (DEBUG) Log.i(TAG, "onHandleIntent starting media scanner to display images in gallery");
                     new MultipleFileMediaScanner(getApplicationContext(), notificationId, downloadImageTargetType, thread, board, threadNo, fileNames, targetFolder);
@@ -233,7 +236,7 @@ public class ThreadImageDownloadService extends BaseChanService implements ChanI
 	}
 
     private void prepareNomedia() {
-        boolean downloadNomedia = PreferenceManager.getDefaultSharedPreferences(this).getBoolean(SettingsActivity.PREF_DOWNLOAD_NOMEDIA, false);
+        boolean downloadNomedia = PreferenceManager.getDefaultSharedPreferences(this).getBoolean(SettingsActivity.PREF_DOWNLOAD_NOMEDIA, ResConfig.bool(this, R.bool.pref_default_download_nomedia));
         if (DEBUG) Log.i(TAG, "createNomediaIfConfigured downloadNomedia=" + downloadNomedia + " targetFolder=" + targetFolder);
         File d = new File(targetFolder);
         if (DEBUG) Log.i(TAG, "createNomediaIfConfigured downloadFolder=" + d);
@@ -290,7 +293,7 @@ public class ThreadImageDownloadService extends BaseChanService implements ChanI
         if (DEBUG) Log.i(TAG, "downloadImages() numPosts:" + totalNumPosts + " numImages:" + totalNumImages);
 		lastUpdateTime = NotificationComponent.notifyDownloadUpdated(getApplicationContext(), notificationId, board, threadNo,
                 totalNumImages, 0, lastUpdateTime);
-        boolean downloadNomedia = PreferenceManager.getDefaultSharedPreferences(this).getBoolean(SettingsActivity.PREF_DOWNLOAD_NOMEDIA, false);
+        boolean downloadNomedia = PreferenceManager.getDefaultSharedPreferences(this).getBoolean(SettingsActivity.PREF_DOWNLOAD_NOMEDIA, ResConfig.bool(this, R.bool.pref_default_download_nomedia));
 
         boolean startPointFound = startPostNo == 0;
 		int index = 0;

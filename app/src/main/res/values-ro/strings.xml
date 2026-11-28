@@ -43,8 +43,6 @@
 
     <!-- billing -->
     <string name="connect_to_billing_msg">Conectare la Google Play...</string>
-    <string name="purchase_error">Nu s-a putut efectua tranzacția, încearcă mai târziu</string>
-    <string name="purchase_success">Reclamele sunt acum dezactivate</string>
     <string name="dialog_color_picker_title">Alege o culoare</string>
 
     <!-- report post -->
@@ -351,12 +349,6 @@
     <string name="pref_about_application_gplus_sum">Visit Chanu on Google Plus</string>
     <string name="pref_about_data_category">Uses</string>
     <string name="pref_about_data_4chan_sum">Data sourced live via the 4chan API</string>
-    <string name="pref_about_developer_category">Purchase Info</string>
-    <string name="pref_about_developer_chanapps">Chanapps Software</string>
-    <string name="pref_about_developer_chanapps_sum">See our other offerings</string>
-    <string name="pref_about_store_chanapps">Chanapps Store</string>
-    <string name="pref_about_store_chanapps_sum">Buy a Chanu T-shirt</string>
-    <string name="pref_about_contact_us">Contact Us</string>
     <string name="pref_about_send_email">Send email</string>
     <string name="pref_about_translations_category">Translations</string>
     <string name="pref_about_translations_de">German</string>
