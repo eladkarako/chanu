@@ -11,7 +11,8 @@
 + Networking fixes against the live API: Cronet returns lower-case header names, so the content type is now matched case-insensitively, and the manual `Accept-Encoding` header was dropped so `OkHttp` transparently decompresses gzip. (1acb410)
 + Gallery fixes: thumbnails use the current `t.4cdn.org/{board}/{tim}s.jpg` URLs and post extensions are normalized, since the API returns them with a leading dot; images now appear in the viewer. (ab65ba5)
 + Bundled `drawable://` resources load directly through Glide instead of the network fetcher. (9223f56)
-* Known limitation: **Popular Threads** still scrapes the legacy 4chan front page, which now returns `403` to non-browser clients. The screen reports the failure without crashing; 4chan has no JSON equivalent for that page.
++ **Popular Threads**, **Latest** and **Latest Images** are now assembled from the public `/{board}/catalog.json` API of a small set of active boards, ranked by replies and images normalized by thread age and stored in the existing virtual board buffers. The retired front page is no longer scraped. (31210c5)
++ Networking no longer needs Play Services, Chrome or a system Cronet: catalog requests carry browser-like headers, a caller supplied `User-Agent` is honored, and a missing bundled native library or engine failure falls back to OkHttp. (e06bc56)
 
 23.0.2
 + initial
