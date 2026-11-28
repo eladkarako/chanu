@@ -1,4 +1,31 @@
-# chanu
+# `Chanu`
+
+#### `com.karako.chanu`
+
+![](resources/icon.png)
+
+
+<br/>
+<hr/>
+<br/>
+
+## 👇  download (direct URLs - latest release)
+
+- [![](resources/android.png)![](resources/arm64.png)app-arm64-v8a-release.apk](https://github.com/eladkarako/chanu/releases/latest/download/app-arm64-v8a-release.apk) - about ~16MB (new devices)
+- [![](resources/android.png)![](resources/arm7.png)app-armeabi-v7a-release.apk](https://github.com/eladkarako/chanu/releases/latest/download/app-armeabi-v7a-release.apk) - about ~12MB (old devices)
+- [![](resources/android.png)![](resources/32.png)app-x86-release.apk](https://github.com/eladkarako/chanu/releases/latest/download/app-x86-release.apk) - about ~17MB (32bit emulator)
+- [![](resources/android.png)![](resources/64.png)app-x86_64-release.apk](https://github.com/eladkarako/chanu/releases/latest/download/app-x86_64-release.apk) - about ~17MB (64bit emulator)
+- [![](resources/android.png)![](resources/all.png)app-universal-release.apk](https://github.com/eladkarako/chanu/releases/latest/download/app-universal-release.apk) - about ~60MB (everything in one APK, best if you need to install on multiple platforms, otherwise choose the first one `app-arm64-v8a-release.apk`)
+
+- [![](resources/txt.png)output-metadata.json](https://github.com/eladkarako/chanu/releases/latest/download/output-metadata.json) - release information.
+- [![](resources/txt.png)changelog.txt](https://github.com/eladkarako/chanu/releases/latest/download/changelog.txt) - latest list of changes.
+- [![](resources/txt.png)version.txt](https://github.com/eladkarako/chanu/releases/latest/download/version.txt) - latest version.
+
+
+<br/>
+<br/>
+<br/>
+<hr/>
 
 A modernized rebuild of **Chanu**, the Holo-era 4chan browser  
 originally created by `grzegorznittner` https://github.com/grzegorznittner/chanu.  
@@ -137,7 +164,7 @@ and [`app/src/androidTest/README.md`](app/src/androidTest/README.md).
 
 ## Tools
 
-The `tools\` folder follows the same Node.js-wrapper layout as PDFr. Every script
+The `tools\` folder follows the same Node.js-wrapper layout as chanu. Every script
 works from the repository root and from `tools\`; Node.js 18+ is the only extra
 requirement.
 
