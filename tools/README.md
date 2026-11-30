@@ -177,6 +177,20 @@ recent `AndroidRuntime` crashes when the app is not running.
 tools\__clean_hard.cmd                    :: stop Gradle, kill Java, remove caches
 tools\__clear_logs.cmd                    :: delete build\logs\*.log
 tools\__keystore_generate.cmd             :: create/verify keystore.properties
+tools\__git.cmd status                    :: working tree
+tools\__git.cmd log -Count 5              :: recent commits
+```
+
+`__git.cmd` is a Node.js wrapper for the small set of git operations used while
+working on the app: status, add, commit, log, diff, show and branch. It parses
+the same `-Name value` switches as the other tools and runs from the repository
+root, so commits stay granular without shell `;`/`&&` chains. Pushing is
+deliberately not implemented.
+
+```bat
+tools\__git.cmd add app\src\main\java\com\karako\chanu\util
+tools\__git.cmd commit -Message "Describe the change"
+tools\__git.cmd commit -Message "Describe the change" -Paths app\build.gradle.kts gradle
 ```
 
 `__clean_hard.cmd` removes `build\app`, `build\release`, `build\reports`,
