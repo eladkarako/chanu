@@ -31,6 +31,14 @@
 -keep class com.fasterxml.jackson.** { *; }
 -dontwarn com.fasterxml.jackson.**
 
+# Kotlin runtime and coroutines. kotlinx-coroutines ships consumer rules, but
+# the rebuild keeps this permissive so reflection-visible debug helpers and
+# suspend continuations survive minification.
+-keep class kotlin.Metadata { *; }
+-keep class kotlinx.coroutines.** { *; }
+-dontwarn kotlin.**
+-dontwarn kotlinx.coroutines.**
+
 # OkHttp / Okio
 -dontwarn okhttp3.**
 -dontwarn okio.**

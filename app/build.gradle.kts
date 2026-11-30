@@ -269,6 +269,7 @@ android {
         println("[COMPILE] Java compatibility set to VERSION_17")
     }
 
+
     buildFeatures {
         // ChanHttpClient reports BuildConfig.VERSION_NAME in its User-Agent.
         buildConfig = true
@@ -404,8 +405,12 @@ dependencies {
     implementation(libs.commons.io)
     implementation(libs.commons.lang3)
 
+    implementation(libs.kotlinx.coroutines.android)
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.21")
+
     // Pure JVM tests for request building and small data helpers.
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 
     // On-device tests use the real Android runtime and the bundled network stack.
     androidTestImplementation(libs.androidx.test.runner)
