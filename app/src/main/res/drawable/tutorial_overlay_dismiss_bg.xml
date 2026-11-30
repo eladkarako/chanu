@@ -6,10 +6,10 @@
             <solid
                     android:color="@color/blue_base"/>
             <stroke
-                    android:width="1dip"
+                    android:width="@dimen/width_1dip"
                     android:color="@color/blue_stroke" />
             <corners
-                    android:radius="3dip"/>
+                    android:radius="@dimen/radius_3dip"/>
         </shape>
     </item>
 </selector>

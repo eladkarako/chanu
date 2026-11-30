@@ -54,7 +54,7 @@
                     android:layout_width="@dimen/PostReplyImage.layoutWidth"
                     android:layout_height="@dimen/PostReplyImage.layoutHeight"
                     android:contentDescription="@string/post_reply_add_image"
-                    android:minHeight="78dp"
+                    android:minHeight="@dimen/min_height_78dp"
                     android:scaleType="fitStart" />
 
                 <ProgressBar

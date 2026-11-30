@@ -9,7 +9,7 @@
     <include
             android:id="@+id/widget_preview"
             android:layout_width="match_parent"
-            android:layout_height="128dp"
+            android:layout_height="@dimen/layout_height_128dp"
             layout="@layout/widget_board_layout"/>
 
     <LinearLayout
@@ -23,18 +23,18 @@
                 android:id="@+id/board_spinner"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="8dp"
+                android:layout_margin="@dimen/layout_margin_8dp"
                 />
 
         <EditText
                 android:id="@+id/board_title_color"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginLeft="8dp"
-                android:layout_marginRight="8dp"
-                android:paddingLeft="12dp"
-                android:textSize="16dp"
+                android:layout_marginTop="@dimen/layout_margin_top_8dp"
+                android:layout_marginLeft="@dimen/layout_margin_left_8dp"
+                android:layout_marginRight="@dimen/layout_margin_right_8dp"
+                android:paddingLeft="@dimen/padding_left_12dp"
+                android:textSize="@dimen/text_size_16dp"
                 android:text="@string/widget_configure_board_title_color"
                 android:editable="false"
                 />
@@ -43,7 +43,7 @@
                 android:id="@+id/show_board"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="8dp"
+                android:layout_margin="@dimen/layout_margin_8dp"
                 android:text="@string/widget_configure_board"
                 />
 
@@ -51,7 +51,7 @@
                 android:id="@+id/rounded_corners"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="8dp"
+                android:layout_margin="@dimen/layout_margin_8dp"
                 android:text="@string/widget_configure_corners"
                 />
 
@@ -59,7 +59,7 @@
                 android:id="@+id/show_refresh"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="8dp"
+                android:layout_margin="@dimen/layout_margin_8dp"
                 android:text="@string/widget_configure_refresh"
                 />
 
@@ -67,7 +67,7 @@
                 android:id="@+id/show_configure"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="8dp"
+                android:layout_margin="@dimen/layout_margin_8dp"
                 android:text="@string/widget_configure_config"
                 />
 

@@ -17,7 +17,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
-    android:background="#2A2A2A"
+    android:background="@color/color_picker_background"
     >
 		
 	<com.karako.chanu.mColorPicker.views.ColorPickerView
@@ -25,20 +25,20 @@
 		android:layout_width="fill_parent"
 		android:layout_height="wrap_content"
 		android:layout_centerHorizontal="true"
-		android:layout_marginLeft="15dp"
-		android:layout_marginRight="15dp"
-		android:layout_marginTop="15dp"
+		android:layout_marginLeft="@dimen/layout_margin_left_15dp"
+		android:layout_marginRight="@dimen/layout_margin_right_15dp"
+		android:layout_marginTop="@dimen/layout_margin_top_15dp"
 	/>
 	
 	
 	<LinearLayout
 	android:layout_width="fill_parent"
-	android:layout_height="40dp"
+	android:layout_height="@dimen/layout_height_40dp"
 	android:orientation="horizontal"
 	android:layout_below="@id/color_picker_view"
 	android:layout_alignLeft="@id/color_picker_view"
 	android:layout_alignRight="@id/color_picker_view"
-	android:layout_marginTop="20dp">
+	android:layout_marginTop="@dimen/layout_margin_top_20dp">
 
 	
 		<com.karako.chanu.mColorPicker.views.ColorPanelView
@@ -51,12 +51,12 @@
 		<TextView
 			android:layout_width="wrap_content"
 			android:layout_height="fill_parent"	
-			android:text="→"
-			android:textSize="20sp"
+			android:text="@string/color_picker_arrow"
+			android:textSize="@dimen/text_size_20sp"
 			android:gravity="center"
-			android:textColor="#ffffff"
-			android:layout_marginLeft="10dp"
-			android:layout_marginRight="10dp"
+			android:textColor="@color/PalettePureWhite"
+			android:layout_marginLeft="@dimen/layout_margin_left_10dp"
+			android:layout_marginRight="@dimen/layout_margin_right_10dp"
 		/>
 	
 		<com.karako.chanu.mColorPicker.views.ColorPanelView

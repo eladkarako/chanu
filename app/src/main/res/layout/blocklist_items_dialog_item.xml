@@ -6,13 +6,13 @@
         android:orientation="vertical"
         android:paddingTop="@dimen/PostReplyEditText_padding"
         android:paddingBottom="@dimen/PostReplyEditText_padding"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
+        android:paddingLeft="@dimen/padding_left_16dp"
+        android:paddingRight="@dimen/padding_right_16dp"
         >
 
     <TextView
             android:id="@+id/text1"
-            android:textSize="16sp"
+            android:textSize="@dimen/text_size_16sp"
             android:layout_width="match_parent"
             android:layout_centerVertical="true"
             android:layout_toLeftOf="@+id/text2"
@@ -22,9 +22,9 @@
 
     <TextView
             android:id="@+id/text2"
-            android:textSize="16sp"
+            android:textSize="@dimen/text_size_16sp"
             android:layout_centerVertical="true"
-            android:layout_width="100dp"
+            android:layout_width="@dimen/layout_width_100dp"
             android:layout_alignParentRight="true"
             android:layout_height="wrap_content"
             android:textColor="@color/PaletteLightGray"

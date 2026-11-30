@@ -4,22 +4,22 @@
 		android:layout_height="fill_parent" 
 		android:orientation="horizontal"
 		android:background="@drawable/popup_bg"
-		android:paddingRight="8dp"
+		android:paddingRight="@dimen/padding_right_8dp"
 		android:gravity="center">
 	<TextView android:id="@+id/text"
-			android:padding="8dp"
-			android:textSize="16sp"
+			android:padding="@dimen/padding_8dp"
+			android:textSize="@dimen/text_size_16sp"
 			android:layout_weight="1"
 			android:textColor="@color/popup_text_color"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"/>
 	<View
 			android:layout_weight="0"
-			android:layout_marginRight="8dp"
-			android:layout_marginLeft="8dp"
-			android:layout_marginTop="15dp"
-			android:layout_marginBottom="15dp"
-			android:layout_width="1dp"
+			android:layout_marginRight="@dimen/layout_margin_right_8dp"
+			android:layout_marginLeft="@dimen/layout_margin_left_8dp"
+			android:layout_marginTop="@dimen/layout_margin_top_15dp"
+			android:layout_marginBottom="@dimen/layout_margin_bottom_15dp"
+			android:layout_width="@dimen/layout_width_1dp"
 			android:layout_height="fill_parent"
 			android:background="@color/separator_color"/>
 	<Button android:id="@+id/undo"
@@ -27,7 +27,7 @@
 			android:background="@drawable/undo_btn_bg"
 			android:drawableLeft="@drawable/ic_action_undo"
 			android:layout_weight="0"
-			android:paddingRight="8dp"
+			android:paddingRight="@dimen/padding_right_8dp"
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"/>
 </LinearLayout>

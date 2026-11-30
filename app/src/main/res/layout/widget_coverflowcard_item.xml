@@ -28,8 +28,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingLeft="@dimen/widget_board_coverflowcard_text_paddingLeft"
-                android:paddingTop="4dp"
-                android:paddingRight="8dp"
+                android:paddingTop="@dimen/padding_top_4dp"
+                android:paddingRight="@dimen/padding_right_8dp"
                 android:textColor="@color/PaletteDarkGray"
                 android:textSize="@dimen/widget_board_coverflowcard_textSize"
                 android:ellipsize="end"
@@ -41,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|right"
                 android:paddingLeft="@dimen/widget_board_coverflowcard_text_paddingLeft"
-                android:paddingBottom="5dp"
+                android:paddingBottom="@dimen/padding_bottom_5dp"
                 >
 
             <TextView
@@ -50,7 +50,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentBottom="true"
                     android:layout_toLeftOf="@+id/widget_coverflowcard_flag"
-                    android:paddingRight="8dp"
+                    android:paddingRight="@dimen/padding_right_8dp"
                     android:gravity="right|bottom"
                     android:textColor="@color/PaletteLightGray"
                     android:textSize="@dimen/widget_board_coverflowcard_textSize"
@@ -63,7 +63,7 @@
                     android:layout_height="@dimen/BoardGridCountryFlag_layout_height"
                     android:layout_alignParentRight="true"
                     android:layout_alignParentBottom="true"
-                    android:paddingRight="8dp"
+                    android:paddingRight="@dimen/padding_right_8dp"
                     android:scaleType="fitXY"
                     android:contentDescription="@string/thread_country_flag"
                     android:visibility="gone"

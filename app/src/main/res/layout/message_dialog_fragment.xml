@@ -11,25 +11,25 @@
     <TextView android:id="@+id/title"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
-              android:minHeight="64dp"
-              android:paddingLeft="16dip"
-              android:paddingRight="16dip"
+              android:minHeight="@dimen/min_height_64dp"
+              android:paddingLeft="@dimen/padding_left_16dip"
+              android:paddingRight="@dimen/padding_right_16dip"
               android:textColor="@color/blue_base"
-              android:textSize="22dp"
+              android:textSize="@dimen/text_size_22dp"
               android:gravity="center_vertical|left" />
     <View android:id="@+id/titleDivider"
           android:layout_width="match_parent"
-          android:layout_height="2dip"
+          android:layout_height="@dimen/layout_height_2dip"
           android:background="@color/blue_base" />
 
     <TextView
             android:id="@+id/message"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp"
-            android:paddingLeft="16dp"
-            android:paddingRight="16dp"
+            android:paddingTop="@dimen/padding_top_8dp"
+            android:paddingBottom="@dimen/padding_bottom_8dp"
+            android:paddingLeft="@dimen/padding_left_16dp"
+            android:paddingRight="@dimen/padding_right_16dp"
             android:textSize="@dimen/DialogFragmentMessageSize"
             />
 

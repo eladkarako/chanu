@@ -19,13 +19,13 @@
               android:gravity="center_vertical|left" />
     <View android:id="@+id/titleDivider"
           android:layout_width="match_parent"
-          android:layout_height="2dp"
+          android:layout_height="@dimen/layout_height_2dp"
           android:background="@color/blue_base" />
 
     <ListView
             android:id="@+id/items"
             style="@style/ListViewTemplate"
-            android:dividerHeight="1dp"
+            android:dividerHeight="@dimen/divider_height_1dp"
             />
 
 </LinearLayout>

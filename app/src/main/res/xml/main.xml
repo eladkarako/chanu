@@ -13,8 +13,8 @@
      limitations under the License.
 -->
 
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:title="mColorPicker"><PreferenceCategory android:title="Color Picker"><Preference android:key="dialog" android:summary="Show a color picker dialog built upon the custom color picker view." android:title="Show Dialog"></Preference>
-<Preference android:summary="Show how the custom color picker can be used in a standard activity." android:title="Show Activity" android:key="activity"></Preference></PreferenceCategory>
-<PreferenceCategory android:title="Source Code"><Preference android:title="Get Source Code" android:summary="http://code.google.com/p/color-picker-view/" android:key="source_code"></Preference>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" android:title="@string/color_picker_sample_title"><PreferenceCategory android:title="@string/color_picker_sample_category"><Preference android:key="dialog" android:summary="@string/color_picker_sample_dialog_summary" android:title="@string/color_picker_sample_dialog_title"></Preference>
+<Preference android:summary="@string/color_picker_sample_activity_summary" android:title="@string/color_picker_sample_activity_title" android:key="activity"></Preference></PreferenceCategory>
+<PreferenceCategory android:title="@string/color_picker_sample_source_category"><Preference android:title="@string/color_picker_sample_source_title" android:summary="@string/color_picker_sample_source_summary" android:key="source_code"></Preference>
 </PreferenceCategory>
 </PreferenceScreen>

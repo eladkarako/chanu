@@ -35,10 +35,10 @@
     <RelativeLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="6dip"
-        android:layout_marginRight="6dip"
-        android:layout_marginTop="6dip"
-        android:layout_marginBottom="6dip"
+        android:layout_marginLeft="@dimen/layout_margin_left_6dip"
+        android:layout_marginRight="@dimen/layout_margin_right_6dip"
+        android:layout_marginTop="@dimen/layout_margin_top_6dip"
+        android:layout_marginBottom="@dimen/layout_margin_bottom_6dip"
         android:layout_weight="1">
 
         <TextView android:id="@+android:id/title"

@@ -19,13 +19,13 @@
         <RelativeLayout
                 android:layout_width="@dimen/drawer_icon_wrapper_width"
                 android:layout_height="match_parent"
-                android:paddingLeft="1dp"
+                android:paddingLeft="@dimen/padding_left_1dp"
                 >
 
             <ImageView
                     android:id="@+id/drawer_list_item_icon"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="@dimen/layout_width_24dp"
+                    android:layout_height="@dimen/layout_height_24dp"
                     android:layout_centerVertical="true"
                     />
 
@@ -40,17 +40,17 @@
             android:layout_toRightOf="@+id/frame_child"
             android:layout_centerVertical="true"
             android:textColor="@color/PaletteWhite"
-            android:textSize="18sp"/>
+            android:textSize="@dimen/text_size_18sp"/>
 
     <TextView
             android:id="@+id/drawer_list_item_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_above="@+id/drawer_list_item_divider"
-            android:layout_marginBottom="2dp"
+            android:layout_marginBottom="@dimen/layout_margin_bottom_2dp"
             android:textColor="@color/PaletteDrawerDividerText"
             android:textStyle="bold"
-            android:textSize="14sp"
+            android:textSize="@dimen/text_size_14sp"
             android:textAllCaps="true"
             android:visibility="gone"
             />
@@ -61,7 +61,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:textColor="@color/PaletteWhite"
-            android:textSize="14sp"
+            android:textSize="@dimen/text_size_14sp"
             android:visibility="gone"
             android:maxLines="1"
             />
@@ -69,7 +69,7 @@
     <View
             android:id="@+id/drawer_list_item_divider"
             android:layout_width="match_parent"
-            android:layout_height="2dp"
+            android:layout_height="@dimen/layout_height_2dp"
             android:layout_alignParentBottom="true"
             android:background="@color/PaletteDrawerDivider"
             android:visibility="gone"

@@ -29,7 +29,7 @@
                 android:id="@+id/grid_item_num_replies_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="8dp"
+                android:layout_marginLeft="@dimen/layout_margin_left_8dp"
                 android:layout_above="@+id/grid_item_thumb_frame"
                 android:paddingBottom="@dimen/BoardGridBoardCodePadding"
                 android:textColor="?themedBoardGridNumReplies"
@@ -45,7 +45,7 @@
                 android:paddingBottom="@dimen/BoardGridBoardCodePadding"
                 android:textColor="?themedBoardGridNumReplies"
                 android:textSize="@dimen/BoardGridInfo"
-                android:text="r"
+                android:text="@string/board_num_replies_abbr"
                 />
 
         <TextView
@@ -63,13 +63,13 @@
                 android:id="@+id/grid_item_num_images_label_abbr"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginRight="8dp"
+                android:layout_marginRight="@dimen/layout_margin_right_8dp"
                 android:layout_above="@+id/grid_item_thumb_frame"
                 android:layout_alignParentRight="true"
                 android:paddingBottom="@dimen/BoardGridBoardCodePadding"
                 android:textColor="?themedBoardGridNumReplies"
                 android:textSize="@dimen/BoardGridInfo"
-                android:text="i"
+                android:text="@string/board_num_images_abbr"
                 />
 
         <FrameLayout
@@ -104,8 +104,8 @@
                     android:textStyle="bold"
                     android:textColor="?themedCardSubjectTextColor"
                     android:textSize="@dimen/BoardGridSubjectHeaderAbbr"
-                    android:paddingTop="32dp"
-                    android:paddingBottom="38dp"
+                    android:paddingTop="@dimen/padding_top_32dp"
+                    android:paddingBottom="@dimen/padding_bottom_38dp"
                     />
 
         </FrameLayout>
@@ -130,9 +130,9 @@
                     android:id="@+id/grid_item_thread_info_header"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingTop="4dp"
-                    android:paddingLeft="8dp"
-                    android:paddingRight="8dp"
+                    android:paddingTop="@dimen/padding_top_4dp"
+                    android:paddingLeft="@dimen/padding_left_8dp"
+                    android:paddingRight="@dimen/padding_right_8dp"
                     android:textColor="@color/PaletteLightGray"
                     android:textSize="@dimen/BoardGridInfoHeader"
                     />
@@ -186,8 +186,8 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentRight="true"
                 android:layout_alignParentBottom="true"
-                android:paddingRight="5dp"
-                android:paddingBottom="4dp"
+                android:paddingRight="@dimen/padding_right_5dp"
+                android:paddingBottom="@dimen/padding_bottom_4dp"
                 android:src="@drawable/card_overflow_icon"
                 android:background="@drawable/board_grid_selector_bg"
                 />

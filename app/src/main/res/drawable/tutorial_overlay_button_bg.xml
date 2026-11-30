@@ -5,13 +5,13 @@
             <solid
                     android:color="@color/blue_base"/>
             <stroke
-                    android:width="1dip"
+                    android:width="@dimen/width_1dip"
                     android:color="@color/blue_stroke" />
             <corners
-                    android:radius="3dip"/>
+                    android:radius="@dimen/radius_3dip"/>
             <padding
-                    android:left="40dip"
-                    android:right="40dip"/>
+                    android:left="@dimen/left_40dip"
+                    android:right="@dimen/right_40dip"/>
         </shape>
     </item>
     <item>
@@ -21,13 +21,13 @@
                     android:endColor="@color/blue_gradientE"
                     android:angle="270"/>
             <stroke
-                    android:width="1dip"
+                    android:width="@dimen/width_1dip"
                     android:color="@color/blue_stroke"/>
             <corners
-                    android:radius="3dip"/>
+                    android:radius="@dimen/radius_3dip"/>
             <padding
-                    android:left="40dip"
-                    android:right="40dip"/>
+                    android:left="@dimen/left_40dip"
+                    android:right="@dimen/right_40dip"/>
         </shape>
     </item>
 </selector>

@@ -21,7 +21,7 @@
     <View
             android:id="@+id/titleDivider"
             android:layout_width="match_parent"
-            android:layout_height="2dp"
+            android:layout_height="@dimen/layout_height_2dp"
             android:background="@color/blue_base" />
 
     <com.karako.chanu.component.EnhancedListView
@@ -37,13 +37,13 @@
             android:orientation="vertical"
             android:paddingTop="@dimen/PostReplyEditText_padding"
             android:paddingBottom="@dimen/PostReplyEditText_padding"
-            android:paddingLeft="16dp"
-            android:paddingRight="16dp"
+            android:paddingLeft="@dimen/padding_left_16dp"
+            android:paddingRight="@dimen/padding_right_16dp"
             android:id="@+id/empty"
             >
 
         <TextView
-                android:textSize="16sp"
+                android:textSize="@dimen/text_size_16sp"
                 android:layout_width="match_parent"
                 android:layout_centerInParent="true"
                 android:layout_height="wrap_content"

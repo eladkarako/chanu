@@ -1502,4 +1502,28 @@ We will remove anything that remotely breaks this rule.</p>
     <!-- "sage" is the 4chan protocol value for a non-bumping e-mail, not prose. -->
     <string name="post_email_sage" translatable="false">sage</string>
 
+    <!-- Accessibility labels for the home-screen widgets and pager buttons -->
+    <string name="widget_thumbnail">Thumbnail image</string>
+    <string name="widget_thumbnail_left">Left thumbnail image</string>
+    <string name="widget_thumbnail_center">Center thumbnail image</string>
+    <string name="widget_thumbnail_right">Right thumbnail image</string>
+    <string name="pager_first">First</string>
+    <string name="pager_last">Last</string>
+
+    <!-- Vendored mColorPicker sample screen (unused, kept for reference) -->
+    <string name="color_picker_arrow" translatable="false">→</string>
+    <string name="color_picker_sample_title" translatable="false">mColorPicker</string>
+    <string name="color_picker_sample_category">Color Picker</string>
+    <string name="color_picker_sample_dialog_title">Show Dialog</string>
+    <string name="color_picker_sample_dialog_summary">Show a color picker dialog built upon the custom color picker view.</string>
+    <string name="color_picker_sample_activity_title">Show Activity</string>
+    <string name="color_picker_sample_activity_summary">Show how the custom color picker can be used in a standard activity.</string>
+    <string name="color_picker_sample_source_category">Source Code</string>
+    <string name="color_picker_sample_source_title">Get Source Code</string>
+    <string name="color_picker_sample_source_summary" translatable="false">http://code.google.com/p/color-picker-view/</string>
+
+    <!-- Single-letter abbreviations shown next to the reply and image counts -->
+    <string name="board_num_replies_abbr">r</string>
+    <string name="board_num_images_abbr">i</string>
+
 </resources>

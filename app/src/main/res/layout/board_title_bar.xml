@@ -8,10 +8,10 @@
 
     <ImageView
             android:id="@+id/board_title_icon"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_marginLeft="8dp"
-            android:layout_marginRight="8dp"
+            android:layout_width="@dimen/layout_width_24dp"
+            android:layout_height="@dimen/layout_height_24dp"
+            android:layout_marginLeft="@dimen/layout_margin_left_8dp"
+            android:layout_marginRight="@dimen/layout_margin_right_8dp"
             android:layout_alignParentLeft="true"
             android:layout_centerVertical="true"
             android:background="@color/PaletteTransparent"
@@ -23,8 +23,8 @@
             android:layout_height="wrap_content"
             android:layout_toRightOf="@+id/board_title_icon"
             android:layout_centerVertical="true"
-            android:paddingRight="16dp"
-            android:paddingTop="2dp"
+            android:paddingRight="@dimen/padding_right_16dp"
+            android:paddingTop="@dimen/padding_top_2dp"
             android:textColor="?themedBoardGridTitleTextColor"
             android:textSize="@dimen/BoardTypeText"
             android:textAllCaps="true"
@@ -32,7 +32,7 @@
             <!-- android:textStyle="bold" -->
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/layout_height_1dp"
         android:layout_alignParentBottom="true"
         android:background="@color/PaletteLightGray"/>
 

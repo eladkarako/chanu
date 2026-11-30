@@ -16,7 +16,7 @@
     <TextView
         android:id="@+id/board_test"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="@dimen/layout_height_48dp"
         android:text="Board Test"
         />
     -->

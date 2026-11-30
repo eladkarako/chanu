@@ -4,14 +4,14 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/BlocklistItemHeight"
         android:orientation="vertical"
-        android:paddingTop="24dp"
+        android:paddingTop="@dimen/padding_top_24dp"
         android:paddingLeft="@dimen/PostReplyEditText_padding"
         android:paddingRight="@dimen/PostReplyEditText_padding"
         >
 
     <EditText
             android:id="@+id/text1"
-            android:textSize="16sp"
+            android:textSize="@dimen/text_size_16sp"
             android:layout_width="match_parent"
             android:layout_centerVertical="true"
             android:layout_toLeftOf="@+id/spinner"
@@ -22,9 +22,9 @@
 
     <Spinner
             android:id="@+id/spinner"
-            android:textSize="16sp"
+            android:textSize="@dimen/text_size_16sp"
             android:layout_centerVertical="true"
-            android:layout_width="100dp"
+            android:layout_width="@dimen/layout_width_100dp"
             android:layout_alignParentRight="true"
             android:layout_height="wrap_content"
             android:textColor="?themedCardSubjectTextColor"

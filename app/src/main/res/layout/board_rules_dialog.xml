@@ -16,11 +16,11 @@
                     android:id="@+id/detail_html"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textSize="16sp"
-                    android:paddingTop="8dp"
-                    android:paddingLeft="16dp"
-                    android:paddingBottom="8dp"
-                    android:paddingRight="16dp"
+                    android:textSize="@dimen/text_size_16sp"
+                    android:paddingTop="@dimen/padding_top_8dp"
+                    android:paddingLeft="@dimen/padding_left_16dp"
+                    android:paddingBottom="@dimen/padding_bottom_8dp"
+                    android:paddingRight="@dimen/padding_right_16dp"
                     android:linksClickable="true"
                     android:autoLink="web"/>
 

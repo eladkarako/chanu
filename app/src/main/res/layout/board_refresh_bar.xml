@@ -12,16 +12,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:paddingLeft="16dp"
-            android:paddingRight="8dp"
+            android:paddingLeft="@dimen/padding_left_16dp"
+            android:paddingRight="@dimen/padding_right_8dp"
             android:textColor="@color/PaletteMedGray"
             android:textStyle="bold"
             android:textIsSelectable="false"/>
 
     <ImageButton
             android:id="@+id/board_refresh_button"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="@dimen/layout_width_32dp"
+            android:layout_height="@dimen/layout_height_32dp"
             android:layout_centerVertical="true"
             android:layout_toLeftOf="@+id/board_ignore_button"
             android:background="@color/PaletteTransparent"
@@ -30,10 +30,10 @@
 
     <ImageButton
             android:id="@+id/board_ignore_button"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_marginLeft="8dp"
-            android:layout_marginRight="8dp"
+            android:layout_width="@dimen/layout_width_32dp"
+            android:layout_height="@dimen/layout_height_32dp"
+            android:layout_marginLeft="@dimen/layout_margin_left_8dp"
+            android:layout_marginRight="@dimen/layout_margin_right_8dp"
             android:layout_alignParentRight="true"
             android:layout_centerVertical="true"
             android:background="@color/PaletteTransparent"
@@ -42,7 +42,7 @@
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
+        android:layout_height="@dimen/layout_height_1dp"
         android:layout_alignParentBottom="true"
         android:background="@color/PaletteLightGray"/>
 

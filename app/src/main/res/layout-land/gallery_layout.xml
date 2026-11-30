@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:padding="2dp"
+        android:padding="@dimen/padding_2dp"
         android:scrollbars="vertical" />
 
     <ProgressBar
@@ -25,7 +25,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
-        android:layout_marginTop="48dp"
+        android:layout_marginTop="@dimen/layout_margin_top_48dp"
         android:indeterminate="true"
         android:indeterminateOnly="true"
         android:visibility="gone" />

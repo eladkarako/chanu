@@ -451,3 +451,75 @@ describe('Brotli, HTTP/2 and QUIC', () => {
         }
     });
 });
+
+describe('resources', () => {
+    const RES = path.join(REPO_ROOT, 'app', 'src', 'main', 'res');
+
+    function resourceXmlFiles() {
+        const files = [];
+        const walk = (directory) => {
+            for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+                const full = path.join(directory, entry.name);
+                if (entry.isDirectory()) {
+                    // values/ holds the definitions themselves.
+                    if (!entry.name.startsWith('values')) walk(full);
+                } else if (entry.name.endsWith('.xml')) {
+                    files.push(full);
+                }
+            }
+        };
+        walk(RES);
+        return files;
+    }
+
+    test('layouts and drawables use dimens instead of literal sizes', () => {
+        const offenders = [];
+        for (const file of resourceXmlFiles()) {
+            const text = fs.readFileSync(file, 'utf8');
+            // valueFrom/valueTo are floats even when written with a unit.
+            const matches = text.match(/android:(?!valueFrom|valueTo)[A-Za-z0-9_]+="(?!0(?:dp|dip|sp)")-?\d+(?:\.\d+)?(?:dp|dip|sp)"/g);
+            if (matches) offenders.push(`${path.relative(REPO_ROOT, file)}: ${matches[0]}`);
+        }
+        assert.deepEqual(offenders, [], 'literal dimensions belong in dimens.xml');
+    });
+
+    test('layouts and drawables use colors instead of literal hex values', () => {
+        const offenders = [];
+        for (const file of resourceXmlFiles()) {
+            const text = fs.readFileSync(file, 'utf8');
+            const matches = text.match(/android:[A-Za-z0-9_]+="#[0-9a-fA-F]{3,8}"/g);
+            if (matches) offenders.push(`${path.relative(REPO_ROOT, file)}: ${matches[0]}`);
+        }
+        assert.deepEqual(offenders, [], 'literal colors belong in colors.xml');
+    });
+
+    test('user-facing layout text uses string resources', () => {
+        const offenders = [];
+        for (const file of resourceXmlFiles()) {
+            // Comments and format-only templates ("%s") are not user-facing text.
+            const text = fs.readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+            const matches = text.match(
+                /android:(?:text|hint|title|summary|contentDescription)="(?!@|\?|%)([^"\r\n]*\S[^"\r\n]*)"/g);
+            if (matches) offenders.push(`${path.relative(REPO_ROOT, file)}: ${matches[0]}`);
+        }
+        assert.deepEqual(offenders, [], 'user-facing layout text belongs in strings.xml');
+    });
+
+    test('the extracted color and dimension tokens exist', () => {
+        const colors = fs.readFileSync(path.join(RES, 'values', 'colors.xml'), 'utf8');
+        const dimens = fs.readFileSync(path.join(RES, 'values', 'dimens.xml'), 'utf8');
+        for (const name of [
+            'PaletteTransparent', 'PalettePureWhite', 'color_picker_background',
+            'progress_track', 'progress_gradient_start', 'progress_gradient_end',
+            'PaletteRed',
+        ]) {
+            assert.includes(colors, `name="${name}"`);
+        }
+        for (const name of [
+            'padding_top_6dp', 'layout_width_256dp', 'text_size_16dp',
+            'radius_25dip', 'width_1dp',
+        ]) {
+            assert.includes(dimens, `name="${name}"`);
+        }
+    });
+});

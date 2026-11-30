@@ -17,17 +17,17 @@
               android:layout_gravity="start"
               android:paddingTop="@dimen/Drawer.paddingTop"
               android:choiceMode="singleChoice"
-              android:dividerHeight="2dp"
+              android:dividerHeight="@dimen/divider_height_2dp"
               android:divider="@color/PaletteTransparent"
               android:background="?themedDrawerBackground"/>
 </androidx.drawerlayout.widget.DrawerLayout>
 
         <!--
               android:divider="@drawable/drawer_divider"
-              android:dividerHeight="1dp"
+              android:dividerHeight="@dimen/divider_height_1dp"
 
               android:divider="@color/PaletteDarkGray"
-              android:dividerHeight="1dp"
+              android:dividerHeight="@dimen/divider_height_1dp"
         android:divider="@android:color/transparent"
                       android:dividerHeight="0dp"
 -->
