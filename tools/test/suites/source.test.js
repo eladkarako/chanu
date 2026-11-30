@@ -75,7 +75,10 @@ describe('application lifecycle', () => {
         const arrays = fs.readFileSync(
             path.join(REPO_ROOT, 'app', 'src', 'main', 'res', 'values', 'arrays.xml'), 'utf8');
         for (const name of [
-            'Arabic', 'Chinese (Simplified)', 'Dutch', 'English', 'French',
+            'Arabic', 'Chinese (Simplified)', 'Dutch', 'English',
+            'English (Australia)', 'English (Canada)', 'English (United Kingdom)',
+            'English (Ireland)', 'English (India)', 'English (New Zealand)',
+            'English (Singapore)', 'English (South Africa)', 'French',
             'French (Canada)', 'German', 'Hebrew', 'Hindi', 'Italian', 'Japanese',
             'Korean', 'Polish', 'Portuguese', 'Portuguese (Brazil)',
             'Portuguese (Portugal)', 'Romanian', 'Russian', 'Spanish',
@@ -85,9 +88,10 @@ describe('application lifecycle', () => {
             assert.includes(arrays, `<item>${name}</item>`);
         }
         for (const value of [
-            'system', 'ar', 'zh-CN', 'nl', 'en', 'fr', 'fr-CA', 'de', 'iw', 'hi',
-            'it', 'ja', 'ko', 'pl', 'pt', 'pt-BR', 'pt-PT', 'ro', 'ru', 'es',
-            'es-MX', 'es-ES', 'sv', 'tr', 'uk', 'vi',
+            'system', 'ar', 'zh-CN', 'nl', 'en', 'en-AU', 'en-CA', 'en-GB',
+            'en-IE', 'en-IN', 'en-NZ', 'en-SG', 'en-ZA', 'fr', 'fr-CA', 'de',
+            'iw', 'hi', 'it', 'ja', 'ko', 'pl', 'pt', 'pt-BR', 'pt-PT', 'ro',
+            'ru', 'es', 'es-MX', 'es-ES', 'sv', 'tr', 'uk', 'vi',
         ]) {
             assert.includes(arrays, `<item>${value}</item>`);
         }

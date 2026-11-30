@@ -103,6 +103,14 @@
         <item>Chinese (Simplified)</item>
         <item>Dutch</item>
         <item>English</item>
+        <item>English (Australia)</item>
+        <item>English (Canada)</item>
+        <item>English (United Kingdom)</item>
+        <item>English (Ireland)</item>
+        <item>English (India)</item>
+        <item>English (New Zealand)</item>
+        <item>English (Singapore)</item>
+        <item>English (South Africa)</item>
         <item>French</item>
         <item>French (Canada)</item>
         <item>German</item>
@@ -132,6 +140,14 @@
         <item>zh-CN</item>
         <item>nl</item>
         <item>en</item>
+        <item>en-AU</item>
+        <item>en-CA</item>
+        <item>en-GB</item>
+        <item>en-IE</item>
+        <item>en-IN</item>
+        <item>en-NZ</item>
+        <item>en-SG</item>
+        <item>en-ZA</item>
         <item>fr</item>
         <item>fr-CA</item>
         <item>de</item>

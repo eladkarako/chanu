@@ -79,8 +79,10 @@ describe('app/build.gradle.kts', () => {
         assert.ok(block, 'localeFilters list not found');
         const locales = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
         assert.deepEqual(locales, [
-            'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'iw', 'ja', 'ko',
-            'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh',
+            'ar', 'de', 'en', 'en-rAU', 'en-rCA', 'en-rGB', 'en-rIE', 'en-rIN',
+            'en-rNZ', 'en-rSG', 'en-rZA', 'es', 'es-rES', 'es-rMX', 'fr',
+            'fr-rCA', 'hi', 'it', 'iw', 'ja', 'ko', 'nl', 'pl', 'pt', 'pt-rBR',
+            'pt-rPT', 'ro', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh', 'zh-rCN',
         ]);
     });
 
@@ -198,18 +200,27 @@ describe('buildSrc language generation', () => {
     });
 
     test('every translated folder is covered by localeFilters', () => {
+        const block = /localeFilters \+= listOf\(([\s\S]*?)\)/.exec(appGradle);
+        assert.ok(block, 'localeFilters list not found');
+        const filters = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+
         const res = path.join(REPO_ROOT, 'app', 'src', 'main', 'res');
         const folders = fs.readdirSync(res)
             .filter((name) => name.startsWith('values-') && fs.existsSync(path.join(res, name, 'strings.xml')));
-        const languages = new Set();
+
+        const tags = new Map();
         for (const folder of folders) {
             const qualifier = folder.slice('values-'.length);
-            if (qualifier.startsWith('b+')) {
-                languages.add(qualifier.slice(2).split('+')[0]);
-                continue;
-            }
-            const match = /^([a-z]{2,3})(?:-r[A-Z]{2})?$/.exec(qualifier);
-            if (match) languages.add(match[1] === 'iw' ? 'he' : match[1]);
+            const tag = qualifier.startsWith('b+')
+                ? qualifier.slice(2).replace(/\+/g, '-')
+                : qualifier.replace(/-r([A-Z]{2})$/, '-$1');
+            tags.set(folder, { qualifier, tag });
+        }
+
+        const languages = new Set();
+        for (const { tag } of tags.values()) {
+            const language = tag.split('-')[0];
+            languages.add(language === 'iw' ? 'he' : language);
         }
         assert.greater(languages.size, 15, 'expected every shipped translation');
         const shipped = [
@@ -219,6 +230,14 @@ describe('buildSrc language generation', () => {
         for (const language of languages) {
             assert.ok(shipped.includes(language),
                 `unexpected translation folder language '${language}'`);
+        }
+
+        // localeFilters is an exact resource-qualifier list: a regional folder
+        // needs its full "xx-rYY" qualifier, otherwise the filter silently
+        // drops it from the APK.
+        for (const [folder, { qualifier }] of tags) {
+            assert.ok(filters.includes(qualifier),
+                `${folder} (${qualifier}) is not covered by localeFilters`);
         }
     });
 });

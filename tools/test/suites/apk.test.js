@@ -148,8 +148,10 @@ describe('release badging', { tag: 'build' }, () => {
     test('ships every translated language', () => {
         const locales = readBadging(apkFor('universal')).locales;
         const expected = [
-            'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'iw', 'ja', 'ko',
-            'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh',
+            'ar', 'de', 'en-AU', 'en-CA', 'en-GB', 'en-IE', 'en-IN', 'en-NZ',
+            'en-SG', 'en-ZA', 'es', 'es-ES', 'es-MX', 'fr', 'fr-CA', 'hi',
+            'it', 'iw', 'ja', 'ko', 'nl', 'pl', 'pt', 'pt-BR', 'pt-PT', 'ro',
+            'ru', 'sv', 'tr', 'uk', 'vi', 'zh', 'zh-CN',
         ];
         for (const language of expected) {
             // aapt may normalise the legacy Hebrew qualifier to either iw or he.
