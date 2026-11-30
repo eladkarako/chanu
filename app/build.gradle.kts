@@ -276,9 +276,13 @@ android {
 
     androidResources {
         // Keep every translation that actually ships; anything else is dropped
-        // from the APK. Regional variants (values-en-rAU, values-pt-rPT) are
-        // covered by their base language code.
-        localeFilters += listOf("en", "de", "es", "hi", "it", "ja", "pl", "pt", "ro", "ru")
+        // from the APK. Regional variants (values-en-rAU, values-es-rMX,
+        // values-fr-rCA, values-pt-rBR, values-pt-rPT, ...) are covered by
+        // their base language code. Hebrew keeps the legacy "iw" qualifier.
+        localeFilters += listOf(
+            "ar", "de", "en", "es", "fr", "hi", "it", "iw", "ja", "ko",
+            "nl", "pl", "pt", "ro", "ru", "sv", "tr", "uk", "vi", "zh",
+        )
     }
 
     packaging {

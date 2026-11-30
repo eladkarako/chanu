@@ -25,7 +25,6 @@
 
     <!-- Delays and intervals (milliseconds) -->
     <integer name="undo_delay_ms">3000</integer>
-    <integer name="settings_restart_delay_ms">250</integer>
     <integer name="thread_autoupdate_delay_ms">30000</integer>
     <integer name="widget_image_delay_ms">5000</integer>
     <integer name="notification_update_time_ms">3000</integer>

@@ -53,8 +53,56 @@ describe('application lifecycle', () => {
 
     test('ChanuApp migrates legacy storage and applies the saved locale', () => {
         assert.includes(app, 'ChanFileStorage.migrateIfNecessary');
-        assert.includes(app, 'forceLocaleIfConfigured');
+        assert.includes(app, 'LocaleConfig.install(this)');
+        assert.includes(app, 'LocaleConfig.apply(this)');
         assert.includes(app, 'onConfigurationChanged');
+        assert.includes(app, 'LocaleConfig.isFollowingSystem(this)');
+    });
+
+    test('the locale override is applied without restarting the process', () => {
+        const localeConfig = readSource('com/karako/chanu/util/LocaleConfig.java');
+        assert.includes(localeConfig, 'PREF_LANGUAGE = "pref_language"');
+        assert.includes(localeConfig, 'PREF_LAYOUT_DIRECTION = "pref_layout_direction"');
+        assert.includes(localeConfig, 'updateConfiguration');
+        assert.includes(localeConfig, 'Locale.setDefault');
+        assert.includes(localeConfig, 'activity.recreate()');
+        assert.includes(localeConfig, 'setLayoutDirection');
+        assert.notIncludes(localeConfig, 'System.exit');
+        assert.notIncludes(localeConfig, 'AlarmManager');
+    });
+
+    test('the language picker lists every shipped translation', () => {
+        const arrays = fs.readFileSync(
+            path.join(REPO_ROOT, 'app', 'src', 'main', 'res', 'values', 'arrays.xml'), 'utf8');
+        for (const name of [
+            'Arabic', 'Chinese (Simplified)', 'Dutch', 'English', 'French',
+            'French (Canada)', 'German', 'Hebrew', 'Hindi', 'Italian', 'Japanese',
+            'Korean', 'Polish', 'Portuguese', 'Portuguese (Brazil)',
+            'Portuguese (Portugal)', 'Romanian', 'Russian', 'Spanish',
+            'Spanish (Mexico)', 'Spanish (Spain)', 'Swedish', 'Turkish',
+            'Ukrainian', 'Vietnamese',
+        ]) {
+            assert.includes(arrays, `<item>${name}</item>`);
+        }
+        for (const value of [
+            'system', 'ar', 'zh-CN', 'nl', 'en', 'fr', 'fr-CA', 'de', 'iw', 'hi',
+            'it', 'ja', 'ko', 'pl', 'pt', 'pt-BR', 'pt-PT', 'ro', 'ru', 'es',
+            'es-MX', 'es-ES', 'sv', 'tr', 'uk', 'vi',
+        ]) {
+            assert.includes(arrays, `<item>${value}</item>`);
+        }
+    });
+
+    test('an instrumented test covers a live device-language change', () => {
+        const file = path.join(REPO_ROOT, 'app', 'src', 'androidTest', 'java',
+            'com', 'karako', 'chanu', 'LocaleConfigInstrumentedTest.java');
+        assert.ok(fs.existsSync(file), 'LocaleConfigInstrumentedTest is missing');
+        const text = fs.readFileSync(file, 'utf8');
+        assert.includes(text, 'deviceLanguageChangeIsFollowedWithoutProcessRestart');
+        assert.includes(text, 'onConfigurationChanged');
+        assert.includes(text, 'Process.myPid()');
+        assert.includes(text, 'PREF_LANGUAGE');
+        assert.includes(text, 'LAYOUT_DIRECTION_RTL');
     });
 });
 

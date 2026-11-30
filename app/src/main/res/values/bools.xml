@@ -30,9 +30,6 @@
     <bool name="pref_default_share_image_url">false</bool>
     <bool name="pref_default_download_nomedia">false</bool>
 
-    <!-- Advanced / diagnostics -->
-    <bool name="pref_default_force_english">false</bool>
-
     <!-- Network engine -->
     <bool name="pref_default_enable_quic">true</bool>
     <bool name="pref_default_prefer_http2">true</bool>

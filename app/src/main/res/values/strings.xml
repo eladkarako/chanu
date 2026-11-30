@@ -1416,9 +1416,14 @@ We will remove anything that remotely breaks this rule.</p>
     <string name="pref_background_data_summ_on">Background data enabled when on mobile data plan</string>
     <string name="pref_background_data_summ_off">Background data disabled when on mobile data plan</string>
     <string name="hide">Hide</string>
-    <string name="pref_force_english">Force English</string>
-    <string name="pref_force_english_summ_on">Use English regardless of phone language</string>
-    <string name="pref_force_english_summ_off">Use language of phone, if available</string>
+    <string name="pref_language">Language</string>
+    <string name="pref_language_system">System default (matching system language)</string>
+    <string name="pref_default_language" translatable="false">system</string>
+    <string name="pref_layout_direction">Layout direction</string>
+    <string name="pref_layout_direction_auto">Matching language</string>
+    <string name="pref_layout_direction_ltr">Left-to-right</string>
+    <string name="pref_layout_direction_rtl">Right-to-left</string>
+    <string name="pref_default_layout_direction" translatable="false">auto</string>
     <string name="pref_download_nomedia">Hide Downloads</string>
     <string name="pref_download_nomedia_summ_on">Downloaded images are hidden from the gallery</string>
     <string name="pref_download_nomedia_summ_off">Downloaded images are visible in the gallery</string>

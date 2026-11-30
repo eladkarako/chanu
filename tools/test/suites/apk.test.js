@@ -145,11 +145,19 @@ describe('release badging', { tag: 'build' }, () => {
         assert.strictEqual(read.maxSdkVersion, 32);
     });
 
-    test('ships the ten translated languages', () => {
+    test('ships every translated language', () => {
         const locales = readBadging(apkFor('universal')).locales;
-        for (const language of ['de', 'es', 'hi', 'it', 'ja', 'pl', 'pt', 'ro', 'ru']) {
+        const expected = [
+            'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'iw', 'ja', 'ko',
+            'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh',
+        ];
+        for (const language of expected) {
+            // aapt may normalise the legacy Hebrew qualifier to either iw or he.
+            const alternatives = language === 'iw' ? ['iw', 'he'] : [language];
             assert.ok(
-                locales.some((locale) => locale === language || locale.startsWith(`${language}-`)),
+                alternatives.some((code) => locales.some(
+                    (locale) => locale === code || locale.startsWith(`${code}-`),
+                )),
                 `missing locale ${language} (got ${locales.join(', ')})`,
             );
         }

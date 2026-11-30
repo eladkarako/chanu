@@ -18,6 +18,7 @@ import com.karako.chanu.component.*;
 import com.karako.chanu.data.ChanBoard;
 import com.karako.chanu.data.LastActivity;
 import com.karako.chanu.fragment.SettingsFragment;
+import com.karako.chanu.util.LocaleConfig;
 
 /**
  * User: mpop
@@ -70,7 +71,8 @@ public class SettingsActivity extends Activity implements ChanIdentifiedActivity
     public static final String PREF_AUTOMATICALLY_MANAGE_WATCHLIST = "pref_automatically_manage_watchlist";
     public static final String PREF_USE_FAST_SCROLL = "pref_use_fast_scroll";
     public static final String PREF_SHARE_IMAGE_URL = "pref_share_image_url";
-    public static final String PREF_FORCE_ENGLISH = "pref_force_english";
+    public static final String PREF_LANGUAGE = LocaleConfig.PREF_LANGUAGE;
+    public static final String PREF_LAYOUT_DIRECTION = LocaleConfig.PREF_LAYOUT_DIRECTION;
 
     static public boolean shouldLoadThumbs(Context context) {
         String autoloadType = PreferenceManager.getDefaultSharedPreferences(context)

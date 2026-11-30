@@ -3,8 +3,6 @@ package com.karako.chanu.fragment;
 import java.io.File;
 
 import android.app.Activity;
-import android.app.AlarmManager;
-import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,9 +15,8 @@ import android.widget.Toast;
 
 import com.karako.chanu.activity.AboutActivity;
 import com.karako.chanu.R;
-import com.karako.chanu.util.ResConfig;
+import com.karako.chanu.util.LocaleConfig;
 import com.karako.chanu.activity.SettingsActivity;
-import com.karako.chanu.activity.StartupActivity;
 import com.karako.chanu.data.ChanFileStorage;
 
 
@@ -37,8 +34,6 @@ public class SettingsFragment
 
     protected static final boolean DEBUG = false;
     protected static final String TAG = SettingsFragment.class.getSimpleName();
-
-    protected static final int STARTUP_INTENT = 0x80134148; // magic number
 
     protected Preference downloadLocationButton;
 
@@ -127,14 +122,21 @@ public class SettingsFragment
         File downloadFolder = ChanFileStorage.getDownloadFolder(getActivity(), null, 0, true);
         downloadLocationButton.setSummary(downloadFolder.getAbsolutePath());
 
-        Preference forceEnglish = findPreference(SettingsActivity.PREF_FORCE_ENGLISH);
-
-        forceEnglish.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+        Preference language = findPreference(SettingsActivity.PREF_LANGUAGE);
+        language.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
             @Override
             public boolean onPreferenceChange(Preference preference, Object newValue) {
-                //Toast.makeText(getActivity(), "onChange", Toast.LENGTH_SHORT).show();
-                restartApp();
-                return true;  //To change body of implemented methods use File | Settings | File Templates.
+                applyLocaleChange();
+                return true;
+            }
+        });
+
+        Preference direction = findPreference(SettingsActivity.PREF_LAYOUT_DIRECTION);
+        direction.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
+            @Override
+            public boolean onPreferenceChange(Preference preference, Object newValue) {
+                applyLocaleChange();
+                return true;
             }
         });
 
@@ -233,24 +235,24 @@ public class SettingsFragment
         theme.setOnPreferenceChangeListener(themeListener);
         */
 
-    private void restartApp() {
-        new Handler().postDelayed(new Runnable() {
+    /**
+     * Applies the new language/direction after the preference value has been
+     * persisted, then recreates every live activity. No process restart and no
+     * {@code System.exit(0)}: the back stack survives.
+     */
+    private void applyLocaleChange() {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return;
+        }
+        final Context application = activity.getApplicationContext();
+        new Handler().post(new Runnable() {
             @Override
             public void run() {
-                Context context = getActivity();
-                if (context == null) {
-                    return;
-                }
-                Intent mStartActivity = new Intent(context, StartupActivity.class);
-                int mPendingIntentId = STARTUP_INTENT;
-                PendingIntent mPendingIntent = PendingIntent.getActivity(context, mPendingIntentId, mStartActivity,
-                        PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                AlarmManager mgr = (AlarmManager)context.getSystemService(Context.ALARM_SERVICE);
-                mgr.set(AlarmManager.RTC, System.currentTimeMillis()
-                        + ResConfig.integer(getActivity(), R.integer.settings_restart_delay_ms), mPendingIntent);
-                System.exit(0);
+                LocaleConfig.apply(application);
+                LocaleConfig.recreateAll();
             }
-        }, ResConfig.integer(getActivity(), R.integer.settings_restart_delay_ms));
+        });
     }
 
     /*

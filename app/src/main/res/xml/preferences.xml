@@ -277,13 +277,21 @@
                 android:defaultValue="@bool/pref_default_download_nomedia"
                 />
 
-        <CheckBoxPreference
-                android:key="pref_force_english"
-                android:title="@string/pref_force_english"
-                android:summaryOn="@string/pref_force_english_summ_on"
-                android:summaryOff="@string/pref_force_english_summ_off"
-                android:defaultValue="@bool/pref_default_force_english"
-                />
+        <ListPreference
+                android:key="pref_language"
+                android:title="@string/pref_language"
+                android:summary="%s"
+                android:entries="@array/pref_language_entries"
+                android:entryValues="@array/pref_language_entry_values"
+                android:defaultValue="@string/pref_default_language" />
+
+        <ListPreference
+                android:key="pref_layout_direction"
+                android:title="@string/pref_layout_direction"
+                android:summary="%s"
+                android:entries="@array/pref_layout_direction_entries"
+                android:entryValues="@array/pref_layout_direction_entry_values"
+                android:defaultValue="@string/pref_default_layout_direction" />
 
         <Preference
                 android:key="pref_download_location"

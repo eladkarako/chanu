@@ -78,7 +78,10 @@ describe('app/build.gradle.kts', () => {
         const block = /localeFilters \+= listOf\(([\s\S]*?)\)/.exec(appGradle);
         assert.ok(block, 'localeFilters list not found');
         const locales = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
-        assert.deepEqual(locales, ['en', 'de', 'es', 'hi', 'it', 'ja', 'pl', 'pt', 'ro', 'ru']);
+        assert.deepEqual(locales, [
+            'ar', 'de', 'en', 'es', 'fr', 'hi', 'it', 'iw', 'ja', 'ko',
+            'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh',
+        ]);
     });
 
     test('excludes licence and metadata noise from the APK', () => {
@@ -208,9 +211,13 @@ describe('buildSrc language generation', () => {
             const match = /^([a-z]{2,3})(?:-r[A-Z]{2})?$/.exec(qualifier);
             if (match) languages.add(match[1] === 'iw' ? 'he' : match[1]);
         }
-        assert.greater(languages.size, 5, 'expected several translations');
+        assert.greater(languages.size, 15, 'expected every shipped translation');
+        const shipped = [
+            'ar', 'de', 'en', 'es', 'fr', 'he', 'hi', 'it', 'ja', 'ko',
+            'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh',
+        ];
         for (const language of languages) {
-            assert.ok(language === 'en' || ['de', 'es', 'hi', 'it', 'ja', 'pl', 'pt', 'ro', 'ru'].includes(language),
+            assert.ok(shipped.includes(language),
                 `unexpected translation folder language '${language}'`);
         }
     });

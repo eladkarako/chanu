@@ -172,7 +172,7 @@ tools\__verify_apk.cmd
 | `app/src/main/java/com/karako/chanu/util/ResConfig.java` | Typed resource and preference-default reader |
 | `app/src/main/res/xml/preferences.xml` | Network and image-cache tuning, defaults referenced from resources |
 | `app/src/test/` | JVM tests for request building, ordering and board codes |
-| `app/src/androidTest/` | Device tests for the manifest, generated languages and API cache |
+| `app/src/androidTest/` | Device tests for the manifest, generated languages, live language switching and API cache |
 | `buildSrc/` | `GenerateLanguageResources`: scans `values-*` and writes the language list |
 | `tools/` | Node.js helpers for builds, AVDs, installation, tests and diagnostics |
 
