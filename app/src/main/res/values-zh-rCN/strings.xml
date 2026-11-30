@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partial Simplified Chinese UI translation; untranslated strings fall back to values/. -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- titles and menus -->
+    <string name="thread_activity">帖子</string>
+    <string name="board_activity">版块</string>
+    <string name="about_activity">关于</string>
+    <string name="search_title">搜索</string>
+    <string name="search_hint">输入文本</string>
+    <string name="search_results_title">搜索结果</string>
+    <string name="settings_menu">设置</string>
+    <string name="global_rules_menu">全局规则</string>
+    <string name="board_rules_menu">版规</string>
+    <string name="refresh_board_menu">刷新</string>
+    <string name="jump_menu">跳转</string>
+    <string name="scroll_to_top_menu">跳到顶部</string>
+    <string name="scroll_to_bottom_menu">跳到底部</string>
+    <string name="new_thread_menu">新帖</string>
+    <string name="board_thread_gallery_menu">图库</string>
+    <string name="catalog_menu">目录</string>
+    <string name="view_as_grid_menu">网格视图</string>
+    <string name="view_as_list_menu">列表视图</string>
+    <string name="post_reply_all_menu">回复</string>
+    <string name="post_reply_all_quote_menu">引用回复</string>
+    <string name="copy_text_menu">复制帖子文本</string>
+    <string name="delete_posts_menu">删除帖子</string>
+    <string name="report_posts_menu">举报帖子</string>
+    <string name="block_posts_menu">屏蔽帖子</string>
+    <string name="share_image">分享</string>
+    <string name="share_url">分享链接</string>
+    <string name="download_all_images_to_gallery_menu">下载图片</string>
+    <string name="download_images_to_gallery_menu">下载图片</string>
+    <string name="view_image_gallery_menu">帖子图库</string>
+    <string name="board_last_updated">最后更新 %s</string>
+    <string name="board_offline_refresh">无法刷新，网络离线</string>
+
+    <!-- thread and watchlist -->
+    <string name="thread_dead">无法刷新，帖子已沉</string>
+    <string name="thread_closed">无法刷新，帖子已关闭</string>
+    <string name="thread_is_closed">已关闭</string>
+    <string name="thread_is_sticky">置顶</string>
+    <string name="thread_context_select">完成</string>
+    <string name="board_no_threads_selected">未选择帖子</string>
+    <string name="thread_no_posts_selected">未选择回复</string>
+    <string name="thread_not_found">未找到帖子，正在显示第一个帖子</string>
+    <string name="board_empty_all_boards">无法加载版块</string>
+    <string name="board_empty_watchlist">关注列表为空\n\n关注一个帖子以将其添加到这里</string>
+    <string name="board_empty_favorites">收藏版块为空\n\n收藏一个版块以将其添加到这里</string>
+    <string name="board_empty_popular">无法加载热门帖子</string>
+    <string name="board_empty_latest">无法加载最新帖子</string>
+    <string name="board_empty_images">无法加载最新图片</string>
+    <string name="board_empty_default">无法加载版块</string>
+    <string name="thread_added_to_watchlist">帖子已添加到关注列表</string>
+    <string name="thread_deleted_from_watchlist">帖子已从关注列表删除</string>
+    <string name="board_added_to_favorites">版块已添加到收藏</string>
+    <string name="thread_watchlist_cleared">关注列表已清空</string>
+    <string name="favorites_cleared">收藏已清空</string>
+
+    <!-- popup text -->
+    <string name="copy_text">复制</string>
+    <string name="copy_text_complete">已复制文本</string>
+    <string name="translate">翻译帖子</string>
+    <string name="quote">引用</string>
+    <string name="dismiss">关闭</string>
+    <string name="thread_replies">回复</string>
+    <string name="thread_post">帖子</string>
+
+    <!-- dialogs -->
+    <string name="dialog_delete_watchlist_thread">从关注列表移除帖子？</string>
+    <string name="dialog_delete_favorites_board">从收藏中移除版块？</string>
+    <string name="dialog_clear_watchlist">清空关注列表？</string>
+    <string name="dialog_clear_favorites">清空收藏？</string>
+    <string name="dialog_clean_watchlist">删除已沉的帖子？</string>
+    <string name="dialog_set_wallpaper">设为壁纸？</string>
+    <string name="dialog_clear_cache_confirm">清除所有缓存数据？这可能需要几分钟。</string>
+    <string name="dialog_reset_preferences_confirm">将所有偏好设置恢复为默认值？</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_add">添加</string>
+    <string name="dialog_delete">删除</string>
+    <string name="dialog_remove">移除</string>
+    <string name="dialog_clear">清除</string>
+    <string name="dialog_clean">清理</string>
+    <string name="dialog_set">设置</string>
+    <string name="dialog_reset_title">重置偏好设置</string>
+    <string name="dialog_reset_preferences">偏好设置已重置</string>
+
+    <!-- post reply -->
+    <string name="post_reply_title">回复帖子</string>
+    <string name="post_reply_text_hint">评论（可选）</string>
+    <string name="post_reply_text_hint_required">评论（必填）</string>
+    <string name="post_reply_web_menu">添加网络图片</string>
+    <string name="post_reply_picture_menu">添加图库图片</string>
+    <string name="post_reply_search_hint">搜索图片</string>
+    <string name="post_reply_delete_hint">删除图片</string>
+    <string name="post_reply_sage_hint">Sage</string>
+    <string name="post_reply_reload_captcha_hint">重新加载验证码</string>
+    <string name="post_reply_recaptcha_hint">reCAPTCHA 验证（必填）</string>
+    <string name="post_reply_name_hint">名称（可选）</string>
+    <string name="post_reply_email_hint">电子邮件（可选）</string>
+    <string name="post_reply_subject_hint">主题（可选）</string>
+    <string name="post_reply_subject_hint_required">主题（必填）</string>
+    <string name="post_reply_password_hint">密码（可选）</string>
+    <string name="post_reply_spoiler">剧透图片</string>
+    <string name="post_reply_no_board">无法发布，未知版块</string>
+    <string name="post_reply_added_image">图片已添加到帖子</string>
+    <string name="post_reply_no_image">无法加载图片</string>
+    <string name="post_reply_captcha_error">无法加载验证码</string>
+    <string name="post_reply_enter_captcha">输入验证码</string>
+    <string name="post_reply_add_image">为新帖添加图片</string>
+    <string name="post_reply_add_text_or_image">添加评论或图片</string>
+    <string name="post_reply_board_requires_subject">添加主题</string>
+    <string name="post_reply_error">无法发布</string>
+    <string name="post_reply_cancelled">已取消发布</string>
+    <string name="post_reply_posted_reply">回复已发布</string>
+    <string name="post_reply_posted_thread">新帖已发布</string>
+    <string name="post_reply_send">发送</string>
+    <string name="post_reply_new_thread_error">无法发布新帖</string>
+
+    <!-- preferences -->
+    <string name="pref_advanced_category">高级</string>
+    <string name="pref_show_nsfw_boards">NSFW 版块</string>
+    <string name="pref_notifications">通知</string>
+    <string name="pref_notifications_summ_on">开启</string>
+    <string name="pref_notifications_summ_off">关闭</string>
+    <string name="pref_use_https">安全</string>
+    <string name="pref_use_https_summ_on">所有连接使用 HTTPS</string>
+    <string name="pref_use_https_summ_off">所有连接不使用 HTTPS</string>
+    <string name="pref_autoupdate_threads">自动更新帖子</string>
+    <string name="pref_automatically_manage_watchlist">自动管理关注列表</string>
+    <string name="pref_cache_category">缓存</string>
+    <string name="pref_clear_cache">清除缓存</string>
+    <string name="pref_clear_cache_summ">删除所有缓存数据和图片</string>
+    <string name="pref_cache_size">缓存大小</string>
+    <string name="pref_reset_to_defaults">重置</string>
+    <string name="pref_reset_to_defaults_summ">将所有设置恢复为出厂默认值</string>
+    <string name="pref_user_category">用户信息</string>
+    <string name="pref_user_name">名称</string>
+    <string name="pref_user_email">电子邮件</string>
+    <string name="pref_user_password">密码</string>
+    <string name="pref_pass_category">4chan Pass</string>
+    <string name="pref_pass_token">令牌</string>
+    <string name="pref_pass_pin">PIN</string>
+    <string name="pref_pass_enabled">已启用</string>
+    <string name="pref_theme_title">主题</string>
+    <string name="pref_theme_summary">浅色、深色或根据环境光自动选择</string>
+    <string name="pref_theme_light">浅色</string>
+    <string name="pref_theme_dark">深色</string>
+    <string name="pref_theme_auto">自动</string>
+    <string name="pref_autoload_images_title">自动加载帖子图片</string>
+    <string name="pref_autoload_images_summary">从不、始终或根据连接速度自动</string>
+    <string name="pref_autoload_images_never">从不</string>
+    <string name="pref_autoload_images_always">始终</string>
+
+    <string name="pref_language">语言</string>
+    <string name="pref_language_system">系统默认（跟随系统语言）</string>
+    <string name="pref_layout_direction">布局方向</string>
+    <string name="pref_layout_direction_auto">跟随语言</string>
+    <string name="pref_layout_direction_ltr">从左到右</string>
+    <string name="pref_layout_direction_rtl">从右到左</string>
+
+    <string name="pref_download_images_title">整理已下载的图片</string>
+    <string name="pref_download_nomedia">隐藏下载</string>
+    <string name="pref_download_location">下载位置</string>
+    <string name="pref_download_location_summ">点击更改</string>
+    <string name="pref_share_image_url">通过链接分享图片</string>
+
+    <string name="pref_network_category">网络与缓存</string>
+    <string name="pref_network_engine">网络引擎</string>
+    <string name="pref_network_engine_cronet">Cronet（HTTP/3 + QUIC）</string>
+    <string name="pref_network_engine_okhttp">OkHttp</string>
+    <string name="pref_enable_quic">启用 QUIC</string>
+    <string name="pref_prefer_http2">启用 HTTP/2</string>
+    <string name="pref_enable_brotli">启用 Brotli</string>
+
+    <string name="pref_about_application_category">应用</string>
+    <string name="pref_about_data_category">用途</string>
+    <string name="pref_about_credits_category">致谢</string>
+    <string name="pref_about_credit_rebuild">Chanu（现代化重构版）</string>
+    <string name="pref_about_credit_rebuild_sum">Elad Karako - github.com/eladkarako/chanu</string>
+    <string name="pref_about_credit_original">原版 Chanu</string>
+    <string name="pref_about_credit_original_sum">grzegorznittner - github.com/grzegorznittner/chanu</string>
+    <string name="pref_about_send_email">发送电子邮件</string>
+    <string name="pref_about_translations_category">翻译</string>
+
+    <!-- misc -->
+    <string name="widget_configure_title">Chanu 小组件配置</string>
+    <string name="widget_loading">加载中...</string>
+    <string name="send_feedback_menu">发送反馈</string>
+    <string name="network_profile_health_bad">网络连接缓慢</string>
+    <string name="no_connection_profile">离线模式</string>
+    <string name="board_no_connection_load">无法加载版块，无网络连接</string>
+    <string name="tutorial_intro_desc">欢迎</string>
+    <string name="tutorial_all">Chanu 是一个 4chan 浏览器，4chan 是一个供世界各地的人们发布和讨论图片的论坛。\n\n点击一个版块开始吧！</string>
+    <string name="board_watch">帖子关注列表</string>
+    <string name="board_favorites">收藏版块</string>
+    <string name="board_popular">热门帖子</string>
+    <string name="board_latest">最新帖子</string>
+    <string name="board_latest_images">最新图片</string>
+    <string name="board_select">选择版块</string>
+    <string name="board_all_boards">所有版块</string>
+
+</resources>

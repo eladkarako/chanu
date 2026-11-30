@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partial Arabic UI translation; untranslated strings fall back to values/. -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- titles and menus -->
+    <string name="thread_activity">الموضوع</string>
+    <string name="board_activity">اللوحة</string>
+    <string name="about_activity">حول</string>
+    <string name="search_title">بحث</string>
+    <string name="search_hint">أدخل نصًا</string>
+    <string name="search_results_title">نتائج البحث</string>
+    <string name="settings_menu">الإعدادات</string>
+    <string name="global_rules_menu">القواعد العامة</string>
+    <string name="board_rules_menu">قواعد اللوحة</string>
+    <string name="refresh_board_menu">تحديث</string>
+    <string name="jump_menu">انتقال</string>
+    <string name="scroll_to_top_menu">الانتقال إلى الأعلى</string>
+    <string name="scroll_to_bottom_menu">الانتقال إلى الأسفل</string>
+    <string name="new_thread_menu">موضوع جديد</string>
+    <string name="board_thread_gallery_menu">المعرض</string>
+    <string name="catalog_menu">الفهرس</string>
+    <string name="view_as_grid_menu">عرض كشبكة</string>
+    <string name="view_as_list_menu">عرض كقائمة</string>
+    <string name="post_reply_all_menu">رد</string>
+    <string name="post_reply_all_quote_menu">رد مقتبس</string>
+    <string name="copy_text_menu">نسخ نص المشاركة</string>
+    <string name="delete_posts_menu">حذف المشاركة</string>
+    <string name="report_posts_menu">الإبلاغ عن المشاركة</string>
+    <string name="block_posts_menu">حظر المشاركة</string>
+    <string name="share_image">مشاركة</string>
+    <string name="share_url">مشاركة الرابط</string>
+    <string name="download_all_images_to_gallery_menu">تنزيل الصور</string>
+    <string name="download_images_to_gallery_menu">تنزيل الصورة</string>
+    <string name="view_image_gallery_menu">معرض الموضوع</string>
+    <string name="board_last_updated">آخر تحديث %s</string>
+    <string name="board_offline_refresh">لا يمكن التحديث، الشبكة غير متصلة</string>
+
+    <!-- thread and watchlist -->
+    <string name="thread_dead">لا يمكن التحديث، الموضوع ميت</string>
+    <string name="thread_closed">لا يمكن التحديث، الموضوع مغلق</string>
+    <string name="thread_is_closed">مغلق</string>
+    <string name="thread_is_sticky">مثبت</string>
+    <string name="thread_context_select">تم</string>
+    <string name="board_no_threads_selected">لم يتم تحديد مواضيع</string>
+    <string name="thread_no_posts_selected">لم يتم تحديد مشاركات</string>
+    <string name="thread_not_found">لم يتم العثور على الموضوع، يتم عرض الموضوع الأول</string>
+    <string name="board_empty_all_boards">تعذر تحميل اللوحات</string>
+    <string name="board_empty_watchlist">قائمة متابعة المواضيع فارغة\n\nتابع موضوعًا لإضافته هنا</string>
+    <string name="board_empty_favorites">اللوحات المفضلة فارغة\n\nأضف لوحة إلى المفضلة لإضافتها هنا</string>
+    <string name="board_empty_popular">تعذر تحميل المواضيع الشائعة</string>
+    <string name="board_empty_latest">تعذر تحميل أحدث المشاركات</string>
+    <string name="board_empty_images">تعذر تحميل أحدث الصور</string>
+    <string name="board_empty_default">تعذر تحميل اللوحة</string>
+    <string name="thread_added_to_watchlist">تمت إضافة الموضوع إلى قائمة المتابعة</string>
+    <string name="thread_deleted_from_watchlist">تم حذف الموضوع من قائمة المتابعة</string>
+    <string name="board_added_to_favorites">تمت إضافة اللوحة إلى المفضلة</string>
+    <string name="thread_watchlist_cleared">تم مسح قائمة المتابعة</string>
+    <string name="favorites_cleared">تم مسح المفضلة</string>
+
+    <!-- popup text -->
+    <string name="copy_text">نسخ</string>
+    <string name="copy_text_complete">تم نسخ النص</string>
+    <string name="translate">ترجمة المشاركة</string>
+    <string name="quote">اقتباس</string>
+    <string name="dismiss">إغلاق</string>
+    <string name="thread_replies">الردود</string>
+    <string name="thread_post">مشاركة</string>
+
+    <!-- dialogs -->
+    <string name="dialog_delete_watchlist_thread">إزالة الموضوع من قائمة المتابعة؟</string>
+    <string name="dialog_delete_favorites_board">إزالة اللوحة من المفضلة؟</string>
+    <string name="dialog_clear_watchlist">مسح قائمة المتابعة؟</string>
+    <string name="dialog_clear_favorites">مسح المفضلة؟</string>
+    <string name="dialog_clean_watchlist">حذف المواضيع الميتة؟</string>
+    <string name="dialog_set_wallpaper">تعيين كخلفية؟</string>
+    <string name="dialog_clear_cache_confirm">مسح جميع البيانات المخزنة مؤقتًا؟ قد يستغرق ذلك عدة دقائق.</string>
+    <string name="dialog_reset_preferences_confirm">إعادة تعيين جميع التفضيلات إلى الافتراضي؟</string>
+    <string name="dialog_cancel">إلغاء</string>
+    <string name="dialog_add">إضافة</string>
+    <string name="dialog_delete">حذف</string>
+    <string name="dialog_remove">إزالة</string>
+    <string name="dialog_clear">مسح</string>
+    <string name="dialog_clean">تنظيف</string>
+    <string name="dialog_set">تعيين</string>
+    <string name="dialog_reset_title">إعادة تعيين التفضيلات</string>
+    <string name="dialog_reset_preferences">تمت إعادة تعيين التفضيلات</string>
+
+    <!-- post reply -->
+    <string name="post_reply_title">نشر رد</string>
+    <string name="post_reply_text_hint">تعليق (اختياري)</string>
+    <string name="post_reply_text_hint_required">تعليق (مطلوب)</string>
+    <string name="post_reply_web_menu">إضافة صورة من الويب</string>
+    <string name="post_reply_picture_menu">إضافة صورة من المعرض</string>
+    <string name="post_reply_search_hint">البحث عن صورة</string>
+    <string name="post_reply_delete_hint">حذف الصورة</string>
+    <string name="post_reply_sage_hint">Sage</string>
+    <string name="post_reply_reload_captcha_hint">إعادة تحميل الكابتشا</string>
+    <string name="post_reply_recaptcha_hint">تحدي reCAPTCHA (مطلوب)</string>
+    <string name="post_reply_name_hint">الاسم (اختياري)</string>
+    <string name="post_reply_email_hint">البريد الإلكتروني (اختياري)</string>
+    <string name="post_reply_subject_hint">الموضوع (اختياري)</string>
+    <string name="post_reply_subject_hint_required">الموضوع (مطلوب)</string>
+    <string name="post_reply_password_hint">كلمة المرور (اختياري)</string>
+    <string name="post_reply_spoiler">صورة حرق</string>
+    <string name="post_reply_no_board">تعذر النشر، لوحة غير معروفة</string>
+    <string name="post_reply_added_image">تمت إضافة الصورة إلى المشاركة</string>
+    <string name="post_reply_no_image">تعذر تحميل الصورة</string>
+    <string name="post_reply_captcha_error">تعذر تحميل الكابتشا</string>
+    <string name="post_reply_enter_captcha">أدخل الكابتشا</string>
+    <string name="post_reply_add_image">إضافة صورة لموضوع جديد</string>
+    <string name="post_reply_add_text_or_image">إضافة تعليق أو صورة</string>
+    <string name="post_reply_board_requires_subject">أضف موضوعًا</string>
+    <string name="post_reply_error">تعذر النشر</string>
+    <string name="post_reply_cancelled">تم إلغاء النشر</string>
+    <string name="post_reply_posted_reply">تم نشر الرد</string>
+    <string name="post_reply_posted_thread">تم نشر موضوع جديد</string>
+    <string name="post_reply_send">إرسال</string>
+    <string name="post_reply_new_thread_error">تعذر نشر موضوع جديد</string>
+
+    <!-- preferences -->
+    <string name="pref_advanced_category">متقدم</string>
+    <string name="pref_show_nsfw_boards">لوحات NSFW</string>
+    <string name="pref_notifications">الإشعارات</string>
+    <string name="pref_notifications_summ_on">مفعّلة</string>
+    <string name="pref_notifications_summ_off">معطّلة</string>
+    <string name="pref_use_https">الأمان</string>
+    <string name="pref_use_https_summ_on">استخدام HTTPS لجميع الاتصالات</string>
+    <string name="pref_use_https_summ_off">عدم استخدام HTTPS لجميع الاتصالات</string>
+    <string name="pref_autoupdate_threads">التحديث التلقائي للمواضيع</string>
+    <string name="pref_automatically_manage_watchlist">إدارة قائمة المتابعة تلقائيًا</string>
+    <string name="pref_cache_category">ذاكرة التخزين المؤقت</string>
+    <string name="pref_clear_cache">مسح ذاكرة التخزين المؤقت</string>
+    <string name="pref_clear_cache_summ">إزالة جميع البيانات والصور المخزنة مؤقتًا</string>
+    <string name="pref_cache_size">حجم ذاكرة التخزين المؤقت</string>
+    <string name="pref_reset_to_defaults">إعادة تعيين</string>
+    <string name="pref_reset_to_defaults_summ">استعادة جميع الإعدادات إلى الوضع الافتراضي</string>
+    <string name="pref_user_category">معلومات المستخدم</string>
+    <string name="pref_user_name">الاسم</string>
+    <string name="pref_user_email">البريد الإلكتروني</string>
+    <string name="pref_user_password">كلمة المرور</string>
+    <string name="pref_pass_category">4chan Pass</string>
+    <string name="pref_pass_token">الرمز</string>
+    <string name="pref_pass_pin">الرقم السري</string>
+    <string name="pref_pass_enabled">مفعّل</string>
+    <string name="pref_theme_title">المظهر</string>
+    <string name="pref_theme_summary">فاتح أو داكن أو تلقائي حسب الإضاءة المحيطة</string>
+    <string name="pref_theme_light">فاتح</string>
+    <string name="pref_theme_dark">داكن</string>
+    <string name="pref_theme_auto">تلقائي</string>
+    <string name="pref_autoload_images_title">التحميل التلقائي لصور المواضيع</string>
+    <string name="pref_autoload_images_summary">أبدًا أو دائمًا أو تلقائيًا حسب سرعة الاتصال</string>
+    <string name="pref_autoload_images_never">أبدًا</string>
+    <string name="pref_autoload_images_always">دائمًا</string>
+
+    <string name="pref_language">اللغة</string>
+    <string name="pref_language_system">افتراضي النظام (حسب لغة النظام)</string>
+    <string name="pref_layout_direction">اتجاه التخطيط</string>
+    <string name="pref_layout_direction_auto">حسب اللغة</string>
+    <string name="pref_layout_direction_ltr">من اليسار إلى اليمين</string>
+    <string name="pref_layout_direction_rtl">من اليمين إلى اليسار</string>
+
+    <string name="pref_download_images_title">تنظيم الصور المنزّلة</string>
+    <string name="pref_download_nomedia">إخفاء التنزيلات</string>
+    <string name="pref_download_location">موقع التنزيل</string>
+    <string name="pref_download_location_summ">انقر للتغيير</string>
+    <string name="pref_share_image_url">مشاركة الصورة عبر الرابط</string>
+
+    <string name="pref_network_category">الشبكة والتخزين المؤقت</string>
+    <string name="pref_network_engine">محرك الشبكة</string>
+    <string name="pref_network_engine_cronet">Cronet (HTTP/3 + QUIC)</string>
+    <string name="pref_network_engine_okhttp">OkHttp</string>
+    <string name="pref_enable_quic">تمكين QUIC</string>
+    <string name="pref_prefer_http2">تمكين HTTP/2</string>
+    <string name="pref_enable_brotli">تمكين Brotli</string>
+
+    <string name="pref_about_application_category">التطبيق</string>
+    <string name="pref_about_data_category">الاستخدامات</string>
+    <string name="pref_about_credits_category">الاعتمادات</string>
+    <string name="pref_about_credit_rebuild">Chanu (نسخة حديثة)</string>
+    <string name="pref_about_credit_rebuild_sum">Elad Karako - github.com/eladkarako/chanu</string>
+    <string name="pref_about_credit_original">Chanu الأصلي</string>
+    <string name="pref_about_credit_original_sum">grzegorznittner - github.com/grzegorznittner/chanu</string>
+    <string name="pref_about_send_email">إرسال بريد إلكتروني</string>
+    <string name="pref_about_translations_category">الترجمات</string>
+
+    <!-- misc -->
+    <string name="widget_configure_title">إعداد أداة Chanu</string>
+    <string name="widget_loading">جارٍ التحميل...</string>
+    <string name="send_feedback_menu">إرسال ملاحظات</string>
+    <string name="network_profile_health_bad">اتصال الإنترنت بطيء</string>
+    <string name="no_connection_profile">وضع عدم الاتصال</string>
+    <string name="board_no_connection_load">تعذر تحميل اللوحة، لا يوجد اتصال</string>
+    <string name="tutorial_intro_desc">مرحبًا</string>
+    <string name="tutorial_all">Chanu هو متصفح لـ 4chan، منتدى يجتمع فيه الناس من جميع أنحاء العالم لنشر الصور ومناقشتها.\n\nانقر على لوحة للبدء!</string>
+    <string name="board_watch">قائمة متابعة المواضيع</string>
+    <string name="board_favorites">اللوحات المفضلة</string>
+    <string name="board_popular">المواضيع الشائعة</string>
+    <string name="board_latest">أحدث المشاركات</string>
+    <string name="board_latest_images">أحدث الصور</string>
+    <string name="board_select">اختر لوحة</string>
+    <string name="board_all_boards">جميع اللوحات</string>
+
+</resources>

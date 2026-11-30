@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partial French UI translation; untranslated strings fall back to values/. -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- titles and menus -->
+    <string name="thread_activity">Fil</string>
+    <string name="board_activity">Forum</string>
+    <string name="about_activity">À propos</string>
+    <string name="search_title">Rechercher</string>
+    <string name="search_hint">Saisir du texte</string>
+    <string name="search_results_title">Résultats de recherche</string>
+    <string name="settings_menu">Paramètres</string>
+    <string name="global_rules_menu">Règles globales</string>
+    <string name="board_rules_menu">Règles du forum</string>
+    <string name="refresh_board_menu">Actualiser</string>
+    <string name="jump_menu">Aller à</string>
+    <string name="scroll_to_top_menu">Aller en haut</string>
+    <string name="scroll_to_bottom_menu">Aller en bas</string>
+    <string name="new_thread_menu">Nouveau fil</string>
+    <string name="board_thread_gallery_menu">Galerie</string>
+    <string name="catalog_menu">Catalogue</string>
+    <string name="view_as_grid_menu">Vue en grille</string>
+    <string name="view_as_list_menu">Vue en liste</string>
+    <string name="post_reply_all_menu">Répondre</string>
+    <string name="post_reply_all_quote_menu">Réponse citée</string>
+    <string name="copy_text_menu">Copier le texte</string>
+    <string name="delete_posts_menu">Supprimer le message</string>
+    <string name="report_posts_menu">Signaler le message</string>
+    <string name="block_posts_menu">Bloquer le message</string>
+    <string name="share_image">Partager</string>
+    <string name="share_url">Partager l\'URL</string>
+    <string name="download_all_images_to_gallery_menu">Télécharger les images</string>
+    <string name="download_images_to_gallery_menu">Télécharger l\'image</string>
+    <string name="view_image_gallery_menu">Galerie du fil</string>
+    <string name="board_last_updated">Mis à jour %s</string>
+    <string name="board_offline_refresh">Impossible d\'actualiser, réseau hors ligne</string>
+
+    <!-- thread and watchlist -->
+    <string name="thread_dead">Impossible d\'actualiser, le fil est mort</string>
+    <string name="thread_closed">Impossible d\'actualiser, le fil est fermé</string>
+    <string name="thread_is_closed">FERMÉ</string>
+    <string name="thread_is_sticky">ÉPINGLÉ</string>
+    <string name="thread_context_select">Terminé</string>
+    <string name="board_no_threads_selected">Aucun fil sélectionné</string>
+    <string name="thread_no_posts_selected">Aucun message sélectionné</string>
+    <string name="thread_not_found">Fil introuvable, affichage du premier fil</string>
+    <string name="board_empty_all_boards">Impossible de charger les forums</string>
+    <string name="board_empty_watchlist">Liste de suivi vide\n\nSuivez un fil pour l\'ajouter ici</string>
+    <string name="board_empty_favorites">Forums favoris vides\n\nAjoutez un forum aux favoris pour le voir ici</string>
+    <string name="board_empty_popular">Impossible de charger les fils populaires</string>
+    <string name="board_empty_latest">Impossible de charger les derniers messages</string>
+    <string name="board_empty_images">Impossible de charger les dernières images</string>
+    <string name="board_empty_default">Impossible de charger le forum</string>
+    <string name="thread_added_to_watchlist">Fil ajouté à la liste de suivi</string>
+    <string name="thread_deleted_from_watchlist">Fil supprimé de la liste de suivi</string>
+    <string name="board_added_to_favorites">Forum ajouté aux favoris</string>
+    <string name="thread_watchlist_cleared">Liste de suivi effacée</string>
+    <string name="favorites_cleared">Favoris effacés</string>
+
+    <!-- popup text -->
+    <string name="copy_text">Copier</string>
+    <string name="copy_text_complete">Texte copié</string>
+    <string name="translate">Traduire le message</string>
+    <string name="quote">Citer</string>
+    <string name="dismiss">Fermer</string>
+    <string name="thread_replies">Réponses</string>
+    <string name="thread_post">Message</string>
+
+    <!-- dialogs -->
+    <string name="dialog_delete_watchlist_thread">Retirer le fil de la liste de suivi ?</string>
+    <string name="dialog_delete_favorites_board">Retirer le forum des favoris ?</string>
+    <string name="dialog_clear_watchlist">Effacer la liste de suivi ?</string>
+    <string name="dialog_clear_favorites">Effacer les favoris ?</string>
+    <string name="dialog_clean_watchlist">Supprimer les fils morts ?</string>
+    <string name="dialog_set_wallpaper">Définir comme fond d\'écran ?</string>
+    <string name="dialog_clear_cache_confirm">Effacer toutes les données en cache ? Cela peut prendre plusieurs minutes.</string>
+    <string name="dialog_reset_preferences_confirm">Réinitialiser toutes les préférences ?</string>
+    <string name="dialog_cancel">Annuler</string>
+    <string name="dialog_add">Ajouter</string>
+    <string name="dialog_delete">Supprimer</string>
+    <string name="dialog_remove">Retirer</string>
+    <string name="dialog_clear">Effacer</string>
+    <string name="dialog_clean">Nettoyer</string>
+    <string name="dialog_set">Définir</string>
+    <string name="dialog_reset_title">Réinitialiser les préférences</string>
+    <string name="dialog_reset_preferences">Préférences réinitialisées</string>
+
+    <!-- post reply -->
+    <string name="post_reply_title">Répondre</string>
+    <string name="post_reply_text_hint">Commentaire (facultatif)</string>
+    <string name="post_reply_text_hint_required">Commentaire (obligatoire)</string>
+    <string name="post_reply_web_menu">Ajouter une image web</string>
+    <string name="post_reply_picture_menu">Ajouter une image de la galerie</string>
+    <string name="post_reply_search_hint">Rechercher une image</string>
+    <string name="post_reply_delete_hint">Supprimer l\'image</string>
+    <string name="post_reply_sage_hint">Sage</string>
+    <string name="post_reply_reload_captcha_hint">Recharger le captcha</string>
+    <string name="post_reply_recaptcha_hint">Défi reCAPTCHA (obligatoire)</string>
+    <string name="post_reply_name_hint">Nom (facultatif)</string>
+    <string name="post_reply_email_hint">E-mail (facultatif)</string>
+    <string name="post_reply_subject_hint">Sujet (facultatif)</string>
+    <string name="post_reply_subject_hint_required">Sujet (obligatoire)</string>
+    <string name="post_reply_password_hint">Mot de passe (facultatif)</string>
+    <string name="post_reply_spoiler">Image spoiler</string>
+    <string name="post_reply_no_board">Impossible de publier, forum inconnu</string>
+    <string name="post_reply_added_image">Image ajoutée au message</string>
+    <string name="post_reply_no_image">Impossible de charger l\'image</string>
+    <string name="post_reply_captcha_error">Impossible de charger le captcha</string>
+    <string name="post_reply_enter_captcha">Saisir le captcha</string>
+    <string name="post_reply_add_image">Ajouter une image pour un nouveau fil</string>
+    <string name="post_reply_add_text_or_image">Ajouter un commentaire ou une image</string>
+    <string name="post_reply_board_requires_subject">Ajouter un sujet</string>
+    <string name="post_reply_error">Impossible de publier</string>
+    <string name="post_reply_cancelled">Publication annulée</string>
+    <string name="post_reply_posted_reply">Réponse publiée</string>
+    <string name="post_reply_posted_thread">Nouveau fil publié</string>
+    <string name="post_reply_send">Envoyer</string>
+    <string name="post_reply_new_thread_error">Impossible de publier le nouveau fil</string>
+
+    <!-- preferences -->
+    <string name="pref_advanced_category">Avancé</string>
+    <string name="pref_show_nsfw_boards">Forums NSFW</string>
+    <string name="pref_notifications">Notifications</string>
+    <string name="pref_notifications_summ_on">Activées</string>
+    <string name="pref_notifications_summ_off">Désactivées</string>
+    <string name="pref_use_https">Sécurité</string>
+    <string name="pref_use_https_summ_on">Utiliser HTTPS pour toutes les connexions</string>
+    <string name="pref_use_https_summ_off">Ne pas utiliser HTTPS pour toutes les connexions</string>
+    <string name="pref_autoupdate_threads">Mise à jour automatique des fils</string>
+    <string name="pref_automatically_manage_watchlist">Gestion automatique de la liste de suivi</string>
+    <string name="pref_cache_category">Cache</string>
+    <string name="pref_clear_cache">Vider le cache</string>
+    <string name="pref_clear_cache_summ">Supprimer toutes les données et images en cache</string>
+    <string name="pref_cache_size">Taille du cache</string>
+    <string name="pref_reset_to_defaults">Réinitialiser</string>
+    <string name="pref_reset_to_defaults_summ">Rétablir tous les réglages par défaut</string>
+    <string name="pref_user_category">Informations utilisateur</string>
+    <string name="pref_user_name">Nom</string>
+    <string name="pref_user_email">E-mail</string>
+    <string name="pref_user_password">Mot de passe</string>
+    <string name="pref_pass_category">4chan Pass</string>
+    <string name="pref_pass_token">Jeton</string>
+    <string name="pref_pass_pin">Code PIN</string>
+    <string name="pref_pass_enabled">Activé</string>
+    <string name="pref_theme_title">Thème</string>
+    <string name="pref_theme_summary">Clair, sombre ou automatique selon la lumière ambiante</string>
+    <string name="pref_theme_light">Clair</string>
+    <string name="pref_theme_dark">Sombre</string>
+    <string name="pref_theme_auto">Automatique</string>
+    <string name="pref_autoload_images_title">Chargement automatique des images</string>
+    <string name="pref_autoload_images_summary">Jamais, toujours ou automatique selon le débit</string>
+    <string name="pref_autoload_images_never">Jamais</string>
+    <string name="pref_autoload_images_always">Toujours</string>
+
+    <string name="pref_language">Langue</string>
+    <string name="pref_language_system">Par défaut du système (selon la langue du système)</string>
+    <string name="pref_layout_direction">Sens de la mise en page</string>
+    <string name="pref_layout_direction_auto">Selon la langue</string>
+    <string name="pref_layout_direction_ltr">De gauche à droite</string>
+    <string name="pref_layout_direction_rtl">De droite à gauche</string>
+
+    <string name="pref_download_images_title">Organisation des images téléchargées</string>
+    <string name="pref_download_nomedia">Masquer les téléchargements</string>
+    <string name="pref_download_location">Emplacement des téléchargements</string>
+    <string name="pref_download_location_summ">Toucher pour modifier</string>
+    <string name="pref_share_image_url">Partager l\'image par URL</string>
+
+    <string name="pref_network_category">Réseau et cache</string>
+    <string name="pref_network_engine">Moteur réseau</string>
+    <string name="pref_network_engine_cronet">Cronet (HTTP/3 + QUIC)</string>
+    <string name="pref_network_engine_okhttp">OkHttp</string>
+    <string name="pref_enable_quic">Activer QUIC</string>
+    <string name="pref_prefer_http2">Activer HTTP/2</string>
+    <string name="pref_enable_brotli">Activer Brotli</string>
+
+    <string name="pref_about_application_category">Application</string>
+    <string name="pref_about_data_category">Utilisations</string>
+    <string name="pref_about_credits_category">Crédits</string>
+    <string name="pref_about_credit_rebuild">Chanu (version modernisée)</string>
+    <string name="pref_about_credit_rebuild_sum">Elad Karako - github.com/eladkarako/chanu</string>
+    <string name="pref_about_credit_original">Chanu original</string>
+    <string name="pref_about_credit_original_sum">grzegorznittner - github.com/grzegorznittner/chanu</string>
+    <string name="pref_about_send_email">Envoyer un e-mail</string>
+    <string name="pref_about_translations_category">Traductions</string>
+
+    <!-- misc -->
+    <string name="widget_configure_title">Configuration du widget Chanu</string>
+    <string name="widget_loading">Chargement...</string>
+    <string name="send_feedback_menu">Envoyer des commentaires</string>
+    <string name="network_profile_health_bad">Connexion Internet lente</string>
+    <string name="no_connection_profile">Mode hors ligne</string>
+    <string name="board_no_connection_load">Impossible de charger le forum, pas de connexion</string>
+    <string name="tutorial_intro_desc">Bienvenue</string>
+    <string name="tutorial_all">Chanu est un navigateur pour 4chan, un forum où des personnes du monde entier publient et commentent des images.\n\nTouchez un forum pour commencer !</string>
+    <string name="board_watch">Liste de suivi</string>
+    <string name="board_favorites">Forums favoris</string>
+    <string name="board_popular">Fils populaires</string>
+    <string name="board_latest">Derniers messages</string>
+    <string name="board_latest_images">Dernières images</string>
+    <string name="board_select">Choisir un forum</string>
+    <string name="board_all_boards">Tous les forums</string>
+
+</resources>

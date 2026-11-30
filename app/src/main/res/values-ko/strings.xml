@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partial Korean UI translation; untranslated strings fall back to values/. -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- titles and menus -->
+    <string name="thread_activity">스레드</string>
+    <string name="board_activity">게시판</string>
+    <string name="about_activity">정보</string>
+    <string name="search_title">검색</string>
+    <string name="search_hint">텍스트 입력</string>
+    <string name="search_results_title">검색 결과</string>
+    <string name="settings_menu">설정</string>
+    <string name="global_rules_menu">전역 규칙</string>
+    <string name="board_rules_menu">게시판 규칙</string>
+    <string name="refresh_board_menu">새로 고침</string>
+    <string name="jump_menu">이동</string>
+    <string name="scroll_to_top_menu">맨 위로 이동</string>
+    <string name="scroll_to_bottom_menu">맨 아래로 이동</string>
+    <string name="new_thread_menu">새 스레드</string>
+    <string name="board_thread_gallery_menu">갤러리</string>
+    <string name="catalog_menu">카탈로그</string>
+    <string name="view_as_grid_menu">격자 보기</string>
+    <string name="view_as_list_menu">목록 보기</string>
+    <string name="post_reply_all_menu">답글</string>
+    <string name="post_reply_all_quote_menu">인용 답글</string>
+    <string name="copy_text_menu">게시물 텍스트 복사</string>
+    <string name="delete_posts_menu">게시물 삭제</string>
+    <string name="report_posts_menu">게시물 신고</string>
+    <string name="block_posts_menu">게시물 차단</string>
+    <string name="share_image">공유</string>
+    <string name="share_url">URL 공유</string>
+    <string name="download_all_images_to_gallery_menu">이미지 다운로드</string>
+    <string name="download_images_to_gallery_menu">이미지 다운로드</string>
+    <string name="view_image_gallery_menu">스레드 갤러리</string>
+    <string name="board_last_updated">마지막 업데이트 %s</string>
+    <string name="board_offline_refresh">새로 고칠 수 없음, 네트워크 오프라인</string>
+
+    <!-- thread and watchlist -->
+    <string name="thread_dead">새로 고칠 수 없음, 스레드가 종료됨</string>
+    <string name="thread_closed">새로 고칠 수 없음, 스레드가 닫힘</string>
+    <string name="thread_is_closed">닫힘</string>
+    <string name="thread_is_sticky">고정</string>
+    <string name="thread_context_select">완료</string>
+    <string name="board_no_threads_selected">선택된 스레드 없음</string>
+    <string name="thread_no_posts_selected">선택된 게시물 없음</string>
+    <string name="thread_not_found">스레드를 찾을 수 없어 첫 번째 스레드를 표시합니다</string>
+    <string name="board_empty_all_boards">게시판을 불러올 수 없음</string>
+    <string name="board_empty_watchlist">스레드 관심 목록이 비어 있음\n\n스레드를 관심 목록에 추가하세요</string>
+    <string name="board_empty_favorites">즐겨찾는 게시판이 비어 있음\n\n게시판을 즐겨찾기에 추가하세요</string>
+    <string name="board_empty_popular">인기 스레드를 불러올 수 없음</string>
+    <string name="board_empty_latest">최신 게시물을 불러올 수 없음</string>
+    <string name="board_empty_images">최신 이미지를 불러올 수 없음</string>
+    <string name="board_empty_default">게시판을 불러올 수 없음</string>
+    <string name="thread_added_to_watchlist">스레드가 관심 목록에 추가됨</string>
+    <string name="thread_deleted_from_watchlist">스레드가 관심 목록에서 삭제됨</string>
+    <string name="board_added_to_favorites">게시판이 즐겨찾기에 추가됨</string>
+    <string name="thread_watchlist_cleared">관심 목록이 지워짐</string>
+    <string name="favorites_cleared">즐겨찾기가 지워짐</string>
+
+    <!-- popup text -->
+    <string name="copy_text">복사</string>
+    <string name="copy_text_complete">텍스트 복사됨</string>
+    <string name="translate">게시물 번역</string>
+    <string name="quote">인용</string>
+    <string name="dismiss">닫기</string>
+    <string name="thread_replies">답글</string>
+    <string name="thread_post">게시물</string>
+
+    <!-- dialogs -->
+    <string name="dialog_delete_watchlist_thread">관심 목록에서 스레드를 제거할까요?</string>
+    <string name="dialog_delete_favorites_board">즐겨찾기에서 게시판을 제거할까요?</string>
+    <string name="dialog_clear_watchlist">관심 목록을 지울까요?</string>
+    <string name="dialog_clear_favorites">즐겨찾기를 지울까요?</string>
+    <string name="dialog_clean_watchlist">종료된 스레드를 삭제할까요?</string>
+    <string name="dialog_set_wallpaper">배경 화면으로 설정할까요?</string>
+    <string name="dialog_clear_cache_confirm">모든 캐시 데이터를 지울까요? 몇 분 정도 걸릴 수 있습니다.</string>
+    <string name="dialog_reset_preferences_confirm">모든 환경설정을 기본값으로 재설정할까요?</string>
+    <string name="dialog_cancel">취소</string>
+    <string name="dialog_add">추가</string>
+    <string name="dialog_delete">삭제</string>
+    <string name="dialog_remove">제거</string>
+    <string name="dialog_clear">지우기</string>
+    <string name="dialog_clean">정리</string>
+    <string name="dialog_set">설정</string>
+    <string name="dialog_reset_title">환경설정 재설정</string>
+    <string name="dialog_reset_preferences">환경설정이 재설정됨</string>
+
+    <!-- post reply -->
+    <string name="post_reply_title">답글 작성</string>
+    <string name="post_reply_text_hint">댓글(선택 사항)</string>
+    <string name="post_reply_text_hint_required">댓글(필수)</string>
+    <string name="post_reply_web_menu">웹 이미지 추가</string>
+    <string name="post_reply_picture_menu">갤러리 이미지 추가</string>
+    <string name="post_reply_search_hint">이미지 검색</string>
+    <string name="post_reply_delete_hint">이미지 삭제</string>
+    <string name="post_reply_sage_hint">Sage</string>
+    <string name="post_reply_reload_captcha_hint">캡차 새로 고침</string>
+    <string name="post_reply_recaptcha_hint">reCAPTCHA 인증(필수)</string>
+    <string name="post_reply_name_hint">이름(선택 사항)</string>
+    <string name="post_reply_email_hint">이메일(선택 사항)</string>
+    <string name="post_reply_subject_hint">제목(선택 사항)</string>
+    <string name="post_reply_subject_hint_required">제목(필수)</string>
+    <string name="post_reply_password_hint">비밀번호(선택 사항)</string>
+    <string name="post_reply_spoiler">스포일러 이미지</string>
+    <string name="post_reply_no_board">게시할 수 없음, 알 수 없는 게시판</string>
+    <string name="post_reply_added_image">게시물에 이미지가 추가됨</string>
+    <string name="post_reply_no_image">이미지를 불러올 수 없음</string>
+    <string name="post_reply_captcha_error">캡차를 불러올 수 없음</string>
+    <string name="post_reply_enter_captcha">캡차 입력</string>
+    <string name="post_reply_add_image">새 스레드에 이미지 추가</string>
+    <string name="post_reply_add_text_or_image">댓글이나 이미지 추가</string>
+    <string name="post_reply_board_requires_subject">제목 추가</string>
+    <string name="post_reply_error">게시할 수 없음</string>
+    <string name="post_reply_cancelled">게시 취소됨</string>
+    <string name="post_reply_posted_reply">답글이 게시됨</string>
+    <string name="post_reply_posted_thread">새 스레드가 게시됨</string>
+    <string name="post_reply_send">보내기</string>
+    <string name="post_reply_new_thread_error">새 스레드를 게시할 수 없음</string>
+
+    <!-- preferences -->
+    <string name="pref_advanced_category">고급</string>
+    <string name="pref_show_nsfw_boards">NSFW 게시판</string>
+    <string name="pref_notifications">알림</string>
+    <string name="pref_notifications_summ_on">켜짐</string>
+    <string name="pref_notifications_summ_off">꺼짐</string>
+    <string name="pref_use_https">보안</string>
+    <string name="pref_use_https_summ_on">모든 연결에 HTTPS 사용</string>
+    <string name="pref_use_https_summ_off">모든 연결에 HTTPS를 사용하지 않음</string>
+    <string name="pref_autoupdate_threads">스레드 자동 업데이트</string>
+    <string name="pref_automatically_manage_watchlist">관심 목록 자동 관리</string>
+    <string name="pref_cache_category">캐시</string>
+    <string name="pref_clear_cache">캐시 지우기</string>
+    <string name="pref_clear_cache_summ">모든 캐시 데이터와 이미지 삭제</string>
+    <string name="pref_cache_size">캐시 크기</string>
+    <string name="pref_reset_to_defaults">재설정</string>
+    <string name="pref_reset_to_defaults_summ">모든 설정을 공장 기본값으로 복원</string>
+    <string name="pref_user_category">사용자 정보</string>
+    <string name="pref_user_name">이름</string>
+    <string name="pref_user_email">이메일</string>
+    <string name="pref_user_password">비밀번호</string>
+    <string name="pref_pass_category">4chan Pass</string>
+    <string name="pref_pass_token">토큰</string>
+    <string name="pref_pass_pin">PIN</string>
+    <string name="pref_pass_enabled">사용</string>
+    <string name="pref_theme_title">테마</string>
+    <string name="pref_theme_summary">밝게, 어둡게 또는 주변광에 따라 자동</string>
+    <string name="pref_theme_light">밝게</string>
+    <string name="pref_theme_dark">어둡게</string>
+    <string name="pref_theme_auto">자동</string>
+    <string name="pref_autoload_images_title">스레드 이미지 자동 로드</string>
+    <string name="pref_autoload_images_summary">사용 안 함, 항상 또는 연결 속도에 따라 자동</string>
+    <string name="pref_autoload_images_never">사용 안 함</string>
+    <string name="pref_autoload_images_always">항상</string>
+
+    <string name="pref_language">언어</string>
+    <string name="pref_language_system">시스템 기본값(시스템 언어 따름)</string>
+    <string name="pref_layout_direction">레이아웃 방향</string>
+    <string name="pref_layout_direction_auto">언어 따름</string>
+    <string name="pref_layout_direction_ltr">왼쪽에서 오른쪽</string>
+    <string name="pref_layout_direction_rtl">오른쪽에서 왼쪽</string>
+
+    <string name="pref_download_images_title">다운로드한 이미지 정리</string>
+    <string name="pref_download_nomedia">다운로드 숨기기</string>
+    <string name="pref_download_location">다운로드 위치</string>
+    <string name="pref_download_location_summ">변경하려면 누르세요</string>
+    <string name="pref_share_image_url">URL로 이미지 공유</string>
+
+    <string name="pref_network_category">네트워크 및 캐시</string>
+    <string name="pref_network_engine">네트워크 엔진</string>
+    <string name="pref_network_engine_cronet">Cronet(HTTP/3 + QUIC)</string>
+    <string name="pref_network_engine_okhttp">OkHttp</string>
+    <string name="pref_enable_quic">QUIC 사용</string>
+    <string name="pref_prefer_http2">HTTP/2 사용</string>
+    <string name="pref_enable_brotli">Brotli 사용</string>
+
+    <string name="pref_about_application_category">애플리케이션</string>
+    <string name="pref_about_data_category">용도</string>
+    <string name="pref_about_credits_category">크레딧</string>
+    <string name="pref_about_credit_rebuild">Chanu(현대화 재구축)</string>
+    <string name="pref_about_credit_rebuild_sum">Elad Karako - github.com/eladkarako/chanu</string>
+    <string name="pref_about_credit_original">원본 Chanu</string>
+    <string name="pref_about_credit_original_sum">grzegorznittner - github.com/grzegorznittner/chanu</string>
+    <string name="pref_about_send_email">이메일 보내기</string>
+    <string name="pref_about_translations_category">번역</string>
+
+    <!-- misc -->
+    <string name="widget_configure_title">Chanu 위젯 구성</string>
+    <string name="widget_loading">불러오는 중...</string>
+    <string name="send_feedback_menu">피드백 보내기</string>
+    <string name="network_profile_health_bad">인터넷 연결이 느림</string>
+    <string name="no_connection_profile">오프라인 모드</string>
+    <string name="board_no_connection_load">게시판을 불러올 수 없음, 연결 없음</string>
+    <string name="tutorial_intro_desc">환영합니다</string>
+    <string name="tutorial_all">Chanu는 전 세계 사람들이 이미지를 게시하고 토론하는 포럼인 4chan의 브라우저입니다.\n\n게시판을 눌러 시작하세요!</string>
+    <string name="board_watch">스레드 관심 목록</string>
+    <string name="board_favorites">즐겨찾는 게시판</string>
+    <string name="board_popular">인기 스레드</string>
+    <string name="board_latest">최신 게시물</string>
+    <string name="board_latest_images">최신 이미지</string>
+    <string name="board_select">게시판 선택</string>
+    <string name="board_all_boards">모든 게시판</string>
+
+</resources>

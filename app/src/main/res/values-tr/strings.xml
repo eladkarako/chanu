@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Partial Turkish UI translation; untranslated strings fall back to values/. -->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- titles and menus -->
+    <string name="thread_activity">Konu</string>
+    <string name="board_activity">Pano</string>
+    <string name="about_activity">Hakkında</string>
+    <string name="search_title">Ara</string>
+    <string name="search_hint">Metin girin</string>
+    <string name="search_results_title">Arama sonuçları</string>
+    <string name="settings_menu">Ayarlar</string>
+    <string name="global_rules_menu">Genel kurallar</string>
+    <string name="board_rules_menu">Pano kuralları</string>
+    <string name="refresh_board_menu">Yenile</string>
+    <string name="jump_menu">Git</string>
+    <string name="scroll_to_top_menu">Başa git</string>
+    <string name="scroll_to_bottom_menu">Sona git</string>
+    <string name="new_thread_menu">Yeni konu</string>
+    <string name="board_thread_gallery_menu">Galeri</string>
+    <string name="catalog_menu">Katalog</string>
+    <string name="view_as_grid_menu">Izgara görünümü</string>
+    <string name="view_as_list_menu">Liste görünümü</string>
+    <string name="post_reply_all_menu">Yanıtla</string>
+    <string name="post_reply_all_quote_menu">Alıntılı yanıt</string>
+    <string name="copy_text_menu">Gönderi metnini kopyala</string>
+    <string name="delete_posts_menu">Gönderiyi sil</string>
+    <string name="report_posts_menu">Gönderiyi bildir</string>
+    <string name="block_posts_menu">Gönderiyi engelle</string>
+    <string name="share_image">Paylaş</string>
+    <string name="share_url">URL paylaş</string>
+    <string name="download_all_images_to_gallery_menu">Görselleri indir</string>
+    <string name="download_images_to_gallery_menu">Görseli indir</string>
+    <string name="view_image_gallery_menu">Konu galerisi</string>
+    <string name="board_last_updated">Son güncelleme %s</string>
+    <string name="board_offline_refresh">Yenilenemiyor, ağ çevrimdışı</string>
+
+    <!-- thread and watchlist -->
+    <string name="thread_dead">Yenilenemiyor, konu ölü</string>
+    <string name="thread_closed">Yenilenemiyor, konu kapalı</string>
+    <string name="thread_is_closed">KAPALI</string>
+    <string name="thread_is_sticky">SABİT</string>
+    <string name="thread_context_select">Bitti</string>
+    <string name="board_no_threads_selected">Konu seçilmedi</string>
+    <string name="thread_no_posts_selected">Gönderi seçilmedi</string>
+    <string name="thread_not_found">Konu bulunamadı, ilk konu gösteriliyor</string>
+    <string name="board_empty_all_boards">Panolar yüklenemiyor</string>
+    <string name="board_empty_watchlist">Konu izleme listesi boş\n\nBuraya eklemek için bir konuyu izleyin</string>
+    <string name="board_empty_favorites">Favori panolar boş\n\nBuraya eklemek için bir panoyu favorilere ekleyin</string>
+    <string name="board_empty_popular">Popüler konular yüklenemiyor</string>
+    <string name="board_empty_latest">Son gönderiler yüklenemiyor</string>
+    <string name="board_empty_images">Son görseller yüklenemiyor</string>
+    <string name="board_empty_default">Pano yüklenemiyor</string>
+    <string name="thread_added_to_watchlist">Konu izleme listesine eklendi</string>
+    <string name="thread_deleted_from_watchlist">Konu izleme listesinden silindi</string>
+    <string name="board_added_to_favorites">Pano favorilere eklendi</string>
+    <string name="thread_watchlist_cleared">İzleme listesi temizlendi</string>
+    <string name="favorites_cleared">Favoriler temizlendi</string>
+
+    <!-- popup text -->
+    <string name="copy_text">Kopyala</string>
+    <string name="copy_text_complete">Metin kopyalandı</string>
+    <string name="translate">Gönderiyi çevir</string>
+    <string name="quote">Alıntıla</string>
+    <string name="dismiss">Kapat</string>
+    <string name="thread_replies">Yanıtlar</string>
+    <string name="thread_post">Gönderi</string>
+
+    <!-- dialogs -->
+    <string name="dialog_delete_watchlist_thread">Konu izleme listesinden kaldırılsın mı?</string>
+    <string name="dialog_delete_favorites_board">Pano favorilerden kaldırılsın mı?</string>
+    <string name="dialog_clear_watchlist">İzleme listesi temizlensin mi?</string>
+    <string name="dialog_clear_favorites">Favoriler temizlensin mi?</string>
+    <string name="dialog_clean_watchlist">Ölü konular silinsin mi?</string>
+    <string name="dialog_set_wallpaper">Duvar kağıdı olarak ayarlansın mı?</string>
+    <string name="dialog_clear_cache_confirm">Tüm önbelleğe alınmış veriler silinsin mi? Bu birkaç dakika sürebilir.</string>
+    <string name="dialog_reset_preferences_confirm">Tüm tercihler varsayılana sıfırlansın mı?</string>
+    <string name="dialog_cancel">İptal</string>
+    <string name="dialog_add">Ekle</string>
+    <string name="dialog_delete">Sil</string>
+    <string name="dialog_remove">Kaldır</string>
+    <string name="dialog_clear">Temizle</string>
+    <string name="dialog_clean">Temizle</string>
+    <string name="dialog_set">Ayarla</string>
+    <string name="dialog_reset_title">Tercihleri sıfırla</string>
+    <string name="dialog_reset_preferences">Tercihler sıfırlandı</string>
+
+    <!-- post reply -->
+    <string name="post_reply_title">Yanıt gönder</string>
+    <string name="post_reply_text_hint">Yorum (isteğe bağlı)</string>
+    <string name="post_reply_text_hint_required">Yorum (zorunlu)</string>
+    <string name="post_reply_web_menu">Web görseli ekle</string>
+    <string name="post_reply_picture_menu">Galeriden görsel ekle</string>
+    <string name="post_reply_search_hint">Görsel ara</string>
+    <string name="post_reply_delete_hint">Görseli sil</string>
+    <string name="post_reply_sage_hint">Sage</string>
+    <string name="post_reply_reload_captcha_hint">Captcha\'yı yenile</string>
+    <string name="post_reply_recaptcha_hint">reCAPTCHA doğrulaması (zorunlu)</string>
+    <string name="post_reply_name_hint">Ad (isteğe bağlı)</string>
+    <string name="post_reply_email_hint">E-posta (isteğe bağlı)</string>
+    <string name="post_reply_subject_hint">Konu başlığı (isteğe bağlı)</string>
+    <string name="post_reply_subject_hint_required">Konu başlığı (zorunlu)</string>
+    <string name="post_reply_password_hint">Parola (isteğe bağlı)</string>
+    <string name="post_reply_spoiler">Spoiler görseli</string>
+    <string name="post_reply_no_board">Gönderilemiyor, bilinmeyen pano</string>
+    <string name="post_reply_added_image">Görsel gönderiye eklendi</string>
+    <string name="post_reply_no_image">Görsel yüklenemiyor</string>
+    <string name="post_reply_captcha_error">Captcha yüklenemiyor</string>
+    <string name="post_reply_enter_captcha">Captcha girin</string>
+    <string name="post_reply_add_image">Yeni konu için görsel ekle</string>
+    <string name="post_reply_add_text_or_image">Yorum veya görsel ekle</string>
+    <string name="post_reply_board_requires_subject">Konu başlığı ekle</string>
+    <string name="post_reply_error">Gönderilemedi</string>
+    <string name="post_reply_cancelled">Gönderim iptal edildi</string>
+    <string name="post_reply_posted_reply">Yanıt gönderildi</string>
+    <string name="post_reply_posted_thread">Yeni konu gönderildi</string>
+    <string name="post_reply_send">Gönder</string>
+    <string name="post_reply_new_thread_error">Yeni konu gönderilemedi</string>
+
+    <!-- preferences -->
+    <string name="pref_advanced_category">Gelişmiş</string>
+    <string name="pref_show_nsfw_boards">NSFW panoları</string>
+    <string name="pref_notifications">Bildirimler</string>
+    <string name="pref_notifications_summ_on">Açık</string>
+    <string name="pref_notifications_summ_off">Kapalı</string>
+    <string name="pref_use_https">Güvenlik</string>
+    <string name="pref_use_https_summ_on">Tüm bağlantılarda HTTPS kullan</string>
+    <string name="pref_use_https_summ_off">Tüm bağlantılarda HTTPS kullanma</string>
+    <string name="pref_autoupdate_threads">Konuları otomatik güncelle</string>
+    <string name="pref_automatically_manage_watchlist">İzleme listesini otomatik yönet</string>
+    <string name="pref_cache_category">Önbellek</string>
+    <string name="pref_clear_cache">Önbelleği temizle</string>
+    <string name="pref_clear_cache_summ">Önbelleğe alınmış tüm verileri ve görselleri sil</string>
+    <string name="pref_cache_size">Önbellek boyutu</string>
+    <string name="pref_reset_to_defaults">Sıfırla</string>
+    <string name="pref_reset_to_defaults_summ">Tüm ayarları fabrika varsayılanlarına döndür</string>
+    <string name="pref_user_category">Kullanıcı bilgileri</string>
+    <string name="pref_user_name">Ad</string>
+    <string name="pref_user_email">E-posta</string>
+    <string name="pref_user_password">Parola</string>
+    <string name="pref_pass_category">4chan Pass</string>
+    <string name="pref_pass_token">Belirteç</string>
+    <string name="pref_pass_pin">PIN</string>
+    <string name="pref_pass_enabled">Etkin</string>
+    <string name="pref_theme_title">Tema</string>
+    <string name="pref_theme_summary">Açık, koyu veya ortam ışığına göre otomatik</string>
+    <string name="pref_theme_light">Açık</string>
+    <string name="pref_theme_dark">Koyu</string>
+    <string name="pref_theme_auto">Otomatik</string>
+    <string name="pref_autoload_images_title">Konu görsellerini otomatik yükle</string>
+    <string name="pref_autoload_images_summary">Asla, her zaman veya bağlantı hızına göre otomatik</string>
+    <string name="pref_autoload_images_never">Asla</string>
+    <string name="pref_autoload_images_always">Her zaman</string>
+
+    <string name="pref_language">Dil</string>
+    <string name="pref_language_system">Sistem varsayılanı (sistem diline göre)</string>
+    <string name="pref_layout_direction">Yerleşim yönü</string>
+    <string name="pref_layout_direction_auto">Dile göre</string>
+    <string name="pref_layout_direction_ltr">Soldan sağa</string>
+    <string name="pref_layout_direction_rtl">Sağdan sola</string>
+
+    <string name="pref_download_images_title">İndirilen görselleri düzenle</string>
+    <string name="pref_download_nomedia">İndirilenleri gizle</string>
+    <string name="pref_download_location">İndirme konumu</string>
+    <string name="pref_download_location_summ">Değiştirmek için dokunun</string>
+    <string name="pref_share_image_url">Görseli URL ile paylaş</string>
+
+    <string name="pref_network_category">Ağ ve önbellek</string>
+    <string name="pref_network_engine">Ağ motoru</string>
+    <string name="pref_network_engine_cronet">Cronet (HTTP/3 + QUIC)</string>
+    <string name="pref_network_engine_okhttp">OkHttp</string>
+    <string name="pref_enable_quic">QUIC\'i etkinleştir</string>
+    <string name="pref_prefer_http2">HTTP/2\'yi etkinleştir</string>
+    <string name="pref_enable_brotli">Brotli\'yi etkinleştir</string>
+
+    <string name="pref_about_application_category">Uygulama</string>
+    <string name="pref_about_data_category">Kullanımlar</string>
+    <string name="pref_about_credits_category">Katkıda bulunanlar</string>
+    <string name="pref_about_credit_rebuild">Chanu (modernize edilmiş sürüm)</string>
+    <string name="pref_about_credit_rebuild_sum">Elad Karako - github.com/eladkarako/chanu</string>
+    <string name="pref_about_credit_original">Orijinal Chanu</string>
+    <string name="pref_about_credit_original_sum">grzegorznittner - github.com/grzegorznittner/chanu</string>
+    <string name="pref_about_send_email">E-posta gönder</string>
+    <string name="pref_about_translations_category">Çeviriler</string>
+
+    <!-- misc -->
+    <string name="widget_configure_title">Chanu widget yapılandırması</string>
+    <string name="widget_loading">Yükleniyor...</string>
+    <string name="send_feedback_menu">Geri bildirim gönder</string>
+    <string name="network_profile_health_bad">İnternet bağlantısı yavaş</string>
+    <string name="no_connection_profile">Çevrimdışı mod</string>
+    <string name="board_no_connection_load">Pano yüklenemiyor, bağlantı yok</string>
+    <string name="tutorial_intro_desc">Hoş geldiniz</string>
+    <string name="tutorial_all">Chanu, dünyanın her yerinden insanların görsel paylaşıp tartıştığı bir forum olan 4chan için bir tarayıcıdır.\n\nBaşlamak için bir panoya dokunun!</string>
+    <string name="board_watch">Konu izleme listesi</string>
+    <string name="board_favorites">Favori panolar</string>
+    <string name="board_popular">Popüler konular</string>
+    <string name="board_latest">Son gönderiler</string>
+    <string name="board_latest_images">Son görseller</string>
+    <string name="board_select">Pano seç</string>
+    <string name="board_all_boards">Tüm panolar</string>
+
+</resources>
