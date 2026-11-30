@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mexican Spanish overrides. The base values-es translation is already
+  Latin-American, so only the few strings that read more naturally in Mexico
+  are repeated here; everything else falls back to values-es.
+-->
+<resources>
+    <string name="board_watch">Hilos seguidos</string>
+    <string name="board_select">Elegir tablero</string>
+    <string name="pref_download_location_summ">Toca para cambiar</string>
+    <string name="pref_background_data_summ_on">Datos en segundo plano activados con datos móviles</string>
+    <string name="pref_background_data_summ_off">Datos en segundo plano desactivados con datos móviles</string>
+    <string name="media_no_video_app">Ninguna aplicación puede reproducir este video</string>
+    <string name="board_desc_a">Novelas y videos</string>
+</resources>

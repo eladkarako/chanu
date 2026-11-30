@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Canadian French overrides. "Courriel" is the usual Quebec spelling of
+  "e-mail"; the rest of the strings fall back to values-fr.
+-->
+<resources>
+    <string name="pref_user_email">Courriel</string>
+    <string name="post_reply_email_hint">Courriel (facultatif)</string>
+    <string name="pref_about_send_email">Envoyer un courriel</string>
+    <string name="pref_download_location_summ">Toucher pour modifier</string>
+</resources>

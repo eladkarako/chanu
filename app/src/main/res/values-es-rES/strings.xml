@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Peninsular Spanish overrides. values-es uses the Latin-American vocabulary
+  ("tablero", "video"); this folder restores the Spain forms ("tablón",
+  "vídeo", "móvil"). Everything else falls back to values-es.
+-->
+<resources>
+    <string name="board_activity">Tablón</string>
+    <string name="board_watch">Hilos seguidos</string>
+    <string name="board_favorites">Tablones favoritos</string>
+    <string name="board_select">Elegir tablón</string>
+    <string name="board_all_boards">Todos los tablones</string>
+    <string name="pref_download_location_summ">Toca para cambiar</string>
+    <string name="pref_background_data_summ_on">Datos en segundo plano activados con datos móviles</string>
+    <string name="pref_background_data_summ_off">Datos en segundo plano desactivados con datos móviles</string>
+    <string name="media_no_video_app">Ninguna aplicación puede reproducir este vídeo</string>
+    <string name="board_desc_a">Novelas y vídeos</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Brazilian Portuguese overrides. values-pt already uses Brazilian vocabulary,
+  so this folder only pins the strings that are most likely to drift towards
+  European Portuguese; everything else falls back to values-pt.
+-->
+<resources>
+    <string name="board_watch">Tópicos seguidos</string>
+    <string name="board_select">Escolher fórum</string>
+    <string name="pref_download_location_summ">Toque para alterar</string>
+    <string name="pref_background_data_summ_on">Dados em segundo plano ativados com dados móveis</string>
+    <string name="pref_background_data_summ_off">Dados em segundo plano desativados com dados móveis</string>
+    <string name="media_no_video_app">Nenhum aplicativo pode reproduzir este vídeo</string>
+    <string name="pref_share_image_url_summ_on">Compartilhar URL em vez de arquivo de imagem</string>
+    <string name="pref_share_image_url_summ_off">Compartilhar arquivo de imagem em vez de URL</string>
+</resources>
