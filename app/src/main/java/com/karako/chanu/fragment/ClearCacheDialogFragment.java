@@ -3,7 +3,6 @@ package com.karako.chanu.fragment;
 import android.app.*;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
@@ -11,7 +10,9 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.lifecycle.LifecycleOwner;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.component.NotificationComponent;
@@ -31,8 +32,6 @@ public class ClearCacheDialogFragment extends DialogFragment {
     private static final boolean DEBUG = false;
 
     private SettingsFragment fragment;
-
-    private static ClearCacheAsyncTask clearCacheAsyncTask;
 
     public ClearCacheDialogFragment() {}
 
@@ -56,7 +55,7 @@ public class ClearCacheDialogFragment extends DialogFragment {
                         new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                                (new ClearCacheAsyncTask(getActivity())).execute();
+                                ClearCacheTask.execute(getActivity());
                             }
                         })
                 .setNegativeButton(R.string.dialog_cancel,
@@ -69,61 +68,46 @@ public class ClearCacheDialogFragment extends DialogFragment {
                 .create();
     }
 
-    private static class ClearCacheAsyncTask extends AsyncTask<Void, Void, String> {
+    private static class ClearCacheTask {
 
-        private Context context;
         private static boolean runningDelete = false;
 
-        public ClearCacheAsyncTask() {}
-
-        public ClearCacheAsyncTask(Context context) {
-            this.context = context;
-        }
-
-        @Override
-        public void onPreExecute() {
+        static void execute(final Context context) {
+            if (context == null) return;
             if (runningDelete) {
                 Toast.makeText(context, R.string.pref_clear_cache_already_running, Toast.LENGTH_SHORT).show();
                 return;
             }
+            runningDelete = true;
+
             if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SettingsActivity.PREF_NOTIFICATIONS,
                     ResConfig.bool(context, R.bool.pref_default_notifications))) {
                 Toast.makeText(context, R.string.pref_clear_cache_pre_execute_no_notify, Toast.LENGTH_SHORT).show();
-                return;
-            }
-            Toast.makeText(context, R.string.pref_clear_cache_pre_execute, Toast.LENGTH_SHORT).show();
-        }
-
-        @Override
-        public String doInBackground(Void... params) {
-            if (runningDelete)
-                return null;
-            String contentText;
-            if (ChanFileStorage.deleteCacheDirectory(context)) {
-                if (DEBUG) Log.i(TAG, "Successfully cleared cache");
-                contentText = context.getString(R.string.pref_clear_cache_success);
             }
             else {
-                Log.e(TAG, "Failed to run clear cache command");
-                contentText = context.getString(R.string.pref_clear_cache_error);
+                Toast.makeText(context, R.string.pref_clear_cache_pre_execute, Toast.LENGTH_SHORT).show();
             }
-            return contentText;
-        }
 
-        @Override
-        public void onCancelled() {
-            runningDelete = false;
-            if (DEBUG) Log.i(TAG, "Cancelled clear cache");
-            NotificationComponent.notifyClearCacheCancelled(context);
-        }
-
-        @Override
-        public void onPostExecute(String result) {
-            runningDelete = false;
-            if (result == null)
-                return;
-            if (DEBUG) Log.i(TAG, "Post execute with clear cache result=" + result);
-            NotificationComponent.notifyClearCacheResult(context, result);
+            final String[] contentText = new String[1];
+            LifecycleOwner owner = context instanceof LifecycleOwner ? (LifecycleOwner) context : null;
+            ChanuCoroutines.backgroundThenMain(owner,
+                    () -> {
+                        if (ChanFileStorage.deleteCacheDirectory(context)) {
+                            if (DEBUG) Log.i(TAG, "Successfully cleared cache");
+                            contentText[0] = context.getString(R.string.pref_clear_cache_success);
+                        }
+                        else {
+                            Log.e(TAG, "Failed to run clear cache command");
+                            contentText[0] = context.getString(R.string.pref_clear_cache_error);
+                        }
+                    },
+                    () -> {
+                        runningDelete = false;
+                        if (contentText[0] == null)
+                            return;
+                        if (DEBUG) Log.i(TAG, "Post execute with clear cache result=" + contentText[0]);
+                        NotificationComponent.notifyClearCacheResult(context, contentText[0]);
+                    });
         }
 
     }

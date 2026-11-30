@@ -1,11 +1,12 @@
 package com.karako.chanu.task;
 
 import android.content.Context;
-import android.os.AsyncTask;
 import android.util.Log;
 import android.widget.Toast;
+import androidx.lifecycle.LifecycleOwner;
 import com.karako.chanu.activity.ChanIdentifiedActivity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.component.URLFormatComponent;
 import com.karako.chanu.data.LogoutPassResponse;
 import com.karako.chanu.data.PersistentCookieStore;
@@ -17,6 +18,7 @@ import com.karako.chanu.multipartmime.MultipartEntity;
 import com.karako.chanu.multipartmime.Part;
 import com.karako.chanu.multipartmime.PartBase;
 import com.karako.chanu.multipartmime.StringPart;
+import kotlinx.coroutines.Job;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -24,6 +26,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CancellationException;
 
 /**
  * Created with IntelliJ IDEA.
@@ -32,7 +35,7 @@ import java.util.List;
  * Time: 2:42 PM
  * To change this template use File | Settings | File Templates.
  */
-public class LogoutPassTask extends AsyncTask<LogoutPassDialogFragment, Void, Integer> {
+public class LogoutPassTask {
 
     public static final String TAG = LogoutPassTask.class.getSimpleName();
     public static final boolean DEBUG = false;
@@ -43,6 +46,7 @@ public class LogoutPassTask extends AsyncTask<LogoutPassDialogFragment, Void, In
     private String passPIN;
     private LogoutPassDialogFragment dialogFragment;
     private PersistentCookieStore cookieStore;
+    private Job job = null;
 
     public LogoutPassTask(ChanIdentifiedActivity refreshableActivity, String passToken, String passPIN) {
         this.refreshableActivity = refreshableActivity;
@@ -51,9 +55,25 @@ public class LogoutPassTask extends AsyncTask<LogoutPassDialogFragment, Void, In
         this.passPIN = passPIN;
     }
 
-    @Override
-    protected Integer doInBackground(LogoutPassDialogFragment... params) { // dialog is for callback
-        dialogFragment = params[0];
+    public void execute(LogoutPassDialogFragment dialogFragment) {
+        this.dialogFragment = dialogFragment;
+        LifecycleOwner owner = refreshableActivity instanceof LifecycleOwner
+                ? (LifecycleOwner) refreshableActivity : null;
+        job = ChanuCoroutines.call(owner, () -> doInBackground(dialogFragment), this::onPostExecute);
+    }
+
+    public boolean isCancelled() {
+        return job == null || !job.isActive();
+    }
+
+    public void cancel(boolean mayInterruptIfRunning) {
+        if (job != null && job.isActive()) {
+            job.cancel((CancellationException) null);
+            onCancelled();
+        }
+    }
+
+    protected Integer doInBackground(LogoutPassDialogFragment dialogFragment) {
         int errorCode = 0;
         try {
             MultipartEntity entity = buildMultipartEntity();
@@ -158,23 +178,21 @@ public class LogoutPassTask extends AsyncTask<LogoutPassDialogFragment, Void, In
         return true;
     }
 
-    @Override
-    protected void onCancelled() {
+    private void onCancelled() {
         Log.e(TAG, "Post cancelled");
         Toast.makeText(context, R.string.logout_pass_cancelled, Toast.LENGTH_SHORT).show();
-        dialogFragment.dismiss();
+        if (dialogFragment != null) dialogFragment.dismiss();
     }
 
-    @Override
-    protected void onPostExecute(Integer result) {
-        if (result != 0) {
+    private void onPostExecute(Integer result) {
+        if (result != null && result != 0) {
             String error = context.getString(result) + ("".equals(errorMessage) ? "" : ": " + errorMessage);
             Toast.makeText(context, error, Toast.LENGTH_SHORT).show();
         }
-        else {
+        else if (result != null) {
             Toast.makeText(context, R.string.logout_pass_successful, Toast.LENGTH_SHORT).show();
         }
-        dialogFragment.dismiss();
+        if (dialogFragment != null) dialogFragment.dismiss();
         refreshableActivity.refresh();
     }
 

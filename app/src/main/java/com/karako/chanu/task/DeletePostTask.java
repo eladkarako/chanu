@@ -1,11 +1,11 @@
 package com.karako.chanu.task;
 
 import android.content.Context;
-import android.os.AsyncTask;
 import android.util.Log;
 import android.widget.Toast;
 import com.karako.chanu.activity.ChanIdentifiedActivity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.component.URLFormatComponent;
 import com.karako.chanu.data.*;
 import com.karako.chanu.fragment.DeletingPostDialogFragment;
@@ -14,10 +14,12 @@ import com.karako.chanu.multipartmime.PartBase;
 import com.karako.chanu.net.ChanHttpClient;
 import com.karako.chanu.net.ChanHttpRequest;
 import com.karako.chanu.net.ChanHttpResponse;
+import kotlinx.coroutines.Job;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CancellationException;
 
 /**
  * Created with IntelliJ IDEA.
@@ -26,7 +28,7 @@ import java.util.List;
  * Time: 2:42 PM
  * To change this template use File | Settings | File Templates.
  */
-public class DeletePostTask extends AsyncTask<DeletingPostDialogFragment, Void, Integer> {
+public class DeletePostTask {
 
     public static final String TAG = DeletePostTask.class.getSimpleName();
     public static final boolean DEBUG = false;
@@ -39,6 +41,7 @@ public class DeletePostTask extends AsyncTask<DeletingPostDialogFragment, Void, 
     private boolean imageOnly = false;
     private Context context = null;
     private DeletingPostDialogFragment dialogFragment = null;
+    private Job job = null;
 
     public DeletePostTask(ChanIdentifiedActivity activity,
                           String boardCode, long threadNo, long[] postNos, String password, boolean imageOnly) {
@@ -51,9 +54,26 @@ public class DeletePostTask extends AsyncTask<DeletingPostDialogFragment, Void, 
         this.imageOnly = imageOnly;
     }
 
-    @Override
-    protected Integer doInBackground(DeletingPostDialogFragment... params) { // dialog is for callback
-        dialogFragment = params[0];
+    public void execute(DeletingPostDialogFragment dialogFragment) {
+        this.dialogFragment = dialogFragment;
+        job = ChanuCoroutines.call(
+                dialogFragment == null ? null : dialogFragment.getActivity(),
+                () -> doInBackground(dialogFragment),
+                this::onPostExecute);
+    }
+
+    public boolean isCancelled() {
+        return job == null || !job.isActive();
+    }
+
+    public void cancel(boolean mayInterruptIfRunning) {
+        if (job != null && job.isActive()) {
+            job.cancel((CancellationException) null);
+            onCancelled();
+        }
+    }
+
+    protected Integer doInBackground(DeletingPostDialogFragment dialogFragment) {
         try {
             MultipartEntity entity = buildMultipartEntity();
             if (entity == null) {
@@ -166,24 +186,23 @@ public class DeletePostTask extends AsyncTask<DeletingPostDialogFragment, Void, 
         return 0;
     }
 
-    @Override
-    protected void onCancelled() {
+    private void onCancelled() {
         Log.e(TAG, "Post cancelled");
         Toast.makeText(context, R.string.delete_post_cancelled, Toast.LENGTH_SHORT).show();
     }
 
-    @Override
-    protected void onPostExecute(Integer result) {
+    private void onPostExecute(Integer result) {
+        if (result == null) return;
         if (result != 0) {
             String error = context.getString(result) + (errorMessage == null ? "" : ": " + errorMessage);
             Toast.makeText(context, error, Toast.LENGTH_SHORT).show();
-            dialogFragment.dismiss();
+            if (dialogFragment != null) dialogFragment.dismiss();
             return;
         }
         int msgId = imageOnly ? R.string.delete_post_successful_image : R.string.delete_post_successful;
         Toast.makeText(context, msgId, Toast.LENGTH_SHORT).show();
         activity.refresh();
-        dialogFragment.dismiss();
+        if (dialogFragment != null) dialogFragment.dismiss();
     }
 
 }

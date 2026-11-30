@@ -1,11 +1,11 @@
 package com.karako.chanu.task;
 
 import android.content.Context;
-import android.os.AsyncTask;
 import android.util.Log;
 import android.widget.Toast;
 import com.karako.chanu.activity.ChanIdentifiedActivity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.component.URLFormatComponent;
 import com.karako.chanu.data.ReportPostResponse;
 import com.karako.chanu.fragment.ReportingPostDialogFragment;
@@ -16,6 +16,7 @@ import com.karako.chanu.multipartmime.MultipartEntity;
 import com.karako.chanu.multipartmime.Part;
 import com.karako.chanu.multipartmime.PartBase;
 import com.karako.chanu.multipartmime.StringPart;
+import kotlinx.coroutines.Job;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -23,6 +24,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CancellationException;
 
 /**
  * Created with IntelliJ IDEA.
@@ -31,7 +33,7 @@ import java.util.List;
  * Time: 2:42 PM
  * To change this template use File | Settings | File Templates.
  */
-public class ReportPostTask extends AsyncTask<ReportingPostDialogFragment, Void, Integer> {
+public class ReportPostTask {
 
     public static final String TAG = ReportPostTask.class.getSimpleName();
     public static final boolean DEBUG = false;
@@ -42,6 +44,7 @@ public class ReportPostTask extends AsyncTask<ReportingPostDialogFragment, Void,
     private String recaptchaResponse;
     private Context context = null;
     private ReportingPostDialogFragment dialogFragment = null;
+    private Job job = null;
 
     public ReportPostTask(ChanIdentifiedActivity refreshableActivity,
                           String boardCode, long threadNo, long[] postNos,
@@ -55,9 +58,26 @@ public class ReportPostTask extends AsyncTask<ReportingPostDialogFragment, Void,
         this.recaptchaResponse = recaptchaResponse;
     }
 
-    @Override
-    protected Integer doInBackground(ReportingPostDialogFragment... params) { // dialog is for callback
-        dialogFragment = params[0];
+    public void execute(ReportingPostDialogFragment dialogFragment) {
+        this.dialogFragment = dialogFragment;
+        job = ChanuCoroutines.call(
+                dialogFragment == null ? null : dialogFragment.getActivity(),
+                () -> doInBackground(dialogFragment),
+                this::onPostExecute);
+    }
+
+    public boolean isCancelled() {
+        return job == null || !job.isActive();
+    }
+
+    public void cancel(boolean mayInterruptIfRunning) {
+        if (job != null && job.isActive()) {
+            job.cancel((CancellationException) null);
+            onCancelled();
+        }
+    }
+
+    protected Integer doInBackground(ReportingPostDialogFragment dialogFragment) {
         try {
             MultipartEntity entity = buildMultipartEntity();
             if (entity == null) {
@@ -162,25 +182,23 @@ public class ReportPostTask extends AsyncTask<ReportingPostDialogFragment, Void,
         return true;
     }
 
-    @Override
-    protected void onCancelled() {
+    private void onCancelled() {
         Log.e(TAG, "Post cancelled");
         Toast.makeText(context, R.string.report_post_cancelled, Toast.LENGTH_SHORT).show();
-        dialogFragment.dismiss();
+        if (dialogFragment != null) dialogFragment.dismiss();
     }
 
-    @Override
-    protected void onPostExecute(Integer result) {
-        if (result != 0) {
+    private void onPostExecute(Integer result) {
+        if (result != null && result != 0) {
             String error = context.getString(result) + (errorMessage == null ? "" : ": " + errorMessage);
             Toast.makeText(context, error, Toast.LENGTH_SHORT).show();
         }
-        else {
+        else if (result != null) {
             Toast.makeText(context, R.string.report_post_successful, Toast.LENGTH_SHORT).show();
             // actually no reason to refresh when reporting posts, as nothing happens
             //refreshableActivity.refresh();
         }
-        dialogFragment.dismiss();
+        if (dialogFragment != null) dialogFragment.dismiss();
     }
 
 }

@@ -5,12 +5,12 @@ import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.util.Log;
 import android.view.View;
 import android.widget.RemoteViews;
 import com.karako.chanu.activity.BoardActivity;
 import com.karako.chanu.R;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.util.ResConfig;
 import com.karako.chanu.activity.ThreadActivity;
 import com.karako.chanu.component.ActivityDispatcher;
@@ -31,7 +31,7 @@ import java.util.List;
 * Time: 11:16 AM
 * To change this template use File | Settings | File Templates.
 */
-public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
+public class WidgetUpdateTask {
 
     private static final String TAG = WidgetUpdateTask.class.getSimpleName();
     private static final boolean DEBUG = false;
@@ -50,8 +50,11 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         }
     }
 
-    @Override
-    public Void doInBackground(Void... params) {
+    public void execute() {
+        ChanuCoroutines.background(this::doInBackground);
+    }
+
+    private Void doInBackground() {
         if (DEBUG) Log.i(TAG, "doInBackground() id=" + widgetConf.appWidgetId + " /" + widgetConf.boardCode + "/");
         loadBoard();
         NetworkProfile.Health health = NetworkProfileManager.instance().getCurrentProfile().getConnectionHealth();
@@ -70,11 +73,6 @@ public class WidgetUpdateTask extends AsyncTask<Void, Void, Void> {
         else if (WidgetConstants.WIDGET_TYPE_COVER_FLOW_CARD.equalsIgnoreCase(widgetConf.widgetType))
             updateCoverFlowCardWidget();
         return null;
-    }
-
-    @Override
-    public void onPostExecute(Void result) {
-        if (DEBUG) Log.i(TAG, "onPostExecute() id=" + widgetConf.appWidgetId + " /" + widgetConf.boardCode + "/ type=" + widgetConf.widgetType);
     }
 
     private void updateWideWidget() {

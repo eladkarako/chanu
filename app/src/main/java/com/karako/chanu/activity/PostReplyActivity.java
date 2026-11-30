@@ -31,7 +31,6 @@ import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.media.ExifInterface;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.IBinder;
@@ -98,6 +97,10 @@ import com.karako.chanu.loader.FailReason;
 import com.karako.chanu.loader.ImageLoadingListener;
 import com.karako.chanu.loader.ImageSize;
 import com.karako.chanu.loader.FadeInBitmapDisplayer;
+import com.karako.chanu.util.ChanuCoroutines;
+import kotlinx.coroutines.Job;
+
+import java.util.concurrent.CancellationException;
 
 public class PostReplyActivity extends FragmentActivity implements ChanIdentifiedActivity, ThemeSelector.ThemeActivity {
 
@@ -1098,7 +1101,7 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
     public void setProgress(boolean on) {
     }
 
-    public class PostReplyTask extends AsyncTask<PostingReplyDialogFragment, Void, Integer> {
+    public class PostReplyTask {
 
         public static final String MAX_FILE_SIZE = "3145728";
 
@@ -1108,6 +1111,18 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
         private Context context = null;
         private PostingReplyDialogFragment dialogFragment = null;
         private String charset = null;
+        private Job job = null;
+
+        // Snapshot of the form, read on the main thread before the request starts.
+        private String name = null;
+        private String email = null;
+        private String subject = null;
+        private String message = null;
+        private String recaptchaResponse = null;
+        private boolean spoiler = false;
+        private Uri capturedImageUri = null;
+        private String capturedImagePath = null;
+        private String capturedContentType = null;
 
         public PostReplyTask() {
             this.usePass = usePass();
@@ -1115,15 +1130,38 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
             this.charset = ChanBoard.isAsciiOnlyBoard(boardCode) ? PartBase.ASCII_CHARSET : PartBase.UTF8_CHARSET;
         }
 
-        @Override
-        protected Integer doInBackground(PostingReplyDialogFragment... params) { // dialog
-                                                                                 // is
-                                                                                 // for
-                                                                                 // callback
-            dialogFragment = params[0];
-            try {
-                password = getPassword(); // save for later use
+        public void execute(PostingReplyDialogFragment dialogFragment) {
+            this.dialogFragment = dialogFragment;
+            snapshotForm();
+            job = ChanuCoroutines.call(PostReplyActivity.this, this::doInBackground, this::onPostExecute);
+        }
 
+        public boolean isCancelled() {
+            return job == null || !job.isActive();
+        }
+
+        public void cancel(boolean mayInterruptIfRunning) {
+            if (job != null && job.isActive()) {
+                job.cancel((CancellationException) null);
+                onCancelled();
+            }
+        }
+
+        private void snapshotForm() {
+            name = getName();
+            email = getEmail();
+            subject = getSubject();
+            message = getMessage();
+            password = getPassword();
+            recaptchaResponse = getRecaptchaResponse();
+            spoiler = hasSpoiler();
+            capturedImageUri = imageUri;
+            capturedImagePath = imagePath;
+            capturedContentType = contentType;
+        }
+
+        private Integer doInBackground() {
+            try {
                 MultipartEntity entity = buildMultipartEntity();
                 if (entity == null) {
                     Log.e(TAG, "Null entity returned building post");
@@ -1155,16 +1193,16 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
             partsList.add(new StringPart("MAX-FILE-SIZE", MAX_FILE_SIZE, charset));
             partsList.add(new StringPart("mode", "regist", charset));
             partsList.add(new StringPart("resto", Long.toString(threadNo), charset));
-            partsList.add(new StringPart("name", getName(), charset));
-            partsList.add(new StringPart("email", getEmail(), charset));
-            partsList.add(new StringPart("sub", getSubject(), charset));
-            partsList.add(new StringPart("com", getMessage(), charset));
+            partsList.add(new StringPart("name", name, charset));
+            partsList.add(new StringPart("email", email, charset));
+            partsList.add(new StringPart("sub", subject, charset));
+            partsList.add(new StringPart("com", message, charset));
             partsList.add(new StringPart("pwd", password, charset));
 
             if (!usePass) {
-                partsList.add(new StringPart("g-recaptcha-response", getRecaptchaResponse(), charset));
+                partsList.add(new StringPart("g-recaptcha-response", recaptchaResponse, charset));
             }
-            if (hasSpoiler()) {
+            if (spoiler) {
                 partsList.add(new StringPart("spoiler", "on", charset));
             }
             if (!addImage(partsList)) return null;
@@ -1188,25 +1226,25 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
         }
 
         protected boolean addImage(List<Part> partsList) {
-            String imageUrl = imageUri == null ? null : imageUri.toString();
+            String imageUrl = capturedImageUri == null ? null : capturedImageUri.toString();
             if (imageUrl == null && threadNo == 0 && !ChanBoard.requiresThreadImage(boardCode)) {
                 partsList.add(new StringPart("textonly", "on", charset));
             }
             if (imageUrl != null) {
-                if (DEBUG) Log.i(TAG, "Trying to load image for imageUrl=" + imageUrl + " imagePath=" + imagePath + " contentType=" + contentType);
+                if (DEBUG) Log.i(TAG, "Trying to load image for imageUrl=" + imageUrl + " imagePath=" + capturedImagePath + " contentType=" + capturedContentType);
                 File file = null;
-                if (imagePath == null || imagePath.startsWith("http")) { // non-local path, load to tmp
+                if (capturedImagePath == null || capturedImagePath.startsWith("http")) { // non-local path, load to tmp
                     InputStream in = null;
                     try {
                         String prefix = UUID.randomUUID().toString();
                         String suffix = MimeTypeMap.getFileExtensionFromUrl(imageUrl);
                         String fileName = prefix + "." + suffix;
                         file = new File(getExternalCacheDir(), fileName);
-                        in = new BufferedInputStream(getContentResolver().openInputStream(imageUri));
+                        in = new BufferedInputStream(getContentResolver().openInputStream(capturedImageUri));
                         FileUtils.copyInputStreamToFile(in, file);
 
                     } catch (Exception e) {
-                        Log.e(TAG, "Couldn't get file from uri=" + imageUri, e);
+                        Log.e(TAG, "Couldn't get file from uri=" + capturedImageUri, e);
                         return false;
                     } finally {
                         if (in != null) {
@@ -1218,7 +1256,7 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
                         }
                     }
                 } else { // local file, load it directly
-                    file = new File(imagePath);
+                    file = new File(capturedImagePath);
                 }
 
                 try {
@@ -1230,7 +1268,7 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
 
                 try {
                     if (file != null) {
-                        FilePart filePart = new FilePart("upfile", file.getName(), file, contentType, charset);
+                        FilePart filePart = new FilePart("upfile", file.getName(), file, capturedContentType, charset);
                         partsList.add(filePart);
                     }
                 } catch (Exception e) {
@@ -1307,37 +1345,37 @@ public class PostReplyActivity extends FragmentActivity implements ChanIdentifie
 
             // auto-add to watchlist
             if (PreferenceManager.getDefaultSharedPreferences(PostReplyActivity.this).getBoolean(SettingsActivity.PREF_AUTOMATICALLY_MANAGE_WATCHLIST,
-                    ResConfig.bool(PostReplyActivity.this, R.bool.pref_default_automatically_manage_watchlist))) new Thread(new Runnable() {
-                @Override
-                public void run() {
+                    ResConfig.bool(PostReplyActivity.this, R.bool.pref_default_automatically_manage_watchlist))) {
+                final String watchSubject = subject == null ? "" : subject.trim();
+                final String watchMessage = message == null ? "" : message.trim();
+                ChanuCoroutines.background(() -> {
                     ChanThread thread = new ChanThread();
                     thread.no = newThreadNo;
                     thread.board = boardCode;
                     thread.tn_w = 250;
                     thread.tn_h = 250;
-                    thread.sub = getSubject().trim();
-                    thread.com = getMessage().trim();
+                    thread.sub = watchSubject;
+                    thread.com = watchMessage;
                     try {
                         ChanFileStorage.addWatchedThread(context, thread);
                         BoardActivity.refreshWatchlist(context);
                     } catch (IOException e) {
                         Log.e(TAG, "Couldn't add thread /" + thread.board + "/" + thread.no + " to watchlist", e);
                     }
-                }
-            }).start();
+                });
+            }
 
             imageUri = null; // now we've processed so don't use it again
             return 0;
         }
 
-        @Override
-        protected void onCancelled() {
+        private void onCancelled() {
             Log.e(TAG, "Post cancelled");
             Toast.makeText(context, R.string.post_reply_cancelled, Toast.LENGTH_SHORT).show();
         }
 
-        @Override
-        protected void onPostExecute(Integer result) {
+        private void onPostExecute(Integer result) {
+            if (result == null) return;
             if (result != 0) {
                 String error = context.getString(result) + (errorMessage == null ? "" : ": " + errorMessage);
                 Toast.makeText(context, error, Toast.LENGTH_SHORT).show();
