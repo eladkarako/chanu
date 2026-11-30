@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Hebrew UI translation.
+
+    Android still looks Hebrew resources up under the legacy "iw" qualifier
+    (ResourcesImpl maps the BCP-47 tag "he" back to "iw"), so this folder is
+    named values-iw on purpose. Strings that are not translated here fall back
+    to the default values folder, which is the same behaviour as the other
+    partial translations.
+-->
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- titles -->
+    <string name="thread_activity">שרשור</string>
+    <string name="board_activity">לוח</string>
+    <string name="purchase_menu">רכישה</string>
+    <string name="about_activity">אודות</string>
+    <string name="thread_post_image">תמונת שרשור</string>
+    <string name="thread_post_image_expanded">תמונת שרשור מוגדלת</string>
+    <string name="thread_post_expand_button">הרחב</string>
+    <string name="thread_post_collapse_button">כווץ</string>
+    <string name="thread_country_flag">דגל מדינה</string>
+    <string name="search_title">חיפוש</string>
+    <string name="search_hint">הזן טקסט</string>
+    <string name="search_results_title">תוצאות חיפוש</string>
+    <string name="board_search_results">שרשורים המתאימים ל־\"%1$s\"</string>
+    <string name="board_search_no_results">אין שרשורים המתאימים ל־\"%1$s\"</string>
+    <string name="thread_search_results">הודעות המתאימות ל־\"%1$s\"</string>
+    <string name="thread_search_no_results">אין הודעות המתאימות ל־\"%1$s\"</string>
+
+    <string name="blocklist_title">רשימת חסימה</string>
+    <string name="blocklist_title_with_type">רשימת חסימה של %1$s</string>
+    <string name="blocklist_add_id_confirm">להוסיף את %1$s%2$s %3$s לרשימת החסימה?</string>
+    <string name="blocklist_select_type">בחר סוג חסימה</string>
+    <string name="blocklist_no_types_found">לא נמצאו טריפ קוד, שם, אימייל או מזהה שניתן לחסום</string>
+    <string name="blocklist_empty">רשימת החסימה ריקה</string>
+
+    <!-- delete post -->
+    <string name="delete_post_title">מחיקת הודעה</string>
+    <string name="delete_post_title_confirm">סיסמה למחיקה</string>
+    <string name="delete_post_password_hint">סיסמה להודעה</string>
+    <string name="delete_post_enter_password">הזן סיסמה למחיקה</string>
+    <string name="delete_post_deleting">מוחק הודעה...</string>
+    <string name="delete_post_deleting_image">מוחק תמונת הודעה...</string>
+    <string name="delete_post_error">לא ניתן למחוק את ההודעה</string>
+    <string name="delete_post_no_response">לא ניתן למחוק את ההודעה, אין תגובה</string>
+    <string name="delete_post_cancelled">מחיקת ההודעה בוטלה</string>
+    <string name="delete_post_successful">ההודעה נמחקה</string>
+    <string name="delete_post_successful_image">תמונת ההודעה נמחקה</string>
+    <string name="delete_post_response_error">לא ניתן למחוק את ההודעה, תגובה לא ידועה</string>
+    <string name="delete_post_only_image">למחוק רק את התמונה?</string>
+
+    <!-- billing -->
+    <string name="connect_to_billing_msg">מתחבר ל-Google Play...</string>
+    <string name="dialog_color_picker_title">בחר צבע</string>
+
+    <!-- report post -->
+    <string name="report_post_title_type">סיבת הדיווח</string>
+    <string name="report_post">דווח</string>
+    <string name="report_post_select_type">בחר סוג דיווח</string>
+    <string name="report_post_reporting">מדווח...</string>
+    <string name="report_post_successful">ההודעה דווחה</string>
+    <string name="report_post_cancelled">דיווח ההודעה בוטל</string>
+    <string name="report_post_error">לא ניתן לדווח על ההודעה</string>
+    <string name="report_post_no_response">לא ניתן לדווח על ההודעה, אין תגובה</string>
+    <string name="report_post_bug_warning">בשל מגבלה של 4chan, רק ההודעה %1$s תדווח</string>
+    <string name="authorize_pass_successful">אושר</string>
+    <string name="authorize_pass_cancelled">האישור בוטל</string>
+    <string name="authorize_pass_error">לא ניתן לאשר</string>
+    <string name="authorize_pass_no_response">לא ניתן לאשר, אין תגובה</string>
+    <string name="logout_pass_successful">התנתקות מ-Pass הצליחה</string>
+    <string name="logout_pass_cancelled">התנתקות מ-Pass בוטלה</string>
+    <string name="logout_pass_error">לא ניתן להתנתק</string>
+    <string name="logout_pass_no_response">לא ניתן להתנתק, אין תגובה</string>
+
+    <!-- web image -->
+    <string name="web_image_title">צירוף תמונה מהאינטרנט</string>
+    <string name="web_image_search_title">חיפוש תמונה באינטרנט</string>
+    <string name="web_image_url_text_hint">כתובת תמונה</string>
+    <string name="web_image_search_text_hint">טקסט לחיפוש</string>
+    <string name="web_image_key_download">טען</string>
+    <string name="web_image_button_download">הורד</string>
+    <string name="web_image_button_attach">צרף</string>
+    <string name="web_image_input_url_first">הזן כתובת להורדת התמונה</string>
+    <string name="web_image_download_first">הורד את התמונה לפני הצירוף</string>
+
+    <!-- menus -->
+    <string name="settings_menu">הגדרות</string>
+    <string name="global_rules_menu">חוקים כלליים</string>
+    <string name="board_rules_menu">חוקי הלוח</string>
+    <string name="play_thread_menu">הפעל שרשור</string>
+    <string name="play_thread_stop_menu">עצור שרשור</string>
+    <string name="refresh_board_menu">רענן</string>
+    <string name="jump_menu">קפוץ</string>
+    <string name="scroll_to_top_menu">קפוץ למעלה</string>
+    <string name="scroll_to_bottom_menu">קפוץ למטה</string>
+    <string name="new_thread_menu">שרשור חדש</string>
+    <string name="board_thread_gallery_menu">גלריה</string>
+    <string name="no_images_to_display">אין תמונות להצגה</string>
+    <string name="board_add_to_favorites_menu">הוסף למועדפים</string>
+    <string name="favorites_remove_board_menu">הסר מהמועדפים</string>
+    <string name="watch_thread_menu">הוסף לרשימת המעקב</string>
+    <string name="watch_remove_thread_menu">הסר מרשימת המעקב</string>
+    <string name="watch_thread_not_found">לא ניתן להסיר את השרשור מרשימת המעקב</string>
+    <string name="catalog_menu">קטלוג</string>
+    <string name="view_as_grid_menu">הצג כרשת</string>
+    <string name="view_as_list_menu">הצג כרשימה</string>
+    <string name="post_reply_all_menu">השב</string>
+    <string name="post_reply_all_quote_menu">תגובה מצוטטת</string>
+    <string name="copy_text_menu">העתק טקסט הודעה</string>
+    <string name="delete_posts_menu">מחק הודעה</string>
+    <string name="report_posts_menu">דווח על הודעה</string>
+    <string name="block_posts_menu">חסום הודעה</string>
+    <string name="translate_no_text">לא נמצא טקסט לתרגום</string>
+    <string name="share_image">שתף</string>
+    <string name="share_url">שתף כתובת</string>
+    <string name="download_all_images_to_gallery_menu">הורד תמונות</string>
+    <string name="download_images_to_gallery_menu">הורד תמונה</string>
+    <string name="view_image_gallery_menu">גלריית השרשור</string>
+    <string name="image_search_menu">חיפוש תמונה ב-Tineye</string>
+    <string name="anime_image_search_menu">חיפוש תמונה ב-IQDB</string>
+    <string name="offline_board_view_menu">גלריית הלוח</string>
+    <string name="offline_chan_view_menu">גלריית כל הלוחות</string>
+    <string name="board_last_updated">עודכן לאחרונה %s</string>
+    <string name="board_offline_refresh">לא ניתן לרענן, הרשת לא זמינה</string>
+
+    <!-- thread activity -->
+    <string name="thread_dead">לא ניתן לרענן, השרשור מת</string>
+    <string name="thread_closed">לא ניתן לרענן, השרשור סגור</string>
+    <string name="thread_is_closed">סגור</string>
+    <string name="thread_is_sticky">נעוץ</string>
+    <string name="thread_context_select">סיום</string>
+    <string name="board_no_threads_selected">לא נבחרו שרשורים</string>
+    <string name="thread_no_posts_selected">לא נבחרו הודעות</string>
+    <string name="thread_couldnt_download_image">לא ניתן להוריד את התמונה</string>
+    <string name="thread_couldnt_create_pager">לא ניתן ליצור את הדפדפן</string>
+    <string name="thread_not_found">השרשור לא נמצא, מציג את השרשור הראשון</string>
+    <string name="thread_image_download_error">שגיאה בהורדת תמונות השרשור</string>
+    <string name="thread_no_start_play">לא ניתן להתחיל, כבר בסוף</string>
+
+    <!-- watchlist -->
+    <string name="board_empty_all_boards">לא ניתן לטעון לוחות</string>
+    <string name="board_empty_watchlist">רשימת המעקב ריקה\n\nעקוב אחרי שרשור כדי להוסיף אותו לכאן</string>
+    <string name="board_empty_favorites">לוחות מועדפים ריקים\n\nסמן לוח בכוכב כדי להוסיף אותו לכאן</string>
+    <string name="board_empty_popular">לא ניתן לטעון שרשורים פופולריים</string>
+    <string name="board_empty_latest">לא ניתן לטעון הודעות אחרונות</string>
+    <string name="board_empty_images">לא ניתן לטעון תמונות אחרונות</string>
+    <string name="board_empty_default">לא ניתן לטעון את הלוח</string>
+    <string name="thread_not_added_to_watchlist">לא ניתן להוסיף את השרשור לרשימת המעקב</string>
+    <string name="board_not_added_to_favorites">לא ניתן להוסיף את הלוח למועדפים</string>
+    <string name="thread_added_to_watchlist">השרשור נוסף לרשימת המעקב</string>
+    <string name="thread_deleted_from_watchlist">השרשור נמחק מרשימת המעקב</string>
+    <string name="board_added_to_favorites">הלוח נוסף למועדפים</string>
+    <string name="thread_watchlist_cleared">רשימת המעקב נוקתה</string>
+    <string name="favorites_cleared">המועדפים נוקו</string>
+    <string name="thread_watchlist_not_cleared">לא ניתן לנקות את רשימת המעקב</string>
+    <string name="favorites_not_cleared">לא ניתן לנקות את המועדפים</string>
+    <string name="thread_watchlist_not_deleted_thread">לא ניתן למחוק את השרשור מרשימת המעקב</string>
+    <string name="favorites_not_deleted_board">לא ניתן למחוק את הלוח מהמועדפים</string>
+
+    <string name="full_screen_image_search_not_found">לא נמצאה תמונה לחיפוש</string>
+    <string name="full_screen_image_search_error">לא ניתן לחפש תמונה</string>
+
+    <string name="download_all_images_notice">תקבל התראה כשההורדה תסתיים</string>
+    <string name="download_all_images_complete">ההורדה הושלמה</string>
+    <string name="download_all_images_complete_detail">/%1$s/%2$d נשמרו בגלריה</string>
+
+    <!-- popup text -->
+    <string name="exif">נתוני EXIF</string>
+    <string name="copy_text">העתק</string>
+    <string name="copy_text_complete">הטקסט הועתק</string>
+    <string name="translate">תרגם הודעה</string>
+    <string name="quote">צטט</string>
+    <string name="dismiss">סגור</string>
+    <string name="thread_backlinks">הפניות</string>
+    <string name="thread_replies">תגובות</string>
+    <string name="thread_same_id">אותו מזהה</string>
+    <string name="thread_post">הודעה</string>
+
+    <!-- dialog text -->
+    <string name="dialog_logout_pass">מתנתק מ-Pass...</string>
+    <string name="dialog_authorizing_pass">מאשר Pass...</string>
+    <string name="dialog_report_post">דווח על הודעה</string>
+    <string name="dialog_posting_reply">מפרסם...</string>
+    <string name="dialog_delete_watchlist_thread">להסיר את השרשור מרשימת המעקב?</string>
+    <string name="dialog_delete_favorites_board">להסיר את הלוח מהמועדפים?</string>
+    <string name="dialog_clear_watchlist">לנקות את רשימת המעקב?</string>
+    <string name="dialog_clear_favorites">לנקות את המועדפים?</string>
+    <string name="dialog_clean_watchlist">לנקות שרשורים מתים?</string>
+    <string name="dialog_set_wallpaper">להגדיר כטפט?</string>
+    <string name="dialog_clear_cache_confirm">לנקות את כל הנתונים השמורים? זה עשוי לקחת מספר דקות.</string>
+    <string name="dialog_reset_preferences_confirm">לאפס את כל ההעדפות לברירת המחדל?</string>
+    <string name="dialog_authorize">אשר</string>
+    <string name="dialog_add">הוסף</string>
+    <string name="dialog_delete">מחק</string>
+    <string name="dialog_remove">הסר</string>
+    <string name="dialog_clear">נקה</string>
+    <string name="dialog_clean">נקה</string>
+    <string name="dialog_set">הגדר</string>
+    <string name="dialog_cancel">ביטול</string>
+    <string name="dialog_added_to_watchlist">נוסף לרשימת המעקב</string>
+    <string name="dialog_deleted_from_watchlist">הוסר</string>
+    <string name="dialog_cleared_watchlist">רשימת המעקב נוקתה</string>
+    <string name="dialog_cleaning_watchlist">מנקה את רשימת המעקב...</string>
+    <string name="dialog_cleaned_watchlist">רשימת המעקב נוקתה</string>
+    <string name="dialog_reset_title">איפוס העדפות</string>
+    <string name="dialog_reset_preferences">ההעדפות אופסו לברירת המחדל</string>
+
+    <!-- post reply activity -->
+    <string name="post_reply_title">פרסום תגובה</string>
+    <string name="post_reply_text_hint">תגובה (אופציונלי)</string>
+    <string name="post_reply_text_hint_required">תגובה (חובה)</string>
+    <string name="post_reply_web_menu">הוסף תמונה מהאינטרנט</string>
+    <string name="post_reply_picture_menu">הוסף תמונה מהגלריה</string>
+    <string name="post_reply_pass_enable_menu">אשר 4chan pass</string>
+    <string name="post_reply_pass_disable_menu">התנתק מ-4chan pass</string>
+    <string name="post_reply_search_hint">חפש תמונה</string>
+    <string name="post_reply_delete_hint">מחק תמונה</string>
+    <string name="post_reply_sage_hint">Sage</string>
+    <string name="post_reply_pass_enabled_text">עוקף קפצ\'ה עם 4chan Pass</string>
+    <string name="post_reply_pass_enable_text">עקוף קפצ\'ה עם 4chan Pass</string>
+    <string name="post_reply_pass_disabled_text">4chan Pass התנתק</string>
+    <string name="post_reply_pass_mobile_text">4chan Pass לא זמין ברשת סלולרית</string>
+    <string name="post_reply_pass_no_connection_text">לא ניתן לפרסם כשהחיבור למטה</string>
+    <string name="post_reply_reload_captcha_hint">טען קפצ\'ה מחדש</string>
+    <string name="post_reply_recaptcha_hint">אתגר reCAPTCHA (חובה)</string>
+    <string name="post_reply_name_hint">שם (אופציונלי)</string>
+    <string name="post_reply_email_hint">אימייל (אופציונלי)</string>
+    <string name="post_reply_subject_hint">נושא (אופציונלי)</string>
+    <string name="post_reply_subject_hint_required">נושא (חובה)</string>
+    <string name="post_reply_password_hint">סיסמה (אופציונלי)</string>
+    <string name="post_reply_password_info_hint">מידע על השימוש בסיסמה</string>
+    <string name="post_reply_password_info_detail">הסיסמה היא מספר אקראי שמאפשר לך למחוק את ההודעה מאוחר יותר.\n        המספר נוצר עבורך, אך תוכל לשנות אותו אם תרצה.</string>
+    <string name="post_reply_spoiler">תמונת ספוילר</string>
+    <string name="post_reply_no_board">לא ניתן לפרסם, לוח לא ידוע</string>
+    <string name="post_reply_added_image">התמונה נוספה להודעה</string>
+    <string name="post_reply_no_load_gallery_image">לא ניתן לטעון תמונה מהגלריה</string>
+    <string name="post_reply_no_image">לא ניתן לטעון את התמונה</string>
+    <string name="post_reply_no_image_rotate">לא ניתן לסובב את התמונה</string>
+    <string name="post_reply_captcha_error">לא ניתן לטעון את הקפצ\'ה</string>
+    <string name="post_reply_enter_captcha">הזן קפצ\'ה</string>
+    <string name="post_reply_add_image">הוסף תמונה לשרשור חדש</string>
+    <string name="post_reply_add_text_or_image">הוסף תגובה או תמונה</string>
+    <string name="post_reply_board_requires_subject">הוסף נושא</string>
+    <string name="post_reply_response_error">לא ניתן לפרסם, תגובה לא ידועה</string>
+    <string name="post_reply_no_response">לא ניתן לפרסם, אין תגובה</string>
+    <string name="post_reply_error">לא ניתן לפרסם</string>
+    <string name="post_reply_cancelled">הפרסום בוטל</string>
+    <string name="post_reply_posted_reply">התגובה פורסמה</string>
+    <string name="post_reply_posted_thread">השרשור החדש פורסם</string>
+    <string name="post_reply_send">שלח</string>
+    <string name="post_reply_share_error">לא ניתן לשתף תמונה עם Chanu</string>
+    <string name="post_reply_new_thread_error">לא ניתן לפרסם שרשור חדש</string>
+    <string name="favorites_pick_board">בחר לוח מועדפים</string>
+
+    <!-- preferences -->
+    <string name="pref_advanced_category">מתקדם</string>
+    <string name="pref_show_nsfw_boards">לוחות NSFW</string>
+    <string name="pref_show_nsfw_boards_summ_pos">הפעל</string>
+    <string name="pref_show_nsfw_boards_summ_neg">השבת (ברירת מחדל)</string>
+    <string name="pref_show_nsfw_boards_summ_on">מציג את כל הלוחות כעת</string>
+    <string name="pref_show_nsfw_boards_summ_off">מסתיר לוחות NSFW כעת (ברירת מחדל)</string>
+    <string name="pref_notifications">התראות</string>
+    <string name="pref_notifications_summ_on">פועל</string>
+    <string name="pref_notifications_summ_off">כבוי</string>
+    <string name="pref_hide_post_numbers">מספרי הודעות</string>
+    <string name="pref_hide_post_numbers_summ_on">מספרי ההודעות מוסתרים למעט ב-/b/</string>
+    <string name="pref_hide_post_numbers_summ_off">מספרי ההודעות תמיד מוצגים</string>
+    <string name="pref_hide_post_numbers_turn_on">הסתר מספר הודעה</string>
+    <string name="pref_hide_post_numbers_turn_off">הצג מספר הודעה</string>
+    <string name="pref_use_friendly_ids">השתמש במזהים ידידותיים</string>
+    <string name="pref_use_friendly_ids_summ_on">למזהי ההודעות יש שמות קריאים</string>
+    <string name="pref_use_friendly_ids_summ_off">מזהי ההודעות נשארים ללא שינוי</string>
+    <string name="pref_use_https">אבטחה</string>
+    <string name="pref_use_https_summ_on">השתמש ב-HTTPS לכל החיבורים</string>
+    <string name="pref_use_https_summ_off">אל תשתמש ב-HTTPS לכל החיבורים</string>
+    <string name="pref_autoupdate_threads">עדכון שרשורים אוטומטי</string>
+    <string name="pref_autoupdate_threads_summ_on">רענן שרשורים כל 30 שניות</string>
+    <string name="pref_autoupdate_threads_summ_off">אל תרענן שרשורים אוטומטית</string>
+    <string name="pref_automatically_manage_watchlist">ניהול רשימת מעקב אוטומטי</string>
+    <string name="pref_automatically_manage_watchlist_summ_on">הוסף והסר שרשורים אוטומטית</string>
+    <string name="pref_automatically_manage_watchlist_summ_off">הוסף והסר שרשורים ידנית</string>
+    <string name="pref_blocklist_button_summ">סנן שרשורים והודעות</string>
+    <string name="pref_cache_category">מטמון</string>
+    <string name="pref_cache_category_summ">מקום לאחסון שרשורים ותמונות</string>
+    <string name="pref_clear_cache">נקה מטמון</string>
+    <string name="pref_clear_cache_summ">הסר את כל הנתונים והתמונות השמורים</string>
+    <string name="pref_cache_size">גודל המטמון</string>
+    <string name="pref_cache_size_summ">התאם את גודל המטמון</string>
+    <string name="pref_clean_watchlist">הסר שרשורים מתים</string>
+    <string name="pref_clear_watchlist">נקה רשימת מעקב</string>
+    <string name="pref_clear_favorites">נקה מועדפים</string>
+    <string name="pref_clear_cache_pre_execute">מנקה מטמון, תקבל התראה כשהפעולה תסתיים</string>
+    <string name="pref_clear_cache_pre_execute_no_notify">מנקה מטמון, תקבל הודעה קופצת כשהפעולה תסתיים</string>
+    <string name="pref_clear_cache_already_running">המטמון כבר מנוקה, תקבל התראה כשהפעולה תסתיים</string>
+    <string name="pref_clear_cache_error">לא ניתן לנקות את המטמון</string>
+    <string name="pref_clear_cache_success">המטמון נוקה בהצלחה</string>
+    <string name="pref_clear_cache_notification_title">מצב המטמון של Chanu</string>
+    <string name="pref_reset_to_defaults">איפוס</string>
+    <string name="pref_reset_to_defaults_summ">שחזר את כל ההגדרות לברירת המחדל</string>
+    <string name="pref_prokey_category">Prokey</string>
+    <string name="pref_user_category">פרטי משתמש</string>
+    <string name="pref_user_name">שם</string>
+    <string name="pref_user_name_summ">השתמש כשם לפרסום</string>
+    <string name="pref_user_email">אימייל</string>
+    <string name="pref_user_email_summ">השתמש כאימייל לפרסום</string>
+    <string name="pref_user_password">סיסמה</string>
+    <string name="pref_user_password_summ">השתמש כסיסמה למחיקה</string>
+    <string name="pref_pass_category">4chan Pass</string>
+    <string name="pref_pass_category_summ">טוקן ופין לעקיפת קפצ\'ה</string>
+    <string name="pref_pass_token">טוקן</string>
+    <string name="pref_pass_token_hint">הזן טוקן</string>
+    <string name="pref_pass_token_summ">טוקן 4chan pass באורך 10 תווים</string>
+    <string name="pref_pass_token_invalid">טוקן לא חוקי</string>
+    <string name="pref_pass_pin">פין</string>
+    <string name="pref_pass_pin_hint">הזן פין</string>
+    <string name="pref_pass_pin_summ">פין 4chan pass באורך 6 תווים</string>
+    <string name="pref_pass_pin_invalid">פין לא חוקי</string>
+    <string name="pref_pass_enabled">מופעל</string>
+    <string name="pref_pass_enabled_summ_on">השתמש ב-pass לעקיפת קפצ\'ה</string>
+    <string name="pref_pass_enabled_summ_off">Pass התנתק</string>
+    <string name="pref_pass_purchase_hint">אין לך pass? השג אחד.</string>
+    <string name="pref_theme_title">ערכת נושא</string>
+    <string name="pref_theme_summary">בהיר, כהה או אוטומטי לפי אור הסביבה</string>
+    <string name="pref_theme_light">בהיר</string>
+    <string name="pref_theme_dark">כהה</string>
+    <string name="pref_theme_auto">אוטומטי</string>
+    <string name="pref_autoload_images_title">טעינה אוטומטית של תמונות שרשור</string>
+    <string name="pref_autoload_images_summary">אף פעם, תמיד או אוטומטי לפי מהירות החיבור</string>
+    <string name="pref_autoload_images_never">אף פעם</string>
+    <string name="pref_autoload_images_always">תמיד</string>
+    <string name="pref_autoload_images_nothumbs">ללא תמונות ממוזערות</string>
+
+    <!-- language and direction overrides -->
+    <string name="pref_language">שפה</string>
+    <string name="pref_language_system">ברירת מחדל של המערכת (לפי שפת המערכת)</string>
+    <string name="pref_layout_direction">כיוון פריסה</string>
+    <string name="pref_layout_direction_auto">לפי השפה</string>
+    <string name="pref_layout_direction_ltr">משמאל לימין</string>
+    <string name="pref_layout_direction_rtl">מימין לשמאל</string>
+
+    <!-- downloads and sharing -->
+    <string name="pref_download_images_title">ארגון תמונות שהורדו</string>
+    <string name="pref_download_images_summary">קובע כיצד התמונות מאורגנות בגלריה</string>
+    <string name="pref_download_images_standard">יחיד ב-\'Chanu\', מראה לכל שרשור</string>
+    <string name="pref_download_images_all_in_chanu_folder">הכל בתיקיית \'Chanu\'</string>
+    <string name="pref_download_images_per_board">לפי לוח (למשל board_a)</string>
+    <string name="pref_download_images_per_thread">לפי שרשור (למשל a_1234567)</string>
+    <string name="pref_download_nomedia">הסתר הורדות</string>
+    <string name="pref_download_nomedia_summ_on">תמונות שהורדו מוסתרות מהגלריה</string>
+    <string name="pref_download_nomedia_summ_off">תמונות שהורדו מוצגות בגלריה</string>
+    <string name="pref_download_location">מיקום הורדות</string>
+    <string name="pref_download_location_summ">לחץ לשינוי</string>
+    <string name="pref_download_location_set">תיקיית ההורדות הוגדרה ל-%1$s</string>
+    <string name="pref_download_location_error">לא ניתן להגדיר את תיקיית ההורדות</string>
+    <string name="pref_share_image_url">שתף תמונה באמצעות כתובת</string>
+    <string name="pref_share_image_url_summ_on">שתף כתובת במקום קובץ תמונה</string>
+    <string name="pref_share_image_url_summ_off">שתף קובץ תמונה במקום כתובת</string>
+    <string name="pref_use_abbrev_boards">לוחות מקוצרים</string>
+    <string name="pref_background_data">נתונים ברקע</string>
+    <string name="pref_background_data_summ_on">נתוני רקע מופעלים ברשת סלולרית</string>
+    <string name="pref_background_data_summ_off">נתוני רקע מושבתים ברשת סלולרית</string>
+
+    <!-- network and caching -->
+    <string name="pref_network_category">רשת ומטמון</string>
+    <string name="pref_network_engine">מנוע רשת</string>
+    <string name="pref_network_engine_summ">Cronet מאפשר HTTP/3 (QUIC); OkHttp משמש כגיבוי</string>
+    <string name="pref_network_engine_cronet">Cronet (HTTP/3 + QUIC)</string>
+    <string name="pref_network_engine_okhttp">OkHttp</string>
+    <string name="pref_enable_quic">הפעל QUIC</string>
+    <string name="pref_enable_quic_summ_on">HTTP/3 מעל QUIC מותר כשהשרת תומך בכך</string>
+    <string name="pref_enable_quic_summ_off">QUIC מושבת, הבקשות משתמשות ב-TCP</string>
+    <string name="pref_prefer_http2">הפעל HTTP/2</string>
+    <string name="pref_prefer_http2_summ_on">ריבוי HTTP/2 מותר</string>
+    <string name="pref_prefer_http2_summ_off">משתמש ב-HTTP/1.1</string>
+    <string name="pref_enable_brotli">הפעל Brotli</string>
+    <string name="pref_enable_brotli_summ_on">תגובות דחוסות מתבקשות עם Brotli</string>
+    <string name="pref_enable_brotli_summ_off">משתמש רק בדחיסת gzip</string>
+    <string name="pref_api_cache_ttl">מאגר API (דקות)</string>
+    <string name="pref_api_cache_ttl_summ">כמה זמן תגובת API של 4chan ללא שינוי מוגשת מהדיסק</string>
+    <string name="pref_api_cache_size">גודל מטמון API (MB)</string>
+    <string name="pref_api_cache_size_summ">שטח דיסק מרבי לתגובות API שמורות</string>
+    <string name="pref_glide_disk_cache">מטמון תמונות בדיסק (MB)</string>
+    <string name="pref_glide_disk_cache_summ">שטח דיסק מרבי לתמונות שהורדו</string>
+    <string name="pref_glide_memory_percent">מטמון תמונות בזיכרון (% מהערימה)</string>
+    <string name="pref_glide_memory_percent_summ">אחוז מערימת האפליקציה המשמש לביטמפים מפוענחים</string>
+    <string name="pref_read_timeout">זמן קריאה (שניות)</string>
+    <string name="pref_read_timeout_summ">כמה זמן להמתין לנתונים לפני כשל בבקשה</string>
+    <string name="pref_connect_timeout">זמן חיבור (שניות)</string>
+    <string name="pref_connect_timeout_summ">כמה זמן להמתין בעת פתיחת חיבור</string>
+
+    <!-- about -->
+    <string name="pref_about_application_category">אפליקציה</string>
+    <string name="pref_about_application_version">גרסה %1$s</string>
+    <string name="pref_about_application_version_sum">שוחררה %1$s</string>
+    <string name="pref_about_data_category">שימושים</string>
+    <string name="pref_about_credits_category">קרדיטים</string>
+    <string name="pref_about_credit_rebuild">Chanu (בנייה מודרנית)</string>
+    <string name="pref_about_credit_rebuild_sum">Elad Karako - github.com/eladkarako/chanu</string>
+    <string name="pref_about_credit_original">Chanu המקורי</string>
+    <string name="pref_about_credit_original_sum">grzegorznittner - github.com/grzegorznittner/chanu</string>
+    <string name="pref_about_data_4chan_sum">נתונים נטענים בזמן אמת דרך ה-API של 4chan</string>
+    <string name="pref_about_send_email">שלח אימייל</string>
+    <string name="pref_about_translations_category">תרגומים</string>
+    <string name="pref_about_translations_de">גרמנית</string>
+
+    <!-- widgets -->
+    <string name="widget_configure_title">תצורת ווידג\'ט Chanu</string>
+    <string name="widget_configure_board_title_color">צבע כותרת הלוח</string>
+    <string name="widget_configure_corners">הצג גבול</string>
+    <string name="widget_configure_board">הצג כותרת לוח</string>
+    <string name="widget_configure_refresh">הצג כפתור רענון</string>
+    <string name="widget_configure_config">הצג כפתור תצורה</string>
+    <string name="widget_loading">טוען...</string>
+
+    <!-- network services -->
+    <string name="send_feedback_menu">שלח משוב</string>
+    <string name="network_profile_health_bad">חיבור האינטרנט איטי</string>
+    <string name="mobile_profile_health_status">הרשת %1$s לא נטענה</string>
+    <string name="mobile_profile_fetch_dead_thread">השרשור מת</string>
+    <string name="no_connection_profile">מצב לא מקוון</string>
+    <string name="board_no_connection_load">לא ניתן לטעון את הלוח, אין חיבור</string>
+    <string name="tutorial_intro_desc">ברוך הבא</string>
+    <string name="tutorial_all">Chanu הוא דפדפן ל-4chan, פורום של אנשים מכל העולם שמפרסמים תמונות ומדברים עליהן.\n\nלחץ על לוח כדי להתחיל!</string>
+
+    <!-- board list -->
+    <string name="board_watch">רשימת מעקב שרשורים</string>
+    <string name="board_favorites">לוחות מועדפים</string>
+    <string name="board_popular">שרשורים פופולריים</string>
+    <string name="board_latest">הודעות אחרונות</string>
+    <string name="board_latest_images">תמונות אחרונות</string>
+    <string name="board_select">בחר לוח</string>
+    <string name="board_all_boards">כל הלוחות</string>
+
+
+    <!-- Remaining UI strings -->
+    <string name="board_type_japanese_culture">תרבות יפנית</string>
+    <string name="board_type_interests">תחומי עניין</string>
+    <string name="board_type_other">שונות</string>
+    <string name="board_type_adult">מבוגרים</string>
+    <string name="board_type_creative">יצירתי</string>
+    <string name="board_type_misc">שונות</string>
+    <string name="board_aco">קריקטורות למבוגרים</string>
+    <string name="board_his">היסטוריה ומדעי הרוח</string>
+    <string name="board_qa">שאלות ותשובות</string>
+    <string name="board_news">חדשות עכשוויות</string>
+    <string name="board_trash">לא קשור לנושא</string>
+    <string name="board_wsr">בקשות Worksafe</string>
+    <string name="board_biz">עסקים ופיננסים</string>
+    <string name="board_desc_aco">קריקטורות למבוגרים</string>
+    <string name="board_desc_his">היסטוריה</string>
+    <string name="board_desc_news">כותרות חדשות</string>
+    <string name="board_desc_qa">משוב ותלונות</string>
+    <string name="board_desc_trash">אשפה ופוסטים לא רצויים</string>
+    <string name="board_desc_wsr">בקשות Worksafe</string>
+    <string name="board_desc_biz">תתעשר או שתמות בדרך</string>
+    <string name="board_rules_header">חוקי הלוח</string>
+    <string name="board_up_to_date">הלוח מעודכן</string>
+    <string name="cancel">ביטול</string>
+    <string name="done">סיום</string>
+    <string name="hide">הסתר</string>
+    <string name="dialog_choose">בחר</string>
+    <string name="directory_parent">..</string>
+    <string name="media_no_video_app">אין אפליקציה שיכולה לנגן את הסרטון הזה</string>
+    <string name="post_attached_image">תמונה מצורפת</string>
+    <string name="post_email_sage">sage</string>
+    <string name="cancel_download_title">הורדת תמונה</string>
+    <string name="cancel_download_message">לבטל את הורדת התמונה?</string>
+    <string name="report_post_type_rule">הפרת חוקים</string>
+    <string name="report_post_type_illegal">תוכן לא חוקי</string>
+    <string name="report_post_type_spam">ספאם או פרסום מסחרי</string>
+    <string name="pref_show_nsfw_boards_summ_detail">לוחות הנחשבים ל-NSFW (לא בטוחים לעבודה) מוסתרים כברירת מחדל. לוחות אלה מפוקחים, אך עשויים להכיל תוכן פוגעני. אם אינך בן 18 או שצפייה בתוכן מוגבל אינה חוקית באזורך, אל תסמן אפשרות זו.</string>
+    <string name="pref_show_nsfw_boards_summ_message">לוחות הנחשבים ל-NSFW (לא בטוחים לעבודה) מוסתרים כברירת מחדל. לוחות אלה מפוקחים, אך עשויים להכיל תוכן פוגעני. אסור לך להפעיל אפשרות זו אם אינך בן 18 או שצפייה בתוכן מוגבל אינה חוקית באזורך.</string>
+    <string name="pref_about_application_rate">דרגו אותנו</string>
+    <string name="pref_about_application_rate_sum">דרגו את Chanu ב-Google Play</string>
+    <string name="pref_about_application_gplus">בקרו אותנו</string>
+    <string name="pref_about_application_gplus_sum">הצטרפו לקהילת Chanu ב-Google Plus</string>
+    <string name="pref_view_options">אפשרויות תצוגה</string>
+    <string name="pref_view_options_summ">שנו את המראה</string>
+    <string name="pref_advanced_category_summ">שנו הגדרות</string>
+    <string name="pref_use_fast_scroll">גלילה מהירה</string>
+    <string name="pref_use_volume_scroll">גלילה עם מקשי הווליום</string>
+    <string name="pref_hide_last_replies">הסתר תגובות אחרונות</string>
+    <string name="pref_http_cache_size">גודל מטמון HTTP (MB)</string>
+    <string name="pref_http_cache_size_summ">מקסימום מקום בדיסק עבור מטמון HTTP</string>
+    <string name="pref_image_preload">טען תמונות מראש</string>
+    <string name="pref_image_preload_summ_on">תמונות ממוזערות נטענות לפני הגלילה</string>
+    <string name="pref_image_preload_summ_off">תמונות נטענות רק כשהן גלויות</string>
+    <string name="pref_default_api_cache_ttl_minutes">5</string>
+    <string name="pref_default_api_cache_size_mb">32</string>
+    <string name="pref_default_http_cache_size_mb">64</string>
+    <string name="pref_default_glide_disk_cache_mb">512</string>
+    <string name="pref_default_glide_memory_percent">25</string>
+    <string name="pref_default_read_timeout_seconds">30</string>
+    <string name="pref_default_connect_timeout_seconds">15</string>
+    <string name="pref_default_network_engine">cronet</string>
+    <string name="sort_order_menu">סדר מיון</string>
+    <string name="sort_order_bump_order">סדר הקפצה</string>
+    <string name="sort_order_reply_count">מספר תגובות</string>
+    <string name="sort_order_image_count">מספר תמונות</string>
+    <string name="sort_order_creation_date">תאריך יצירה</string>
+    <string name="font_size_menu">גודל גופן</string>
+    <string name="font_size_tiny">זעיר</string>
+    <string name="font_size_small">קטן</string>
+    <string name="font_size_medium">בינוני</string>
+    <string name="font_size_large">גדול</string>
+    <string name="font_size_huge">ענק</string>
+    <string name="refresh_favorites">מרענן לוחות ברקע...</string>
+    <string name="refresh_watchlist">מרענן אשכולות ברקע...</string>
+    <string name="ad_upgrade">שדרגו ל-Pro</string>
+    <string name="ad_upgrade_sum">תמכו בפיתוח ובתכונות חדשות</string>
+    <string name="show_hidden_threads">הצג אשכולות מוסתרים</string>
+    <string name="undo">בטל</string>
+    <string name="undo_all">בטל הכול</string>
+    <string name="block_type_id">מזהה</string>
+    <string name="block_type_trip">קוד טריפ</string>
+    <string name="block_type_text">טקסט</string>
+    <string name="plurals_thread_activity_udpdated_one">%1$d תגובה חדשה</string>
+    <string name="plurals_thread_actviity_updated_other">%1$d תגובות חדשות</string>
+    <string name="plurals_thread_num_replies_label_one">תגובה</string>
+    <string name="plurals_thread_num_replies_label_other">תגובות</string>
+    <string name="plurals_thread_num_images_label_one">תמונה</string>
+    <string name="plurals_thread_num_images_label_other">תמונות</string>
+
+</resources>
