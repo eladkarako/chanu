@@ -7,7 +7,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const vm = require('node:vm');
 
 const {
     REPO_ROOT,
@@ -108,15 +108,15 @@ describe('script syntax', () => {
     test('every tools JavaScript file parses', () => {
         assert.greater(scripts.length, 10, 'expected the tools scripts');
         for (const file of scripts) {
-            const result = spawnSync(process.execPath, ['--check', file], {
-                encoding: 'utf8',
-                windowsHide: true,
-            });
-            assert.strictEqual(
-                result.status,
-                0,
-                `${path.relative(REPO_ROOT, file)} has a syntax error:\n${result.stderr}`,
-            );
+            const source = fs.readFileSync(file, 'utf8');
+            try {
+                // Same V8 parser as `node --check`, without spawning a child per
+                // file (which intermittently deadlocks on Windows).
+                new vm.Script(source, { filename: file });
+            } catch (error) {
+                assert.ok(false,
+                    `${path.relative(REPO_ROOT, file)} has a syntax error:\n${error.message}`);
+            }
         }
     });
 });
