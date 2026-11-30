@@ -1,3 +1,16 @@
+26.11.30
++ Added a Language preference (default: "System default (matching system language)", English names, `iw` for Hebrew) and a Layout direction preference (matching language, left-to-right, right-to-left) that replace the old "Force English" switch. Both apply immediately, without restarting the process. [60a3505]
+* The language picker now lists every shipped translation, including regional variants, and the APK keeps all of them through `localeFilters`. [60a3505]
++ Added a device-language walkthrough test: while Chanu follows the system it switches to German, Spanish and Hebrew, checks the automatic RTL layout, proves explicit language and direction overrides win, and asserts the PID and Application instance survive. [60a3505]
+- Removed the `pref_default_force_english` bool and the `settings_restart_delay_ms` integer; no restart delay is needed any more. [60a3505]
++ Added a complete Hebrew (right-to-left) UI translation. [20939ee]
++ Added Arabic, French, Korean, Dutch, Swedish, Turkish, Ukrainian, Vietnamese and Simplified Chinese UI translations. [76cef15]
++ Added Mexican and Peninsular Spanish, Canadian French and Brazilian Portuguese regional variants. [d9eb3e1]
+* Completed and fixed the German, Spanish, Hindi, Italian, Japanese, Polish, Portuguese (Brazil and Portugal), Romanian and Russian translations; repaired a malformed Japanese string that swallowed the strings after it. [9902fae]
++ Moved the hard-coded layout and drawable dimensions into `dimens.xml` and the literal colors into `colors.xml`; widget accessibility labels, the pager buttons and the mColorPicker sample text now come from `strings.xml`. [12bc8f7]
++ Added tests that reject literal sizes, literal colors and user-facing literal text in layouts and drawables. [12bc8f7]
+* Updated `README.md` and `app/src/androidTest/README.md` for the language picker and the new device test. [60a3505]
+
 26.11.28 (8895d8c)
 + Fixed the release APK crash on launch and the crash when changing an NSFW, theme, font-size or autoload-image preference. The root cause was the vendored 2013 ActionBar-PullToRefresh library: it moved the system decor view's children into a custom `FrameLayout` by index while removing them, so on `Activity.recreate()` it eventually called `addView(null)` and threw `Cannot add a null child view to a ViewGroup`. The library is replaced by AndroidX `SwipeRefreshLayout`; the board and thread layouts wrap their list in a normal one-child refresh container, and `ThreadActivity` forwards refresh state to the current fragment. The old R8 keep rules are gone because there is no reflective delegate lookup any more.
 + Image downloads fall back to the app-specific external `Pictures` folder when shared storage is not writable, so saving images works on Android 10+ without legacy storage permissions.
