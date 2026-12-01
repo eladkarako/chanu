@@ -1,3 +1,13 @@
+26.12.01
+* Replaced AsyncTask, raw Thread, Timer and Thread.sleep with Kotlin coroutines. Every background path goes through `ChanuCoroutines`, which chooses the IO, Default or main dispatcher and cancels lifecycle-bound work when its owner is destroyed. [01673ec]
+* Activity background work in `BoardActivity`, `ThreadActivity`, `GalleryViewActivity`, the drawer and the board selector now uses coroutine scopes; refresh, pager, broadcast, favorites and hidden-thread paths no longer start threads or post to ad-hoc handlers. [01673ec]
+* The thread viewer, thread popup, EXIF expander, blocklist and image-search dialogs now use coroutine dispatchers and delays. The auto-update and play-thread loops use cancellable jobs instead of `Handler.postDelayed` and a `Thread.sleep(25)` loop. [b56f83d]
+* Cronet callbacks and the Popular/Latest catalog fetch share the coroutine IO pool, and the image-download retry uses a cancellable background delay instead of `java.util.Timer`. [383519c]
+* Application startup migration, the settings download folder, the About version lookup and the directory chooser read storage off the main thread. [aa5b0a0]
+* Widget configuration and thread storage use coroutines instead of raw threads and handlers. [5c7c8a4]
++ Added source tests that scan Kotlin files, reject `AsyncTask`, raw `Thread`, `Timer` and `Thread.sleep`, and require `ChanuCoroutines` to expose the single async entry point. [f73211e]
+* Documented the coroutine model in `README.md`. [578e04a]
+
 26.11.30
 + Added a Language preference (default: "System default (matching system language)", English names, `iw` for Hebrew) and a Layout direction preference (matching language, left-to-right, right-to-left) that replace the old "Force English" switch. Both apply immediately, without restarting the process. [60a3505]
 * The language picker now lists every shipped translation, including regional variants, and the APK keeps all of them through `localeFilters`. [60a3505]
