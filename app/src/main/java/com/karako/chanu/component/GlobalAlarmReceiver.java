@@ -20,6 +20,7 @@ import com.karako.chanu.service.CleanUpService;
 import com.karako.chanu.service.FetchChanDataService;
 import com.karako.chanu.service.NetworkProfileManager;
 import com.karako.chanu.service.profile.NetworkProfile;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.widget.WidgetProviderUtils;
 
 /**
@@ -52,13 +53,18 @@ public class GlobalAlarmReceiver extends BroadcastReceiver {
             editor.remove(SettingsActivity.PREF_WIDGET_BOARDS);
             editor.commit();
             */
-            new Thread(new Runnable() {
+            final BroadcastReceiver.PendingResult pendingResult = goAsync();
+            ChanuCoroutines.background(new Runnable() {
                 @Override
                 public void run() {
-                    CleanUpService.startService(context);
-                    updateAndFetch(context);
+                    try {
+                        CleanUpService.startService(context);
+                        updateAndFetch(context);
+                    } finally {
+                        pendingResult.finish();
+                    }
                 }
-            }).start();
+            });
         } else {
             Log.e(TAG, "Received unknown action: " + action);
         }

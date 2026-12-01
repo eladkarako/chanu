@@ -1,6 +1,7 @@
 package com.karako.chanu.activity;
 import com.karako.chanu.R;
 import com.karako.chanu.util.ResConfig;
+import com.karako.chanu.util.ChanuCoroutines;
 
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
@@ -208,13 +209,12 @@ public class ThreadActivity
     }
 
     protected void syncPagerOnHandler(final ChanBoard board) {
-        if (handler != null)
-            handler.post(new Runnable() {
-                @Override
-                public void run() {
-                    syncPager(board);
-                }
-            });
+        ChanuCoroutines.mainThread(this, new Runnable() {
+            @Override
+            public void run() {
+                syncPager(board);
+            }
+        });
     }
 
     protected void syncPager(final ChanBoard board) {
@@ -326,7 +326,12 @@ public class ThreadActivity
         }
         if (handler == null)
             handler = new Handler();
-        NetworkProfileManager.instance().activityChange(this);
+        ChanuCoroutines.background(this, new Runnable() {
+            @Override
+            public void run() {
+                NetworkProfileManager.instance().activityChange(ThreadActivity.this);
+            }
+        });
         if (onTablet())
             createAbsListView();
         createPagerAsync();
@@ -334,71 +339,45 @@ public class ThreadActivity
     }
 
     protected void createPagerAsync() {
-        final ChanIdentifiedActivity activity = this;
         if (mPager != null) {
             if (DEBUG) Log.i(TAG, "createPagerAsync() pager already exists, exiting");
             return;
         }
 
-        new Thread(new Runnable() {
+        final ChanBoard[] boardHolder = new ChanBoard[1];
+        final NetworkProfile.Health[] healthHolder = new NetworkProfile.Health[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                NetworkProfile.Health health = NetworkProfileManager.instance().getCurrentProfile().getConnectionHealth();
-                final ChanBoard board = BoardCursorLoader.loadBoardSorted(ThreadActivity.this, boardCode);
+                healthHolder[0] = NetworkProfileManager.instance().getCurrentProfile().getConnectionHealth();
+                boardHolder[0] = BoardCursorLoader.loadBoardSorted(ThreadActivity.this, boardCode);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                final ChanBoard board = boardHolder[0];
+                final NetworkProfile.Health health = healthHolder[0];
                 if (mAdapter != null && mAdapter.getCount() > 0 && board.hasData() && board.isCurrent()) {
                     if (DEBUG) Log.i(TAG, "createPagerAsync() /" + boardCode + "/" + threadNo + " adapter already loaded, skipping");
                 }
                 else if (board.hasData()) { // && board.isCurrent()) {
                     if (DEBUG) Log.i(TAG, "createPagerAsync() /" + boardCode + "/" + threadNo + " board has current data, loading");
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                createPager(board);
-                                syncPager(board);
-                            }
-                        });
-                }
-                else if (board.hasData() &&
-                        (health == NetworkProfile.Health.NO_CONNECTION
-                        ))
-                {
-                    if (DEBUG) Log.i(TAG, "createPagerAsync() /" + boardCode + "/" + threadNo + " board has old data but connection " + health + ", loading");
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                createPager(board);
-                                syncPager(board);
-                            }
-                        });
+                    createPager(board);
+                    syncPager(board);
                 }
                 else if (health == NetworkProfile.Health.NO_CONNECTION) {
                     if (DEBUG) Log.i(TAG, "createPagerAsync() /" + boardCode + "/" + threadNo + " no board data and connection is down");
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                Toast.makeText(getApplicationContext(), R.string.board_no_connection_load, Toast.LENGTH_SHORT).show();
-                                //setProgress(false);
-                            }
-                        });
+                    Toast.makeText(getApplicationContext(), R.string.board_no_connection_load, Toast.LENGTH_SHORT).show();
+                    //setProgress(false);
                 }
-
                 else {
                     if (DEBUG) Log.i(TAG, "createPagerAsync() /" + boardCode + "/" + threadNo + " no board data, priority refreshing board");
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                //setProgress(true);
-                            }
-                        });
+                    //setProgress(true);
                     FetchChanDataService.scheduleBoardFetch(ThreadActivity.this, boardCode, true, false);
                     refreshing = true;
                 }
             }
-        }).start();
+        });
     }
 
     public boolean refreshing = false;
@@ -460,7 +439,9 @@ public class ThreadActivity
                 return;
             }
         }
-        new Thread(new Runnable() {
+        final ChanBoard[] boardHolder = new ChanBoard[1];
+        final boolean[] foundHolder = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 if (NetworkProfileManager.instance().getActivity() != activity) {
@@ -468,16 +449,21 @@ public class ThreadActivity
                     NetworkProfileManager.instance().activityChange(activity);
                 }
                 ChanBoard board = BoardCursorLoader.loadBoardSorted(ThreadActivity.this, boardCode);
-                int idx = board.getThreadIndex(boardCode, threadNo);
-                if (idx == -1) {
+                boardHolder[0] = board;
+                foundHolder[0] = board.getThreadIndex(boardCode, threadNo) != -1;
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (!foundHolder[0]) {
                     if (DEBUG) Log.i(TAG, "syncPagerAsync() thread not in board, waiting for board refresh");
                 }
                 else {
                     if (DEBUG) Log.i(TAG, "syncPagerAsync() set current item to thread");
-                    syncPagerOnHandler(board);
+                    syncPager(boardHolder[0]);
                 }
             }
-        }).start();
+        });
     }
 
     @Override
@@ -544,7 +530,7 @@ public class ThreadActivity
         if (fragment != null)
             fragment.onRefresh();
         if (handler != null && onTablet())
-            handler.post(new Runnable() {
+            ChanuCoroutines.mainThread(this, new Runnable() {
                 @Override
                 public void run() {
                     if (DEBUG) Log.i(TAG, "refreshBoard() restarting loader");
@@ -555,12 +541,12 @@ public class ThreadActivity
 
     public void refreshFragment(final String boardCode, final long threadNo, final String message) {
         refreshing = false;
-        new Thread(new Runnable() {
+        ChanuCoroutines.mainThread(this, new Runnable() {
             @Override
             public void run() {
                 refreshFragmentSync(boardCode, threadNo, message);
             }
-        }).start();
+        });
     }
 
     protected boolean redisplayPagerOnResume = false;
@@ -571,16 +557,22 @@ public class ThreadActivity
 
     protected void redisplayPager(final String boardCode, final long threadNo, final String query, final String message) {
         if (DEBUG) Log.i(TAG, "redisplayPager() /" + boardCode + "/" + threadNo + " q=" + query + " handler=" + handler);
-        final ChanBoard fragmentBoard = BoardCursorLoader.loadBoardSorted(ThreadActivity.this, boardCode);
-        if (fragmentBoard.defData)
-            return;
-        if (handler == null) {
-            redisplayPagerOnResume = true;
-        }
-        else {
-            handler.post(new Runnable() {
-                @Override
-                public void run() {
+        final ChanBoard[] boardHolder = new ChanBoard[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
+            @Override
+            public void run() {
+                boardHolder[0] = BoardCursorLoader.loadBoardSorted(ThreadActivity.this, boardCode);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                final ChanBoard fragmentBoard = boardHolder[0];
+                if (fragmentBoard == null || fragmentBoard.defData)
+                    return;
+                if (handler == null) {
+                    redisplayPagerOnResume = true;
+                }
+                else {
                     if (DEBUG) Log.i(TAG, "redisplayPager() /" + boardCode + "/" + threadNo + " q=" + query + " recreating pager on handler");
                     if (onTablet()) {
                         createAbsListView();
@@ -590,8 +582,8 @@ public class ThreadActivity
                     syncPager(fragmentBoard);
                     refreshAllDisplayedFragments(boardCode, threadNo, query, message);
                 }
-            });
-        }
+            }
+        });
     }
 
     public void restartLoader() {
@@ -626,7 +618,7 @@ public class ThreadActivity
             return;
         }
         if (handler != null)
-            handler.post(new Runnable() {
+            ChanuCoroutines.mainThread(this, new Runnable() {
                 @Override
                 public void run() {
                     int current = mPager.getCurrentItem();
@@ -645,7 +637,7 @@ public class ThreadActivity
 
     protected void setCurrentItemAsync(final int pos, final boolean smooth) {
         if (handler != null)
-            handler.post(new Runnable() {
+            ChanuCoroutines.mainThread(this, new Runnable() {
                 @Override
                 public void run() {
                     mPager.setCurrentItem(pos, smooth);
@@ -954,13 +946,12 @@ public class ThreadActivity
             if (found) {
                 if (DEBUG) Log.i(TAG, "onBoardsTabletLoadFinished threadNo=" + threadNo + " pos=" + pos);
                 final int selectedPos = pos;
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            boardGrid.setSelection(selectedPos);
-                        }
-                    });
+                ChanuCoroutines.mainThread(this, new Runnable() {
+                    @Override
+                    public void run() {
+                        boardGrid.setSelection(selectedPos);
+                    }
+                });
             }
             else {
                 if (DEBUG) Log.i(TAG, "onBoardsTabletLoadFinished threadNo=" + threadNo + " thread not found");
@@ -1025,42 +1016,36 @@ public class ThreadActivity
 
     public void notifyBoardChanged() {
         if (DEBUG) Log.i(TAG, "notifyBoardChanged() /" + boardCode + "/");
-        new Thread(new Runnable() {
+        final ChanBoard[] boardHolder = new ChanBoard[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                final ChanBoard board = BoardCursorLoader.loadBoardSorted(ThreadActivity.this, boardCode);
-                if (board.defData) {
+                boardHolder[0] = BoardCursorLoader.loadBoardSorted(ThreadActivity.this, boardCode);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                final ChanBoard board = boardHolder[0];
+                if (board == null || board.defData) {
                     if (DEBUG) Log.i(TAG, "notifyBoardChanged() /" + boardCode + "/ couldn't load board, exiting");
                     return;
                 }
                 if (mPager != null && mPager.getAdapter() != null && mAdapter != null && mAdapter.getCount() > 0) {
                     if (DEBUG) Log.i(TAG, "notifyBoardChanged() /" + boardCode + "/ pager already filled, restarting loader");
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                if (onTablet())
-                                    getSupportLoaderManager().initLoader(LOADER_ID, null, loaderCallbacks); // board loader for tablet view
-                                mAdapter.setQuery(query);
-                                mAdapter.setBoard(board);
-                            }
-                        });
+                    if (onTablet())
+                        getSupportLoaderManager().initLoader(LOADER_ID, null, loaderCallbacks); // board loader for tablet view
+                    mAdapter.setQuery(query);
+                    mAdapter.setBoard(board);
                 }
                 else {
                     if (DEBUG) Log.i(TAG, "notifyBoardChanged() /" + boardCode + "/ creating pager");
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                if (onTablet())
-                                    createAbsListView();
-                                createPager(board);
-                                syncPager(board);
-                            }
-                        });
+                    if (onTablet())
+                        createAbsListView();
+                    createPager(board);
+                    syncPager(board);
                 }
             }
-        }).start();
+        });
     }
 
     @Override
@@ -1137,17 +1122,15 @@ public class ThreadActivity
                     ? intent.getBooleanExtra(OPTION_ENABLE, false)
                     : true;
             if (DEBUG) Log.i(TAG, "onUpdateFastScrollReceived /" + boardCode + "/ received=/" + receivedEnable + "/");
-            final Handler gridHandler = handler != null ? handler : new Handler();
-            if (gridHandler != null)
-                gridHandler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        if (boardGrid != null)
-                            boardGrid.setFastScrollEnabled(receivedEnable);
-                        ThreadFragment fragment = getPrimaryItem();
-                        if (fragment != null)
-                            fragment.onUpdateFastScroll(receivedEnable);
-                    }
+            ChanuCoroutines.mainThread(ThreadActivity.this, new Runnable() {
+                @Override
+                public void run() {
+                    if (boardGrid != null)
+                        boardGrid.setFastScrollEnabled(receivedEnable);
+                    ThreadFragment fragment = getPrimaryItem();
+                    if (fragment != null)
+                        fragment.onUpdateFastScroll(receivedEnable);
+                }
                 });
         }
     };
@@ -1174,7 +1157,13 @@ public class ThreadActivity
         Intent intent = createIntent(this, boardCode, threadNo, postNo, query);
         setIntent(intent);
         setFromIntent(intent);
-        NetworkProfileManager.instance().activityChange(this);
+        final ChanIdentifiedActivity activity = this;
+        ChanuCoroutines.background(this, new Runnable() {
+            @Override
+            public void run() {
+                NetworkProfileManager.instance().activityChange(activity);
+            }
+        });
 
         /* move spinner to right board */
         mIgnoreMode = true;

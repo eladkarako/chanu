@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.os.Handler;
 import androidx.legacy.app.ActionBarDrawerToggle;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -17,6 +16,7 @@ import com.karako.chanu.data.BoardType;
 import com.karako.chanu.data.ChanBoard;
 import com.karako.chanu.data.ChanFileStorage;
 import com.karako.chanu.data.ChanThread;
+import com.karako.chanu.util.ChanuCoroutines;
 
 import java.util.*;
 
@@ -87,14 +87,20 @@ abstract public class
     }
 
     protected void loadDrawerArray() {
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
+            @Override
+            public void run() {
+                buildDrawerArray();
+            }
+        }, setAdaptersCallback);
+    }
+
+    private void buildDrawerArray() {
         List<String> drawer = new ArrayList<String>(Arrays.asList(getResources().getStringArray(R.array.long_drawer_array)));
         loadFavorites(drawer);
         loadWatchlist(drawer);
         loadFooter(drawer);
         mDrawerArray = drawer.toArray(new String[drawer.size()]);
-        Handler callbackHandler = getChanHandler();
-        if (callbackHandler != null)
-            callbackHandler.post(setAdaptersCallback);
     }
 
     protected void loadFooter(List<String> drawer) {
@@ -133,12 +139,7 @@ abstract public class
     }
 
     protected void setDrawerAdapter() {
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                loadDrawerArray();
-            }
-        }).start();
+        loadDrawerArray();
     }
 
     protected Runnable setAdaptersCallback = new Runnable() {

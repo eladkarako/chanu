@@ -1,6 +1,7 @@
 package com.karako.chanu.activity;
 import com.karako.chanu.R;
 import com.karako.chanu.util.ResConfig;
+import com.karako.chanu.util.ChanuCoroutines;
 
 import java.io.IOException;
 import java.util.Date;
@@ -154,73 +155,67 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
 
     public static void addToFavorites(final Context context, final Handler handler, final String boardCode) {
         if (DEBUG) Log.i(TAG, "addToFavorites /" + boardCode + "/");
-        new Thread(new Runnable() {
+        final int[] msgId = new int[1];
+        ChanuCoroutines.backgroundThenMain(new Runnable() {
             @Override
             public void run() {
-                int msgId;
                 try {
                     final ChanThread thread = ChanBoard.makeFavoritesThread(context, boardCode);
                     if (thread == null) {
                         Log.e(TAG, "Couldn't add board /" + boardCode + "/ to favorites");
-                        msgId = R.string.board_not_added_to_favorites;
+                        msgId[0] = R.string.board_not_added_to_favorites;
                     }
                     else {
                         ChanFileStorage.addFavoriteBoard(context, thread);
                         refreshFavorites(context);
-                        msgId = R.string.board_added_to_favorites;
+                        msgId[0] = R.string.board_added_to_favorites;
                         if (DEBUG) Log.i(TAG, "Added /" + boardCode + "/ to favorites");
                     }
                 }
                 catch (IOException e) {
-                    msgId = R.string.board_not_added_to_favorites;
+                    msgId[0] = R.string.board_not_added_to_favorites;
                     Log.e(TAG, "Exception adding /" + boardCode + "/ to favorites", e);
                 }
-                final int stringId = msgId;
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            Toast.makeText(context, stringId, Toast.LENGTH_SHORT).show();
-                        }
-                    });
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                Toast.makeText(context, msgId[0], Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     public void removeFromFavorites(final Context context, final Handler handler, final String boardCode) {
         if (DEBUG) Log.i(TAG, "removeFromFavorites /" + boardCode + "/");
-        new Thread(new Runnable() {
+        final int[] msgId = new int[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                int msgId;
                 try {
                     final ChanThread thread = ChanBoard.makeFavoritesThread(context, boardCode);
                     if (thread == null) {
                         Log.e(TAG, "Couldn't remove board /" + boardCode + "/ from favorites");
-                        msgId = R.string.favorites_not_deleted_board;
+                        msgId[0] = R.string.favorites_not_deleted_board;
                     }
                     else {
                         ChanFileStorage.deleteFavoritesBoard(context, thread);
                         refreshFavorites(context);
                         //setFavoritesMenuAsync();
-                        msgId = R.string.dialog_deleted_from_watchlist;
+                        msgId[0] = R.string.dialog_deleted_from_watchlist;
                         if (DEBUG) Log.i(TAG, "Removed /" + boardCode + "/ from favorites");
                     }
                 }
                 catch (IOException e) {
-                    msgId = R.string.favorites_not_deleted_board;
+                    msgId[0] = R.string.favorites_not_deleted_board;
                     Log.e(TAG, "Exception deleting /" + boardCode + "/ from favorites", e);
                 }
-                final int stringId = msgId;
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            Toast.makeText(context, stringId, Toast.LENGTH_SHORT).show();
-                        }
-                    });
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                Toast.makeText(context, msgId[0], Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     @Override
@@ -542,29 +537,28 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             if (no <= 0) // don't allow swiping away of board header
                 return null;
             final String uniqueId = ChanThread.uniqueId(board, no, 0);
-            new Thread(new Runnable() {
+            ChanuCoroutines.backgroundThenMain(BoardActivity.this, new Runnable() {
                 @Override
                 public void run() {
                     ChanBlocklist.add(BoardActivity.this, ChanBlocklist.BlockType.THREAD, uniqueId);
-                    if (adapter != null && handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                adapter.notifyDataSetChanged();
-                            }
-                        });
                 }
-            }).start();
+            }, new Runnable() {
+                @Override
+                public void run() {
+                    if (adapter != null)
+                        adapter.notifyDataSetChanged();
+                }
+            });
             return new EnhancedListView.Undoable() {
                 @Override
                 public void undo() {
-                    new Thread(new Runnable() {
+                    ChanuCoroutines.background(BoardActivity.this, new Runnable() {
                         @Override
                         public void run() {
                             ChanBlocklist.remove(BoardActivity.this, ChanBlocklist.BlockType.THREAD, uniqueId);
                             refresh();
                         }
-                    }).start();
+                    });
                 }
             };
         }
@@ -579,25 +573,14 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             final String board = c.getString(c.getColumnIndex(ChanThread.THREAD_BOARD_CODE));
             final long no = c.getLong(c.getColumnIndex(ChanThread.THREAD_NO));
             final String uniqueId = ChanThread.uniqueId(board, no, 0);
-            new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    ThreadFragment.removeFromWatchlist(BoardActivity.this, handler, board, no);
-                    if (c == null || adapter != null)
-                        adapter.notifyDataSetChanged();
-                    //refresh();
-                }
-            }).start();
+            ThreadFragment.removeFromWatchlist(BoardActivity.this, handler, board, no);
+            if (adapter != null)
+                adapter.notifyDataSetChanged();
             return new EnhancedListView.Undoable() {
                 @Override
                 public void undo() {
-                    new Thread(new Runnable() {
-                        @Override
-                        public void run() {
-                            ThreadFragment.addToWatchlist(BoardActivity.this, handler, board, no);
-                            refresh();
-                        }
-                    }).start();
+                    ThreadFragment.addToWatchlist(BoardActivity.this, handler, board, no);
+                    refresh();
                 }
             };
         }
@@ -670,37 +653,39 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         }
         */
 
-        new Thread(new Runnable() {
+        final boolean[] isCurrentHolder = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 ChanBoard board = ChanFileStorage.loadBoardData(BoardActivity.this, boardCode);
-                final boolean isCurrent = board != null && board.isCurrent();
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (scheduleRecreate) { // used to support configuration change when coming back to board from another activity
-                                scheduleRecreate = false;
-                                recreateListViewPreservingPosition();
-                            }
-                            if (isCurrent && isAlreadyLoaded()) {
-                                if (DEBUG) Log.i(TAG, "onResume /" + boardCode + "/ q=" + query + " already loaded");
-                            }
-                            else {
-                                if (DEBUG) Log.i(TAG, "onResume /" + boardCode + "/ q=" + query + " starting loader");
-                                startLoaderAsync();
-                            }
-                            if (DEBUG) Log.i(TAG, "onResume /" + boardCode + "/ q=" + query + " starting activity change");
-                            activityChangeAsync();
-                            if (DEBUG) Log.i(TAG, "onResume /" + boardCode + "/ q=" + query + " complete");
-                        }
-                    });
+                isCurrentHolder[0] = board != null && board.isCurrent();
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                final boolean isCurrent = isCurrentHolder[0];
+                if (scheduleRecreate) { // used to support configuration change when coming back to board from another activity
+                    scheduleRecreate = false;
+                    recreateListViewPreservingPosition();
+                }
+                if (isCurrent && isAlreadyLoaded()) {
+                    if (DEBUG) Log.i(TAG, "onResume /" + boardCode + "/ q=" + query + " already loaded");
+                }
+                else {
+                    if (DEBUG) Log.i(TAG, "onResume /" + boardCode + "/ q=" + query + " starting loader");
+                    startLoaderAsync();
+                }
+                if (DEBUG) Log.i(TAG, "onResume /" + boardCode + "/ q=" + query + " starting activity change");
+                activityChangeAsync();
+                if (DEBUG) Log.i(TAG, "onResume /" + boardCode + "/ q=" + query + " complete");
+            }
+        });
     }
 
     protected void startLoaderAsync() {
-        new Thread(new Runnable() {
+        final ChanBoard[] boardHolder = new ChanBoard[1];
+        final boolean[] isCurrentHolder = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 ChanBoard board = null;
@@ -711,35 +696,28 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                 catch (Exception e) {
                     Log.e(TAG, "startLoaderAsync() exception loading board", e);
                 }
-
-                final boolean isCurrent = board != null && !board.defData && board.isCurrent();
-                if (DEBUG) Log.i(TAG, "startLoaderAsync() /" + boardCode + "/ isCurrent=" + isCurrent);
+                boardHolder[0] = board;
+                isCurrentHolder[0] = board != null && !board.defData && board.isCurrent();
+                if (DEBUG) Log.i(TAG, "startLoaderAsync() /" + boardCode + "/ isCurrent=" + isCurrentHolder[0]);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                final ChanBoard board = boardHolder[0];
+                final boolean isCurrent = isCurrentHolder[0];
                 //if (board == null) {
                 //    Log.e(TAG, "startLoaderAsync() couldn't load board /" + boardCode + "/");
                 //}
-                if (!isCurrent && !board.isTopBoard()) { // meta boards are always defdata
+                if (!isCurrent && (board == null || !board.isTopBoard())) { // meta boards are always defdata
                     if (DEBUG) Log.i(TAG, "startLoaderAsync() defdata, waiting for load of board /" + boardCode + "/");
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                onRefresh();
-                            }
-                        });
+                    onRefresh();
                 }
                 else {
                     updateThreads(board);
-                    final ChanBoard finalBoard = board;
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                startLoader(finalBoard);
-                            }
-                        });
+                    startLoader(board);
                 }
             }
-        }).start();
+        });
     }
 
     protected void startLoader(final ChanBoard board) {
@@ -832,7 +810,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
     protected void activityChangeAsync() {
         if (DEBUG) Log.i(TAG, "activityChangeAsync() /" + boardCode + "/ starting thread...");
         final ChanIdentifiedActivity activity = this;
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(this, new Runnable() {
             @Override
             public void run() {
                 if (NetworkProfileManager.instance().getActivity() != activity) {
@@ -840,7 +818,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                     NetworkProfileManager.instance().activityChange(activity);
                 }
             }
-        }).start();
+        });
     }
 
     /*
@@ -1001,16 +979,12 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         setProgress(true);
         final ChanIdentifiedActivity activity = this;
         if (DEBUG) Log.i(TAG, "starting manual refresh for /" + boardCode + "/");
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(this, new Runnable() {
             @Override
             public void run() {
-                //if (ChanBoard.FAVORITES_BOARD_CODE.equals(boardCode) && handler != null)
-                 //   handler.post(new ToastRunnable(BoardActivity.this, R.string.refresh_favorites));
-                //else if (ChanBoard.WATCHLIST_BOARD_CODE.equals(boardCode) && handler != null)
-                //    handler.post(new ToastRunnable(BoardActivity.this, R.string.refresh_watchlist));
                 NetworkProfileManager.instance().manualRefresh(activity);
             }
-        }).start();
+        });
     }
 
     @Override
@@ -1161,13 +1135,17 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             }
             */
             final String uid = ChanPost.uniqueId(boardCode, 0, 0);
-            new Thread(new Runnable() {
+            ChanuCoroutines.backgroundThenMain(this, new Runnable() {
                 @Override
                 public void run() {
                     ChanBlocklist.removeMatching(BoardActivity.this, ChanBlocklist.BlockType.THREAD, uid);
+                }
+            }, new Runnable() {
+                @Override
+                public void run() {
                     refresh();
                 }
-            }).start();
+            });
             return true;
         } else if (itemId == R.id.blocklist_menu) {
             List<Pair<String, ChanBlocklist.BlockType>> blocks = ChanBlocklist.getSorted(BoardActivity.this);
@@ -1341,7 +1319,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             }
             msg.append(" available");
             if (handler != null)
-                handler.post(new Runnable() {
+                ChanuCoroutines.mainThread(this, new Runnable() {
                     @Override
                     public void run() {
                         TextView refreshText = (TextView)refreshLayout.findViewById(R.id.board_refresh_text);
@@ -1366,7 +1344,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                         board.lastFetched, (new Date()).getTime(), 0, DateUtils.FORMAT_ABBREV_RELATIVE).toString());
             }
             if (handler != null)
-                handler.post(new Runnable() {
+                ChanuCoroutines.mainThread(this, new Runnable() {
                     @Override
                     public void run() {
                         TextView refreshText = (TextView)refreshLayout.findViewById(R.id.board_refresh_text);
@@ -1395,22 +1373,34 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         if (DEBUG) Log.i(TAG, "refresh() /" + boardCode + "/");
         if (handler == null) { // background refresh
             if (DEBUG) Log.i(TAG, "refresh() /" + boardCode + "/ refreshing on ui thread in background");
-            runOnUiThread(makeRefresher(true));
+            ChanuCoroutines.mainThread(this, makeRefresher(true));
             return;
         }
-        ChanBoard board = ChanFileStorage.loadBoardData(getApplicationContext(), boardCode);
-        if (board == null) {
-            board = ChanBoard.getBoardByCode(getApplicationContext(), boardCode);
-        }
-        if (handler == null)
-            return;
-        if (board.newThreads == 0 || board.isVirtualBoard()) {
-            if (DEBUG) Log.i(TAG, "refresh() /" + boardCode + "/ restarting loader on handler");
-            handler.post(makeRefresher(false));
-        }
-        else {
-            setProgress(false);
-        }
+        final ChanBoard[] boardHolder = new ChanBoard[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
+            @Override
+            public void run() {
+                ChanBoard board = ChanFileStorage.loadBoardData(getApplicationContext(), boardCode);
+                if (board == null) {
+                    board = ChanBoard.getBoardByCode(getApplicationContext(), boardCode);
+                }
+                boardHolder[0] = board;
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                ChanBoard board = boardHolder[0];
+                if (board == null)
+                    return;
+                if (board.newThreads == 0 || board.isVirtualBoard()) {
+                    if (DEBUG) Log.i(TAG, "refresh() /" + boardCode + "/ restarting loader on handler");
+                    makeRefresher(false).run();
+                }
+                else {
+                    setProgress(false);
+                }
+            }
+        });
     }
 
     protected Runnable makeRefresher(final boolean backgroundRefresh) {
@@ -1482,15 +1472,19 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                 if (refreshLayout == null)
                     return;
                 refreshLayout.setVisibility(LinearLayout.GONE);
-                ChanBoard board = ChanFileStorage.loadBoardData(getApplicationContext(), boardCode);
-                board.swapLoadedThreads();
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            getSupportLoaderManager().restartLoader(LOADER_ID, null, loaderCallbacks);
-                        }
-                    });
+                ChanuCoroutines.backgroundThenMain(BoardActivity.this, new Runnable() {
+                    @Override
+                    public void run() {
+                        ChanBoard board = ChanFileStorage.loadBoardData(getApplicationContext(), boardCode);
+                        if (board != null)
+                            board.swapLoadedThreads();
+                    }
+                }, new Runnable() {
+                    @Override
+                    public void run() {
+                        getSupportLoaderManager().restartLoader(LOADER_ID, null, loaderCallbacks);
+                    }
+                });
             }
             else if (v.getId() == R.id.board_ignore_button) {
                 View refreshLayout = BoardActivity.this.findViewById(R.id.board_refresh_bar);
@@ -1643,20 +1637,10 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
             popup.inflate(menuId);
 
             if (menuId == R.menu.board_context_menu) {
-                new Thread(new Runnable() {
-                    @Override
-                    public void run() {
-                        showOverflowMenuAsync(popup, boardCode, threadNo);
-                    }
-                }).start();
+                showOverflowMenuAsync(popup, boardCode, threadNo);
             }
             else if (menuId == R.menu.meta_board_context_menu) {
-                new Thread(new Runnable() {
-                    @Override
-                    public void run() {
-                        showMetaOverflowMenuAsync(popup, boardCode);
-                    }
-                }).start();
+                showMetaOverflowMenuAsync(popup, boardCode);
             }
             else {
                 popup.setOnMenuItemClickListener(popupListener);
@@ -1666,98 +1650,101 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         }
     };
 
-    protected void showMetaOverflowMenuAsync(final PopupMenu popup, String boardCode) {
-        final ChanBoard favoritesBoard = ChanFileStorage.loadBoardData(BoardActivity.this, ChanBoard.FAVORITES_BOARD_CODE);
-        final ChanThread thread = ChanBoard.makeFavoritesThread(BoardActivity.this, boardCode);
-        final boolean favorited = ChanFileStorage.isFavoriteBoard(favoritesBoard, thread);
-        if (DEBUG) Log.i(TAG, "setMetaOverflowMenuAsync() /" + boardCode + "/ favorited=" + favorited
-                + " handler=" + handler + " menu=" + popup.getMenu());
-        if (handler != null)
-            handler.post(new Runnable() {
-                @Override
-                public void run() {
-                    Menu menu = popup.getMenu();
-                    if (menu == null)
-                        return;
-                    if (menu == null)
-                        return;
-                    MenuItem item;
-                    if ((item = menu.findItem(R.id.board_add_to_favorites_menu)) != null)
-                        item.setVisible(!favorited);
-                    if ((item = menu.findItem(R.id.favorites_remove_board_menu)) != null)
-                        item.setVisible(favorited);
-                    popup.setOnMenuItemClickListener(popupListener);
-                    popup.setOnDismissListener(popupDismissListener);
-                    popup.show();
-                }
-            });
+    protected void showMetaOverflowMenuAsync(final PopupMenu popup, final String boardCode) {
+        final boolean[] favorited = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
+            @Override
+            public void run() {
+                ChanBoard favoritesBoard = ChanFileStorage.loadBoardData(BoardActivity.this, ChanBoard.FAVORITES_BOARD_CODE);
+                ChanThread favoritesThread = ChanBoard.makeFavoritesThread(BoardActivity.this, boardCode);
+                favorited[0] = ChanFileStorage.isFavoriteBoard(favoritesBoard, favoritesThread);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (DEBUG) Log.i(TAG, "setMetaOverflowMenuAsync() /" + boardCode + "/ favorited=" + favorited[0]
+                        + " handler=" + handler + " menu=" + popup.getMenu());
+                Menu menu = popup.getMenu();
+                if (menu == null)
+                    return;
+                MenuItem item;
+                if ((item = menu.findItem(R.id.board_add_to_favorites_menu)) != null)
+                    item.setVisible(!favorited[0]);
+                if ((item = menu.findItem(R.id.favorites_remove_board_menu)) != null)
+                    item.setVisible(favorited[0]);
+                popup.setOnMenuItemClickListener(popupListener);
+                popup.setOnDismissListener(popupDismissListener);
+                popup.show();
+            }
+        });
     }
 
     protected void setFavoritesMenuAsync(final Menu menu) {
-        new Thread(new Runnable() {
+        final boolean[] favorited = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                final ChanBoard favoritesBoard = ChanFileStorage.loadBoardData(BoardActivity.this, ChanBoard.FAVORITES_BOARD_CODE);
-                final ChanThread thread = ChanBoard.makeFavoritesThread(BoardActivity.this, boardCode);
-                final boolean favorited = ChanFileStorage.isFavoriteBoard(favoritesBoard, thread);
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (menu == null)
-                                return;
-                            MenuItem item;
-                            if ((item = menu.findItem(R.id.board_add_to_favorites_menu)) != null)
-                                item.setVisible(!favorited);
-                            if ((item = menu.findItem(R.id.favorites_remove_board_menu)) != null)
-                                item.setVisible(favorited);
-                        }
-                    });
+                ChanBoard favoritesBoard = ChanFileStorage.loadBoardData(BoardActivity.this, ChanBoard.FAVORITES_BOARD_CODE);
+                ChanThread thread = ChanBoard.makeFavoritesThread(BoardActivity.this, boardCode);
+                favorited[0] = ChanFileStorage.isFavoriteBoard(favoritesBoard, thread);
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (menu == null)
+                    return;
+                MenuItem item;
+                if ((item = menu.findItem(R.id.board_add_to_favorites_menu)) != null)
+                    item.setVisible(!favorited[0]);
+                if ((item = menu.findItem(R.id.favorites_remove_board_menu)) != null)
+                    item.setVisible(favorited[0]);
+            }
+        });
     }
 
     protected void setHiddenThreadsMenuAsync(final Menu menu) {
-        new Thread(new Runnable() {
+        final boolean[] hasHiddenThreads = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                final boolean hasHiddenThreads = ChanBlocklist.hasMatching(BoardActivity.this, ChanBlocklist.BlockType.THREAD, ChanThread.uniqueId(boardCode, 0, 0));
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (menu == null)
-                                return;
-                            MenuItem item;
-                            if ((item = menu.findItem(R.id.show_hidden_threads_menu)) != null)
-                                item.setVisible(hasHiddenThreads);
-                        }
-                    });
+                hasHiddenThreads[0] = ChanBlocklist.hasMatching(BoardActivity.this, ChanBlocklist.BlockType.THREAD, ChanThread.uniqueId(boardCode, 0, 0));
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (menu == null)
+                    return;
+                MenuItem item;
+                if ((item = menu.findItem(R.id.show_hidden_threads_menu)) != null)
+                    item.setVisible(hasHiddenThreads[0]);
+            }
+        });
     }
 
-    protected void showOverflowMenuAsync(final PopupMenu popup, String boardCode, long threadNo) {
-        final ChanThread thread = ChanFileStorage.loadThreadData(BoardActivity.this, boardCode, threadNo);
-        final boolean watched = ChanFileStorage.isThreadWatched(BoardActivity.this, thread);
-        final boolean isHeader = threadNo == 0;
-        if (handler != null)
-            handler.post(new Runnable() {
-                @Override
-                public void run() {
-                    Menu menu = popup.getMenu();
-                    if (menu == null)
-                        return;
-                    MenuItem item;
-                    if ((item = menu.findItem(R.id.board_thread_watch_menu)) != null)
-                        item.setVisible(!watched);
-                    if ((item = menu.findItem(R.id.board_thread_watch_remove_menu)) != null)
-                        item.setVisible(watched);
-                    popup.setOnMenuItemClickListener(popupListener);
-                    popup.setOnDismissListener(popupDismissListener);
-                    popup.show();
-                }
-            });
+    protected void showOverflowMenuAsync(final PopupMenu popup, final String boardCode, final long threadNo) {
+        final boolean[] watched = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
+            @Override
+            public void run() {
+                ChanThread thread = ChanFileStorage.loadThreadData(BoardActivity.this, boardCode, threadNo);
+                watched[0] = ChanFileStorage.isThreadWatched(BoardActivity.this, thread);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                Menu menu = popup.getMenu();
+                if (menu == null)
+                    return;
+                MenuItem item;
+                if ((item = menu.findItem(R.id.board_thread_watch_menu)) != null)
+                    item.setVisible(!watched[0]);
+                if ((item = menu.findItem(R.id.board_thread_watch_remove_menu)) != null)
+                    item.setVisible(watched[0]);
+                popup.setOnMenuItemClickListener(popupListener);
+                popup.setOnDismissListener(popupDismissListener);
+                popup.show();
+            }
+        });
     }
 
     protected PopupMenu.OnDismissListener popupDismissListener = new PopupMenu.OnDismissListener() {
@@ -1953,9 +1940,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                 gridViewOptions |= BoardViewer.ABBREV_BOARDS;
             else
                 gridViewOptions &= ~BoardViewer.ABBREV_BOARDS;
-            final Handler gridHandler = handler != null ? handler : new Handler();
-            if (gridHandler != null)
-                gridHandler.post(refreshAbsListView);
+            ChanuCoroutines.mainThread(BoardActivity.this, refreshAbsListView);
         }
     };
 
@@ -1968,16 +1953,14 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                     ? intent.getBooleanExtra(OPTION_ENABLE, false)
                     : true;
             if (DEBUG) Log.i(TAG, "onUpdateFastScrollReceived /" + boardCode + "/ received=/" + receivedEnable + "/");
-            final Handler gridHandler = handler != null ? handler : new Handler();
-            if (gridHandler != null)
-                gridHandler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        if (absListView != null) {
-                            absListView.setFastScrollEnabled(receivedEnable);
-                        }
+            ChanuCoroutines.mainThread(BoardActivity.this, new Runnable() {
+                @Override
+                public void run() {
+                    if (absListView != null) {
+                        absListView.setFastScrollEnabled(receivedEnable);
                     }
-                });
+                }
+            });
         }
     };
 
@@ -1992,9 +1975,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                 gridViewOptions |= BoardViewer.CATALOG_GRID;
             else
                 gridViewOptions &= ~BoardViewer.CATALOG_GRID;
-            final Handler gridHandler = handler != null ? handler : new Handler();
-            if (gridHandler != null)
-                gridHandler.post(refreshAbsListView);
+            ChanuCoroutines.mainThread(BoardActivity.this, refreshAbsListView);
         }
     };
 
@@ -2010,9 +1991,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
                 gridViewOptions |= BoardViewer.HIDE_LAST_REPLIES;
             else
                 gridViewOptions &= ~BoardViewer.HIDE_LAST_REPLIES;
-            final Handler gridHandler = handler != null ? handler : new Handler();
-            if (gridHandler != null)
-                gridHandler.post(refreshAbsListView);
+            ChanuCoroutines.mainThread(BoardActivity.this, refreshAbsListView);
         }
     };
 
@@ -2087,7 +2066,7 @@ public class BoardActivity extends AbstractDrawerActivity implements ChanIdentif
         if (handler == null || absListView == null)
             return;
         final int pos = absListView.getFirstVisiblePosition();
-        handler.post(new Runnable() {
+        ChanuCoroutines.mainThread(this, new Runnable() {
             @Override
             public void run() {
                 Cursor c = adapter.getCursor();

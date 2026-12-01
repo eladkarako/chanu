@@ -9,6 +9,7 @@ import com.karako.chanu.component.TutorialOverlay;
 import com.karako.chanu.data.ChanBoard;
 import com.karako.chanu.data.LastActivity;
 import com.karako.chanu.service.NetworkProfileManager;
+import com.karako.chanu.util.ChanuCoroutines;
 
 /**
  * Created with IntelliJ IDEA.
@@ -40,22 +41,21 @@ public class BoardSelectorActivity extends BoardActivity implements ChanIdentifi
     @Override
     protected void activityChangeAsync() {
         final ChanIdentifiedActivity activity = this;
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(this, new Runnable() {
             @Override
             public void run() {
                 if (NetworkProfileManager.instance().getActivity() != activity) {
                     if (DEBUG) Log.i(TAG, "boardSelector onResume() activityChange to /" + boardCode + "/");
                     NetworkProfileManager.instance().activityChange(activity);
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                new TutorialOverlay(layout, TutorialOverlay.Page.BOARD);
-                            }
-                        });
+                    ChanuCoroutines.mainThread(BoardSelectorActivity.this, new Runnable() {
+                        @Override
+                        public void run() {
+                            new TutorialOverlay(layout, TutorialOverlay.Page.BOARD);
+                        }
+                    });
                 }
             }
-        }).start();
+        });
     }
 
     @Override

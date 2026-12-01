@@ -34,6 +34,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.karako.chanu.R;
 import com.karako.chanu.util.ResConfig;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.component.ActivityDispatcher;
 import com.karako.chanu.data.ChanBoard;
 import com.karako.chanu.data.ChanFileStorage;
@@ -254,23 +255,25 @@ public class GalleryViewActivity extends Activity implements ChanIdentifiedActiv
         final ViewType requestedType = viewType;
         final String requestedBoard = boardCode;
         final long requestedThread = threadNo;
-        new Thread(new Runnable() {
+        final List<GalleryItem> loaded = new ArrayList<>();
+        ChanuCoroutines.backgroundThenMain(new Runnable() {
             @Override
             public void run() {
-                final List<GalleryItem> loaded = buildItems(requestedType, requestedBoard, requestedThread);
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        items.clear();
-                        items.addAll(loaded);
-                        render(requestedType);
-                        setProgressBar(false);
-                        updateActionBarTitle();
-                        activityChangeAsync();
-                    }
-                });
+                loaded.addAll(buildItems(requestedType, requestedBoard, requestedThread));
             }
-        }, "chanu-gallery-load").start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (isFinishing() || isDestroyed())
+                    return;
+                items.clear();
+                items.addAll(loaded);
+                render(requestedType);
+                setProgressBar(false);
+                updateActionBarTitle();
+                activityChangeAsync();
+            }
+        });
     }
 
     private List<GalleryItem> buildItems(ViewType type, String board, long thread) {
@@ -500,14 +503,14 @@ public class GalleryViewActivity extends Activity implements ChanIdentifiedActiv
 
     private void activityChangeAsync() {
         final ChanIdentifiedActivity activity = this;
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(new Runnable() {
             @Override
             public void run() {
                 if (NetworkProfileManager.instance().getActivity() != activity) {
                     NetworkProfileManager.instance().activityChange(activity);
                 }
             }
-        }).start();
+        });
     }
 
     @Override

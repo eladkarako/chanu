@@ -40,7 +40,7 @@ public class ActivityDispatcher {
         }
         SharedPreferences.Editor editor = PreferenceManager.getDefaultSharedPreferences(activity.getBaseContext()).edit();
         editor.putString(LAST_ACTIVITY, serialized);
-        editor.commit();
+        editor.apply();
         if (DEBUG) Log.i(TAG, "store() stored " + activityId);
     }
 
