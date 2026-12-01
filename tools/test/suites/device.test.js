@@ -168,7 +168,11 @@ describe('release menu actions', { tag: 'device' }, () => {
     test('changing the theme recreates BoardActivity without crashing', () => {
         openBoardMenu();
         device.tapText('View Options');
+        // Submenus and preference dialogs take a moment to draw; tapping the
+        // next label without waiting is a race against the window animation.
+        device.waitForText('Theme');
         device.tapText('Theme');
+        device.waitForText('Light');
         device.tapText('Light');
         device.waitForTopActivity('BoardActivity');
         device.sleepSeconds(3);
