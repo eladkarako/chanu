@@ -11,7 +11,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { APP_ID_DEBUG, APP_ID_RELEASE, REPO_ROOT, readVersion } = require('../../lib/common');
+const { APP_ID_DEBUG, APP_ID_RELEASE, REPO_ROOT, readVersion, runBatch } = require('../../lib/common');
 const { assert, describe, test } = require('../lib/harness');
 const device = require('../lib/device');
 
@@ -185,8 +185,7 @@ describe('release menu actions', { tag: 'device' }, () => {
 describe('debug cache layout', { tag: 'device' }, () => {
     test('the API cache directory is created in app-private storage', () => {
         if (!fs.existsSync(DEBUG_APK)) {
-            const { run } = require('../../lib/common');
-            run(path.join(REPO_ROOT, 'gradlew.bat'), [':app:assembleDebug', '--console=plain']);
+            runBatch(path.join(REPO_ROOT, 'gradlew.bat'), [':app:assembleDebug', '--console=plain']);
         }
         device.install(DEBUG_APK);
         device.forceStop(APP_ID_DEBUG);
