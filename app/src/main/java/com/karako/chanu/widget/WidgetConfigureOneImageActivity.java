@@ -4,13 +4,13 @@ import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Handler;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import com.karako.chanu.R;
 import com.karako.chanu.loader.ChanImageLoader;
+import com.karako.chanu.util.ChanuCoroutines;
 
 /**
  * Created with IntelliJ IDEA.
@@ -31,26 +31,26 @@ public class WidgetConfigureOneImageActivity extends AbstractWidgetConfigureActi
     protected void setBoardImages() {
         final Context context = getApplicationContext();
         final String boardCode = widgetConf.boardCode;
-        final Handler handler = new Handler();
-        new Thread(new Runnable() {
+        final int[] imageIds = {R.id.image_left1};
+        final String[] urls = new String[imageIds.length];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                final int[] imageIds = {R.id.image_left1};
-                final String[] urls = boardThreadUrls(context, boardCode, imageIds.length);
-                handler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        for (int i = 0; i < imageIds.length; i++) {
-                            final int imageResourceId = imageIds[i];
-                            final ImageView iv = (ImageView) findViewById(imageResourceId);
-                            iv.setImageBitmap(null);
-                            if (DEBUG) Log.i(TAG, "Calling displayImage i=" + i + " url=" + urls[i]);
-                            ChanImageLoader.getInstance(context).displayImage(urls[i], iv);
-                        }
-                    }
-                });
+                String[] loaded = boardThreadUrls(context, boardCode, imageIds.length);
+                System.arraycopy(loaded, 0, urls, 0, urls.length);
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < imageIds.length; i++) {
+                    final int imageResourceId = imageIds[i];
+                    final ImageView iv = (ImageView) findViewById(imageResourceId);
+                    iv.setImageBitmap(null);
+                    if (DEBUG) Log.i(TAG, "Calling displayImage i=" + i + " url=" + urls[i]);
+                    ChanImageLoader.getInstance(context).displayImage(urls[i], iv);
+                }
+            }
+        });
     }
 
     @Override

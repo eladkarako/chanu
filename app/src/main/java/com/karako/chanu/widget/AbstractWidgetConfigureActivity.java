@@ -5,13 +5,13 @@ import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
-import android.os.Handler;
 import androidx.fragment.app.FragmentActivity;
 import android.util.Log;
 import android.view.View;
 import android.widget.*;
 import com.karako.chanu.R;
 import com.karako.chanu.util.ResConfig;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.data.ChanBoard;
 import com.karako.chanu.data.ChanFileStorage;
 import com.karako.chanu.data.ChanPost;
@@ -159,12 +159,12 @@ public abstract class AbstractWidgetConfigureActivity extends FragmentActivity {
                 }
 
                 if (freshFetch) {
-                    (new Handler()).postDelayed(new Runnable() {
+                    ChanuCoroutines.delayMain(AbstractWidgetConfigureActivity.this, ResConfig.integer(context, R.integer.widget_image_delay_ms), new Runnable() {
                         @Override
                         public void run() {
                             setBoardImages();
                         }
-                    }, ResConfig.integer(context, R.integer.widget_image_delay_ms));
+                    });
                 }
             }
 

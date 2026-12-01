@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Handler;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,6 +11,7 @@ import android.view.ViewGroup;
 import android.widget.*;
 import com.karako.chanu.R;
 import com.karako.chanu.util.ResConfig;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.loader.ChanImageLoader;
 
 import java.util.Arrays;
@@ -41,38 +41,36 @@ public class WidgetConfigureCoverFlowActivity extends AbstractWidgetConfigureAct
     @Override
     protected void setBoardImages() {
         final Context context = this;
-        final Handler handler = new Handler();
         if (DEBUG) Log.i(TAG, "setBoardImages() /" + widgetConf.boardCode + "/");
-        new Thread(new Runnable() {
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 urls = boardThreadUrls(context, widgetConf.boardCode,
                         ResConfig.integer(context, R.integer.widget_max_config_threads));
                 if (DEBUG) Log.i(TAG, "setBoardImages() /" + widgetConf.boardCode + "/ found " + urls.length
                         + " urls=" + Arrays.toString(urls));
-                handler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        if (emptyView == null)
-                            emptyView = findViewById(R.id.stack_view_empty);
-                        if (emptyView != null)
-                            emptyView.setVisibility(View.VISIBLE);
-                        if (stackView == null)
-                            stackView = (StackView)findViewById(R.id.stack_view_coverflow);
-                        if (stackView == null)
-                            return;
-                        if (adapter == null) {
-                            if (DEBUG) Log.i(TAG, "setBoardImages() /" + widgetConf.boardCode + "/ stackView.setAdapter");
-                            adapter = createAdapter();
-                            stackView.setAdapter(adapter);
-                        }
-                        else {
-                            adapter.notifyDataSetChanged();
-                        }
-                    }
-                });
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (emptyView == null)
+                    emptyView = findViewById(R.id.stack_view_empty);
+                if (emptyView != null)
+                    emptyView.setVisibility(View.VISIBLE);
+                if (stackView == null)
+                    stackView = (StackView)findViewById(R.id.stack_view_coverflow);
+                if (stackView == null)
+                    return;
+                if (adapter == null) {
+                    if (DEBUG) Log.i(TAG, "setBoardImages() /" + widgetConf.boardCode + "/ stackView.setAdapter");
+                    adapter = createAdapter();
+                    stackView.setAdapter(adapter);
+                }
+                else {
+                    adapter.notifyDataSetChanged();
+                }
+            }
+        });
     }
 
     @Override

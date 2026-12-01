@@ -13,6 +13,7 @@ import android.preference.PreferenceManager;
 import com.karako.chanu.activity.*;
 import com.karako.chanu.component.NotificationComponent;
 import com.karako.chanu.service.BoardParserService;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.widget.WidgetProviderUtils;
 import org.apache.commons.io.IOUtils;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -132,7 +133,7 @@ public class ChanFileStorage {
 
     public static File getHiddenBoardCacheDirectory(Context context, String boardCode) {
         final File boardDir = getBoardCacheDirectory(context, boardCode);
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(new Runnable() {
             @Override
             public void run() {
                 if (!boardDir.exists()) {
@@ -155,7 +156,7 @@ public class ChanFileStorage {
                     Log.i(TAG, "Can't create \".nomedia\" file in board cache dir " + boardDir);
                 }
             }
-        }).start();
+        });
         return boardDir;
     }
 

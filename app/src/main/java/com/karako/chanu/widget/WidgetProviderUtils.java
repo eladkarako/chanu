@@ -20,6 +20,7 @@ import com.karako.chanu.loader.ChanImageLoader;
 import com.karako.chanu.net.ChanHttpClient;
 import com.karako.chanu.service.FetchChanDataService;
 import com.karako.chanu.service.FetchPopularThreadsService;
+import com.karako.chanu.util.ChanuCoroutines;
 import org.apache.commons.io.IOUtils;
 
 import java.io.File;
@@ -188,7 +189,7 @@ public final class WidgetProviderUtils {
     }
 
     public static void asyncUpdateWidgetsAndWatchlist(final Context context) {
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(new Runnable() {
             @Override
             public void run() {
                if (hasWidgets(context))
@@ -374,12 +375,12 @@ public final class WidgetProviderUtils {
     }
 
     static public void asyncDownloadAndCacheUrl(final Context context, final String url, final Runnable downloadCallback) {
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(new Runnable() {
             @Override
             public void run() {
                 downloadAndCacheUrl(context, url, downloadCallback);
             }
-        }).start();
+        });
     }
 
     static public void downloadAndCacheUrl(final Context context, final String url, final Runnable downloadCallback) {
