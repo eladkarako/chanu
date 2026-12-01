@@ -6,6 +6,10 @@
 * Application startup migration, the settings download folder, the About version lookup and the directory chooser read storage off the main thread. [aa5b0a0]
 * Widget configuration and thread storage use coroutines instead of raw threads and handlers. [5c7c8a4]
 + Added source tests that scan Kotlin files, reject `AsyncTask`, raw `Thread`, `Timer` and `Thread.sleep`, and require `ChanuCoroutines` to expose the single async entry point. [f73211e]
++ Added instrumented tests for the coroutine entry points, the thread cache on disk, download folder grouping, download progress notifications and the shared HTTP client. [40b7cf4]
+* `ChanFileStorage` builds the thread cache path in one helper shared by store, load and tests, so `getThreadFile` keeps naming only the raw fetched copy. [8113fee]
+* The device suite waits for the theme submenu to draw before tapping it instead of assuming it is already on screen. [40b7cf4]
+* The device cache test builds the debug APK through `cmd.exe` when the release build has removed it, instead of failing to spawn `gradlew.bat` directly. [c2f894a]
 * Documented the coroutine model in `README.md`. [578e04a]
 
 26.11.30
