@@ -11,6 +11,7 @@ import com.karako.chanu.data.ChanThread;
 import com.karako.chanu.net.ChanHttpClient;
 import com.karako.chanu.net.ChanHttpRequest;
 import com.karako.chanu.net.ChanHttpResponse;
+import com.karako.chanu.util.ChanuCoroutines;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -19,9 +20,6 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 
 /**
  * Builds the virtual Popular, Latest and Latest Images boards from 4chan's public JSON
@@ -67,7 +65,6 @@ final class PopularThreadsScraper {
     private static final int LATEST_LIMIT = 15;
     private static final int LATEST_IMAGES_LIMIT = 15;
     private static final int MAX_POPULAR_PER_BOARD = 3;
-    private static final int FETCH_THREADS = 4;
 
     private static final Comparator<ScoredThread> BY_SCORE = new Comparator<ScoredThread>() {
         @Override
@@ -134,25 +131,18 @@ final class PopularThreadsScraper {
             return catalogs;
         }
 
-        ExecutorService executor = Executors.newFixedThreadPool(
-                Math.min(FETCH_THREADS, boards.size()));
-        try {
-            List<Future<BoardCatalog>> futures = new ArrayList<Future<BoardCatalog>>();
-            for (final String boardCode : boards) {
-                futures.add(executor.submit(() -> fetchCatalog(context, boardCode, forceRefresh)));
+        List<BoardCatalog> results = ChanuCoroutines.parallelMap(boards, boardCode -> {
+            try {
+                return fetchCatalog(context, boardCode, forceRefresh);
+            } catch (Exception e) {
+                Log.w(TAG, "Could not read a catalog response", e);
+                return null;
             }
-            for (Future<BoardCatalog> future : futures) {
-                try {
-                    BoardCatalog catalog = future.get();
-                    if (catalog != null) {
-                        catalogs.add(catalog);
-                    }
-                } catch (Exception e) {
-                    Log.w(TAG, "Could not read a catalog response", e);
-                }
+        });
+        for (BoardCatalog catalog : results) {
+            if (catalog != null) {
+                catalogs.add(catalog);
             }
-        } finally {
-            executor.shutdown();
         }
         return catalogs;
     }

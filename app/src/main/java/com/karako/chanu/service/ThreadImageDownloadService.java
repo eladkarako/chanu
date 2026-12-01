@@ -5,6 +5,7 @@ package com.karako.chanu.service;
 
 import com.karako.chanu.R;
 import com.karako.chanu.util.ResConfig;
+import com.karako.chanu.util.ChanuCoroutines;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -22,8 +23,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.Timer;
-import java.util.TimerTask;
+import java.util.List;
 
 import org.apache.commons.io.IOUtils;
 
@@ -224,15 +224,14 @@ public class ThreadImageDownloadService extends BaseChanService implements ChanI
 	}
 
 	private void delayedStartDownload(final boolean increaseCounter) {
-		Timer timer = new Timer();
-		timer.schedule(new TimerTask() {
-		    @Override
-		    public void run() {
-		    	Log.i(TAG, "Delayed scheduling image download service");
-		        startDownload(getBaseContext(), board, threadNo, downloadImageTargetType, startPostNo,
-		        		restartCounter + (increaseCounter ? 1 : 0), postNos, fileNames, notificationId);
-		    }
-		}, 10000);
+		ChanuCoroutines.delayBackground(10000, new Runnable() {
+			@Override
+			public void run() {
+				Log.i(TAG, "Delayed scheduling image download service");
+				startDownload(getBaseContext(), board, threadNo, downloadImageTargetType, startPostNo,
+						restartCounter + (increaseCounter ? 1 : 0), postNos, fileNames, notificationId);
+			}
+		});
 	}
 
     private void prepareNomedia() {

@@ -9,14 +9,21 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asExecutor
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import java.util.Collections
 import java.util.WeakHashMap
 import java.util.concurrent.Callable
+import java.util.concurrent.Executor
 import java.util.function.Consumer
+import java.util.function.Function
 
 /**
  * Entry point for background work.
@@ -195,4 +202,33 @@ object ChanuCoroutines {
             delay(delayMillis)
             work.run()
         }
+
+    /** Cancels a job returned by this object; safe to call with null. */
+    @JvmStatic
+    fun cancel(job: Job?) {
+        job?.cancel()
+    }
+
+    /**
+     * Exposes [Dispatchers.IO] as an [Executor] for third-party APIs that
+     * require one, such as Cronet. Work still runs on the coroutine IO pool
+     * instead of a separately created thread.
+     */
+    @JvmStatic
+    fun ioExecutor(): Executor = Dispatchers.IO.asExecutor()
+
+    /**
+     * Runs [worker] for every item in [items] concurrently on [Dispatchers.IO]
+     * and returns the results in the original order.
+     *
+     * This blocks the calling thread until every task finishes, so it is meant
+     * for call sites that already run on a background thread and need a
+     * structured replacement for a temporary `ExecutorService`.
+     */
+    @JvmStatic
+    fun <T, R> parallelMap(items: List<T>, worker: Function<T, R>): List<R> = runBlocking {
+        coroutineScope {
+            items.map { item -> async(Dispatchers.IO) { worker.apply(item) } }.awaitAll()
+        }
+    }
 }

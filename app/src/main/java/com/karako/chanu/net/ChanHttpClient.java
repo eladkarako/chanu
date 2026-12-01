@@ -6,6 +6,7 @@ import android.util.Log;
 
 import com.karako.chanu.BuildConfig;
 import com.karako.chanu.data.PersistentCookieStore;
+import com.karako.chanu.util.ChanuCoroutines;
 
 import org.chromium.net.CronetEngine;
 import org.chromium.net.UrlRequest;
@@ -23,8 +24,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
@@ -67,11 +67,7 @@ public class ChanHttpClient {
     private volatile CronetEngine cronetEngine;
     private volatile boolean cronetFailed;
 
-    private static final ExecutorService CRONET_EXECUTOR = Executors.newCachedThreadPool(runnable -> {
-        Thread thread = new Thread(runnable, "chanu-cronet");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final Executor CRONET_EXECUTOR = ChanuCoroutines.ioExecutor();
 
     private ChanHttpClient(Context context) {
         this.context = context.getApplicationContext();
