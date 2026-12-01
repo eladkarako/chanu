@@ -24,7 +24,7 @@ function sourceFiles() {
         for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
             const full = path.join(directory, entry.name);
             if (entry.isDirectory()) walk(full);
-            else if (entry.name.endsWith('.java')) files.push(full);
+            else if (entry.name.endsWith('.java') || entry.name.endsWith('.kt')) files.push(full);
         }
     };
     for (const root of ROOTS) {
@@ -353,7 +353,7 @@ describe('legacy refresh library', () => {
     });
 });
 
-const APP_TEXT_EXTENSIONS = new Set(['.java', '.xml', '.pro', '.kts']);
+const APP_TEXT_EXTENSIONS = new Set(['.java', '.kt', '.xml', '.pro', '.kts']);
 
 function appTextFiles() {
     const files = [];
@@ -573,5 +573,56 @@ describe('resources', () => {
         ]) {
             assert.includes(dimens, `name="${name}"`);
         }
+    });
+});
+
+describe('asynchronous work', () => {
+    // Block comments and line comments may still mention the old APIs.
+    function codeOnly(text) {
+        return text
+            .replace(/\/\*[\s\S]*?\*\//g, '')
+            .replace(/(^|[^:])\/\/[^\r\n]*/g, '$1');
+    }
+
+    test('ChanuCoroutines is the single coroutine entry point', () => {
+        const kotlin = readSource('com/karako/chanu/util/ChanuCoroutines.kt');
+        for (const entry of [
+            'fun background(', 'fun compute(', 'fun mainThread(',
+            'fun backgroundThenMain(', 'fun delayMain(', 'fun delayBackground(',
+            'fun ioExecutor(', 'parallelMap(', 'fun cancel(',
+        ]) {
+            assert.includes(kotlin, entry);
+        }
+        assert.includes(kotlin, 'Dispatchers.IO');
+        assert.includes(kotlin, 'Dispatchers.Main.immediate');
+        assert.includes(kotlin, 'SupervisorJob');
+    });
+
+    test('no AsyncTask, raw Thread, Timer or Thread.sleep remains', () => {
+        const offenders = [];
+        for (const { relative, text } of sources) {
+            const code = codeOnly(text);
+            for (const token of [
+                'extends AsyncTask<', 'new AsyncTask<',
+                'new Thread(', 'Thread.sleep(', 'new Timer(',
+            ]) {
+                if (code.includes(token)) offenders.push(`${relative}: ${token}`);
+            }
+        }
+        assert.deepEqual(offenders, [], 'legacy async constructs remain');
+    });
+
+    test('Cronet and the popular-thread scraper use the coroutine pools', () => {
+        const client = readSource('com/karako/chanu/net/ChanHttpClient.java');
+        assert.includes(client, 'ChanuCoroutines.ioExecutor()');
+        assert.notIncludes(client, 'newCachedThreadPool');
+
+        const scraper = readSource('com/karako/chanu/service/PopularThreadsScraper.java');
+        assert.includes(scraper, 'ChanuCoroutines.parallelMap');
+        assert.notIncludes(scraper, 'Executors.newFixedThreadPool');
+
+        const downloads = readSource('com/karako/chanu/service/ThreadImageDownloadService.java');
+        assert.includes(downloads, 'ChanuCoroutines.delayBackground');
+        assert.notIncludes(downloads, 'new TimerTask');
     });
 });
