@@ -12,6 +12,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import com.karako.chanu.R;
 import com.karako.chanu.component.ThemeSelector;
+import com.karako.chanu.util.ChanuCoroutines;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -72,16 +73,12 @@ public class DialogChooseDirectory implements AdapterView.OnItemClickListener, D
         }
     }
 
-    private void listDirs()
+    private List<File> readDirs(File dir)
     {
-        m_entries.clear();
+        List<File> entries = new ArrayList<File>();
 
         // Get files
-        File[] files = m_currentDir.listFiles();
-
-        // Add the ".." entry
-        if ( m_currentDir.getParent() != null )
-            m_entries.add( new File("..") );
+        File[] files = dir.listFiles();
 
         if ( files != null )
         {
@@ -90,13 +87,42 @@ public class DialogChooseDirectory implements AdapterView.OnItemClickListener, D
                 if ( !file.isDirectory() )
                     continue;
 
-                m_entries.add( file );
+                entries.add( file );
             }
         }
 
-        Collections.sort(m_entries, new Comparator<File>() {
+        Collections.sort(entries, new Comparator<File>() {
             public int compare(File f1, File f2) {
                 return f1.getName().toLowerCase().compareTo(f2.getName().toLowerCase());
+            }
+        });
+        return entries;
+    }
+
+    private void listDirs()
+    {
+        final File requestedDir = m_currentDir;
+        final List<File>[] holder = new List[1];
+        ChanuCoroutines.backgroundThenMain(new Runnable() {
+            @Override
+            public void run() {
+                holder[0] = readDirs(requestedDir);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                // Ignore a listing that finished after the user navigated again.
+                if (requestedDir != m_currentDir || holder[0] == null)
+                    return;
+                m_entries.clear();
+                // Add the ".." entry
+                if (m_currentDir.getParent() != null)
+                    m_entries.add(new File(".."));
+                m_entries.addAll(holder[0]);
+                if (m_alertDialog != null) {
+                    m_alertDialog.setTitle(m_currentDir.getAbsolutePath());
+                    m_list.setAdapter(new DirAdapter(ITEM_LAYOUT_ID));
+                }
             }
         });
     }

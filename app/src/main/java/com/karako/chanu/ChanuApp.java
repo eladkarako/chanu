@@ -10,6 +10,7 @@ import android.util.Log;
 import com.karako.chanu.data.ChanFileStorage;
 import com.karako.chanu.loader.ImageLoader;
 import com.karako.chanu.service.NetworkProfileManager;
+import com.karako.chanu.util.ChanuCoroutines;
 
 /**
  * Application entry point. Owns the process-wide image loader and performs lightweight
@@ -24,7 +25,12 @@ public class ChanuApp extends Application {
     public void onCreate() {
         super.onCreate();
         ImageLoader.getInstance().init(this);
-        ChanFileStorage.migrateIfNecessary(getApplicationContext());
+        ChanuCoroutines.background(new Runnable() {
+            @Override
+            public void run() {
+                ChanFileStorage.migrateIfNecessary(getApplicationContext());
+            }
+        });
         LocaleConfig.install(this);
         LocaleConfig.apply(this);
         if (DEBUG) Log.i(TAG, "onCreate() activity=" + NetworkProfileManager.instance().getActivityId());

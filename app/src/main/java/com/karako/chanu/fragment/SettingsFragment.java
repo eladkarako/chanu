@@ -6,16 +6,14 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Message;
 import android.preference.Preference;
 import android.preference.PreferenceFragment;
-import android.widget.BaseAdapter;
 import android.widget.Toast;
 
 import com.karako.chanu.activity.AboutActivity;
 import com.karako.chanu.R;
 import com.karako.chanu.util.LocaleConfig;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.data.ChanFileStorage;
 
@@ -36,8 +34,7 @@ public class SettingsFragment
     protected static final String TAG = SettingsFragment.class.getSimpleName();
 
     protected Preference downloadLocationButton;
-
-    public Handler handler;
+    private final File[] downloadFolderHolder = new File[1];
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -113,14 +110,40 @@ public class SettingsFragment
         downloadLocationButton.setOnPreferenceClickListener(new Preference.OnPreferenceClickListener() {
             @Override
             public boolean onPreferenceClick(Preference preference) {
-                File downloadFolder = ChanFileStorage.getDownloadFolder(getActivity(), null, 0, true);
-                DialogChooseDirectory d = new DialogChooseDirectory(getActivity(), chooseDirectoryHandler,
-                        downloadFolder.getAbsolutePath());
+                final File[] folder = new File[1];
+                ChanuCoroutines.backgroundThenMain(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (getActivity() == null)
+                            return;
+                        folder[0] = ChanFileStorage.getDownloadFolder(getActivity(), null, 0, true);
+                    }
+                }, new Runnable() {
+                    @Override
+                    public void run() {
+                        if (getActivity() == null || folder[0] == null)
+                            return;
+                        new DialogChooseDirectory(getActivity(), chooseDirectoryHandler,
+                                folder[0].getAbsolutePath());
+                    }
+                });
                 return true;
             }
         });
-        File downloadFolder = ChanFileStorage.getDownloadFolder(getActivity(), null, 0, true);
-        downloadLocationButton.setSummary(downloadFolder.getAbsolutePath());
+        ChanuCoroutines.backgroundThenMain(new Runnable() {
+            @Override
+            public void run() {
+                if (getActivity() == null)
+                    return;
+                downloadFolderHolder[0] = ChanFileStorage.getDownloadFolder(getActivity(), null, 0, true);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (downloadLocationButton != null && downloadFolderHolder[0] != null)
+                    downloadLocationButton.setSummary(downloadFolderHolder[0].getAbsolutePath());
+            }
+        });
 
         Preference language = findPreference(SettingsActivity.PREF_LANGUAGE);
         language.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
@@ -246,7 +269,7 @@ public class SettingsFragment
             return;
         }
         final Context application = activity.getApplicationContext();
-        new Handler().post(new Runnable() {
+        ChanuCoroutines.mainThread(new Runnable() {
             @Override
             public void run() {
                 LocaleConfig.apply(application);
@@ -293,24 +316,6 @@ public class SettingsFragment
         ensureHandler().sendEmptyMessageDelayed(0, 1000);
     }
 */
-
-    public Handler ensureHandler() {
-        if (handler == null)
-            handler = new ReloadPrefsHandler(this);
-        return handler;
-    }
-
-    protected class ReloadPrefsHandler extends Handler {
-        SettingsFragment fragment;
-        public ReloadPrefsHandler() {}
-        public ReloadPrefsHandler(SettingsFragment fragment) {
-            this.fragment = fragment;
-        }
-        @Override
-        public void handleMessage(Message msg) {
-            ((BaseAdapter)fragment.getPreferenceScreen().getRootAdapter()).notifyDataSetInvalidated();
-        }
-    }
 
     @Override
     public void onAttach(Activity activity) {
