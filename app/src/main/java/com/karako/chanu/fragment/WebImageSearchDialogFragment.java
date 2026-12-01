@@ -4,7 +4,6 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
-import android.os.Handler;
 import android.os.SystemClock;
 import androidx.fragment.app.DialogFragment;
 import android.view.KeyEvent;
@@ -15,6 +14,7 @@ import android.widget.*;
 import com.karako.chanu.R;
 import com.karako.chanu.component.ActivityDispatcher;
 import com.karako.chanu.component.URLFormatComponent;
+import com.karako.chanu.util.ChanuCoroutines;
 
 /**
 * Created with IntelliJ IDEA.
@@ -81,13 +81,13 @@ public class WebImageSearchDialogFragment extends DialogFragment {
     @Override
     public void onStart() {
         super.onStart();
-        (new Handler()).postDelayed(new Runnable() {
+        ChanuCoroutines.delayMain(this, 200, new Runnable() {
             public void run() {
                 searchTextView.dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_DOWN, 0, 0, 0));
                 searchTextView.dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, 0, 0, 0));
 
             }
-        }, 200);
+        });
     }
 
     @Override

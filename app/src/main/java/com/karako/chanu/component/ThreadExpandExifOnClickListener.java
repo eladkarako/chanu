@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.*;
 import com.karako.chanu.R;
 import com.karako.chanu.data.ChanPost;
+import com.karako.chanu.util.ChanuCoroutines;
 
 /**
 * Created with IntelliJ IDEA.
@@ -73,12 +74,12 @@ public class ThreadExpandExifOnClickListener implements View.OnClickListener {
             itemExifView.setText(Html.fromHtml(exifText));
             itemExifView.setVisibility(View.VISIBLE);
             if (absListView != null && handler != null)
-                handler.postDelayed(new Runnable() {
+                ChanuCoroutines.delayMain(250, new Runnable() {
                     @Override
                     public void run() {
                         absListView.smoothScrollBy(250, 250);
                     }
-                }, 250); // give time for EXIF data to appear
+                }); // give time for EXIF data to appear
         }
     }
 

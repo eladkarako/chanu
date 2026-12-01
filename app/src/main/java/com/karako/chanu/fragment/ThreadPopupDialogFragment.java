@@ -28,6 +28,7 @@ import com.karako.chanu.loader.ChanImageLoader;
 import com.karako.chanu.loader.ThreadCursorLoader;
 import com.karako.chanu.viewer.ThreadListener;
 import com.karako.chanu.viewer.ThreadViewer;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.loader.ImageLoader;
 import com.karako.chanu.loader.PauseOnScrollListener;
 import java.util.HashSet;
@@ -245,7 +246,8 @@ public class ThreadPopupDialogFragment extends DialogFragment implements ThreadV
             return;
         }
         if (DEBUG) Log.i(TAG, "loadAdapter /" + boardCode + "/" + threadNo + " fragment cursor size=" + cursor.getCount());
-        new Thread(new Runnable() {
+        final Cursor[] detailCursorHolder = new Cursor[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 //if (pos == 0 && postNo != threadNo && cursor.moveToFirst()) { // on multi-jump the original position is invalid, so re-scan position
@@ -264,17 +266,16 @@ public class ThreadPopupDialogFragment extends DialogFragment implements ThreadV
                     Log.e(TAG, "Couldn't find post position in cursor");
                     return;
                 }
-                final Cursor detailCursor = detailsCursor();
-                if (DEBUG) Log.i(TAG, "loadAdapter /" + boardCode + "/" + threadNo + " detail cursor size=" + detailCursor.getCount());
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            adapter.swapCursor(detailCursor);
-                        }
-                    });
+                detailCursorHolder[0] = detailsCursor();
+                if (DEBUG) Log.i(TAG, "loadAdapter /" + boardCode + "/" + threadNo + " detail cursor size=" + detailCursorHolder[0].getCount());
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (detailCursorHolder[0] != null)
+                    adapter.swapCursor(detailCursorHolder[0]);
+            }
+        });
     }
 
     @Override

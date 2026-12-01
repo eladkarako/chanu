@@ -57,6 +57,7 @@ import com.karako.chanu.activity.GalleryViewActivity;
 import com.karako.chanu.activity.PostReplyActivity;
 import com.karako.chanu.R;
 import com.karako.chanu.util.ResConfig;
+import com.karako.chanu.util.ChanuCoroutines;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.activity.ThreadActivity;
 import com.karako.chanu.adapter.AbstractBoardCursorAdapter;
@@ -114,6 +115,8 @@ public class ThreadFragment extends Fragment implements ThreadViewable
     protected View layout;
     protected AbsListView absListView;
     protected Handler handler;
+    private kotlinx.coroutines.Job autoUpdateJob;
+    private kotlinx.coroutines.Job playJob;
     protected String query = "";
     protected long postNo; // for direct jumps from latest post / recent images
     protected String imageUrl;
@@ -222,26 +225,25 @@ public class ThreadFragment extends Fragment implements ThreadViewable
     }
 
     protected void restartIfDeadAsync() {
-        new Thread(new Runnable() {
+        final boolean[] isDeadHolder = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 ChanThread thread = ChanFileStorage.loadThreadData(getActivityContext(), boardCode, threadNo);
-                final boolean isDead = thread != null && thread.isDead;
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (isDead) {
-                                if (DEBUG) Log.i(TAG, "onStart /" + boardCode + "/" + threadNo + " dead thread, restarting loader");
-                                getLoaderManager().restartLoader(LOADER_ID, null, loaderCallbacks);
-                            }
-                            else {
-                                if (DEBUG) Log.i(TAG, "onStart /" + boardCode + "/" + threadNo + " activity refreshing, skipping loader");
-                            }
-                        }
-                    });
+                isDeadHolder[0] = thread != null && thread.isDead;
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (isDeadHolder[0]) {
+                    if (DEBUG) Log.i(TAG, "onStart /" + boardCode + "/" + threadNo + " dead thread, restarting loader");
+                    getLoaderManager().restartLoader(LOADER_ID, null, loaderCallbacks);
+                }
+                else {
+                    if (DEBUG) Log.i(TAG, "onStart /" + boardCode + "/" + threadNo + " activity refreshing, skipping loader");
+                }
+            }
+        });
     }
 
     @Override
@@ -274,7 +276,9 @@ public class ThreadFragment extends Fragment implements ThreadViewable
         if (DEBUG) Log.i(TAG, "onPause /" + boardCode + "/" + threadNo);
         saveViewPositionAsync();
         if (handler != null)
-            handler.removeCallbacks(autoUpdateRunnable); // deschedule any current updates
+            ChanuCoroutines.cancel(autoUpdateJob); // deschedule any current updates
+        ChanuCoroutines.cancel(playJob);
+        shouldPlayThread = false;
         handler = null;
     }
 
@@ -303,7 +307,9 @@ public class ThreadFragment extends Fragment implements ThreadViewable
 
     public void fetchIfNeeded(final Handler activityHandler) {
         if (DEBUG) Log.i(TAG, "fetchIfNeeded() /" + boardCode + "/" + threadNo);
-        new Thread(new Runnable() {
+        final int[] repliesHolder = new int[1];
+        final boolean[] proceed = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 ChanThread thread = ChanFileStorage.loadThreadData(getActivityContext(), boardCode, threadNo);
@@ -319,20 +325,21 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                     if (DEBUG) Log.i(TAG, "fetchIfNeeded() /" + boardCode + "/" + threadNo + " query present, exiting");
                     return;
                 }
-                final int replies = thread.replies;
+                repliesHolder[0] = thread.replies;
+                proceed[0] = true;
                 if (DEBUG) Log.i(TAG, "fetchIfNeeded() /" + boardCode + "/" + threadNo + " checking thread replies=" + thread.replies);
-                if (activityHandler != null)
-                    activityHandler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (replies < 0 || replies > absListView.getCount() - 1) {
-                                if (DEBUG) Log.i(TAG, "fetchIfNeeded() /" + boardCode + "/" + threadNo + " should fetch more, trying");
-                                tryFetchThread();
-                            }
-                        }
-                    });
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (!proceed[0])
+                    return;
+                if (repliesHolder[0] < 0 || repliesHolder[0] > absListView.getCount() - 1) {
+                    if (DEBUG) Log.i(TAG, "fetchIfNeeded() /" + boardCode + "/" + threadNo + " should fetch more, trying");
+                    tryFetchThread();
+                }
+            }
+        });
     }
 
     protected void tryFetchThread() {
@@ -350,7 +357,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                 warnedAboutNetworkDown(true);
                 final String msg = String.format(getString(R.string.mobile_profile_health_status),
                         health.toString().toLowerCase().replaceAll("_", " "));
-                handler.post(new Runnable() {
+                ChanuCoroutines.mainThread(this, new Runnable() {
                     @Override
                     public void run() {
                         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
@@ -387,7 +394,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
     
     protected void setProgressAsync(final boolean on) {
         if (handler != null)
-            handler.post(new Runnable() {
+            ChanuCoroutines.mainThread(this, new Runnable() {
                 @Override
                 public void run() {
                     setProgress(on);
@@ -406,19 +413,24 @@ public class ThreadFragment extends Fragment implements ThreadViewable
     }
 
     protected void selectCurrentThreadAsync() {
-        new Thread(new Runnable() {
+        final ChanThread[] threadHolder = new ChanThread[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                final ChanThread thread = ChanFileStorage.loadThreadData(getActivityContext(), boardCode, threadNo);
-                selectCurrentThread(thread);
+                threadHolder[0] = ChanFileStorage.loadThreadData(getActivityContext(), boardCode, threadNo);
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                selectCurrentThread(threadHolder[0]);
                 scheduleAutoUpdate();
             }
-        }).start();
+        });
     }
 
     protected void scheduleAutoUpdate() {
         if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() checking /" + boardCode + "/" + threadNo + " q=" + query);
-        Context context = getActivityContext();
+        final Context context = getActivityContext();
         if (context == null)
             return;
         boolean autoUpdate = PreferenceManager
@@ -437,19 +449,29 @@ public class ThreadFragment extends Fragment implements ThreadViewable
             if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() not current fragment, exiting /" + boardCode + "/" + threadNo);
             return;
         }
-        ChanThread thread = ChanFileStorage.loadThreadData(context, boardCode, threadNo);
-        if (thread == null || thread.isDead) {
-            if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() dead thread, exiting /" + boardCode + "/" + threadNo);
-            return;
-        }
-        if (handler != null)
-            handler.removeCallbacks(autoUpdateRunnable); // deschedule any current updates
-        if (handler != null)
-            handler.postDelayed(autoUpdateRunnable,
-                ResConfig.integer(getActivity(), R.integer.thread_autoupdate_delay_ms));
-        if (handler == null) {
-            if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() null handler exiting /" + boardCode + "/" + threadNo);
-        }
+        final long delayMillis = ResConfig.integer(context, R.integer.thread_autoupdate_delay_ms);
+        final boolean[] alive = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
+            @Override
+            public void run() {
+                ChanThread thread = ChanFileStorage.loadThreadData(context, boardCode, threadNo);
+                alive[0] = thread != null && !thread.isDead;
+            }
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (!alive[0]) {
+                    if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() dead thread, exiting /" + boardCode + "/" + threadNo);
+                    return;
+                }
+                if (handler == null) {
+                    if (DEBUG) Log.i(TAG, "scheduleAutoUpdate() null handler exiting /" + boardCode + "/" + threadNo);
+                    return;
+                }
+                ChanuCoroutines.cancel(autoUpdateJob); // deschedule any current updates
+                autoUpdateJob = ChanuCoroutines.delayMain(ThreadFragment.this, delayMillis, autoUpdateRunnable);
+            }
+        });
     }
 
     protected final Runnable autoUpdateRunnable = new Runnable() {
@@ -508,12 +530,12 @@ public class ThreadFragment extends Fragment implements ThreadViewable
 
     public void scrollToPostAsync(final long scrollToPostNo) {
         if (DEBUG) Log.i(TAG, "scrollToPostAsync() postNo=" + scrollToPostNo);
-        new Thread(new Runnable() {
+        ChanuCoroutines.mainThread(this, new Runnable() {
             @Override
             public void run() {
                 scrollToPost(scrollToPostNo, null);
             }
-        }).start();
+        });
     }
 
     protected void scrollToPost(final long scrollToPostNo, final Runnable uiCallback) {
@@ -546,7 +568,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
             if (DEBUG) Log.i(TAG, "scrollToPost() postNo=" + scrollToPostNo + " null handler, skipping highlight");
             return;
         }
-        handler.postDelayed(new Runnable() {
+        ChanuCoroutines.delayMain(this, 100, new Runnable() {
             @Override
             public void run() {
                 if (absListView == null) {
@@ -563,44 +585,41 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                 //if (uiCallback != null)
                 //    uiCallback.run();
             }
-        }, 100);
+        });
 
     }
 
     protected void selectCurrentThread(final ChanThread thread) {
         if (DEBUG) Log.i(TAG, "onThreadLoadFinished /" + boardCode + "/" + threadNo + " thread=" + thread);
         if (query != null && !query.isEmpty()) {
-            if (handler != null)
-                handler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        displaySearchTitle();
-                        setProgressFromThreadState(thread);
-                    }
-                });
+            ChanuCoroutines.mainThread(this, new Runnable() {
+                @Override
+                public void run() {
+                    displaySearchTitle();
+                    setProgressFromThreadState(thread);
+                }
+            });
         }
         else if (thread.isDead) {
             if (DEBUG) Log.i(TAG, "onThreadLoadFinished /" + boardCode + "/" + threadNo + " dead thread, redisplaying");
-            if (handler != null)
-                handler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        //absListView.invalidateViews();
-                        displaySearchTitle();
-                        setProgressFromThreadState(thread);
-                    }
-                });
+            ChanuCoroutines.mainThread(this, new Runnable() {
+                @Override
+                public void run() {
+                    //absListView.invalidateViews();
+                    displaySearchTitle();
+                    setProgressFromThreadState(thread);
+                }
+            });
         }
         else {
             if (DEBUG) Log.i(TAG, "onThreadLoadFinished /" + boardCode + "/" + threadNo + " setting spinner from thread state");
-            if (handler != null)
-                handler.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        displaySearchTitle();
-                        setProgressFromThreadState(thread);
-                    }
-                });
+            ChanuCoroutines.mainThread(this, new Runnable() {
+                @Override
+                public void run() {
+                    displaySearchTitle();
+                    setProgressFromThreadState(thread);
+                }
+            });
         }
     }
 
@@ -626,7 +645,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
         swipeRefresh = (SwipeRefreshLayout) layout.findViewById(R.id.swipe_refresh);
         if (swipeRefresh != null)
             swipeRefresh.setOnRefreshListener(pullToRefreshListener);
-        new Thread(setPullToRefreshEnabledAsync).start();
+        ChanuCoroutines.background(this, setPullToRefreshEnabledAsync);
     }
 
     public void setRefreshing(boolean on) {
@@ -648,7 +667,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                 enabled = true;
             final boolean isEnabled = enabled;
             if (handler != null)
-                handler.post(new Runnable() {
+                ChanuCoroutines.mainThread(ThreadFragment.this, new Runnable() {
                     @Override
                     public void run() {
                         if (swipeRefresh != null)
@@ -704,52 +723,50 @@ public class ThreadFragment extends Fragment implements ThreadViewable
     }
 
     protected void setDeadStatusAsync() {
-        new Thread(new Runnable() {
+        final boolean[] undeadHolder = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                final boolean undead = undead();
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (menu == null)
-                                return;
-                            MenuItem item;
-                            //if ((item = menu.findItem(R.id.refresh_menu)) != null)
-                            //    item.setVisible(undead);
-                            if (swipeRefresh != null)
-                                swipeRefresh.setEnabled(undead);
-                            if ((item = menu.findItem(R.id.post_reply_all_menu)) != null)
-                                item.setVisible(undead);
-                            //if ((item = menu.findItem(R.id.web_menu)) != null)
-                            //    item.setVisible(undead);
-                        }
-                    });
+                undeadHolder[0] = undead();
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (menu == null)
+                    return;
+                MenuItem item;
+                //if ((item = menu.findItem(R.id.refresh_menu)) != null)
+                //    item.setVisible(undead);
+                if (swipeRefresh != null)
+                    swipeRefresh.setEnabled(undeadHolder[0]);
+                if ((item = menu.findItem(R.id.post_reply_all_menu)) != null)
+                    item.setVisible(undeadHolder[0]);
+                //if ((item = menu.findItem(R.id.web_menu)) != null)
+                //    item.setVisible(undead);
+            }
+        });
     }
 
     protected void setWatchMenuAsync() {
-        new Thread(new Runnable() {
+        final boolean[] watchedHolder = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
-                final ChanThread thread = ChanFileStorage.loadThreadData(getActivityContext(), boardCode, threadNo);
-                final boolean watched = ChanFileStorage.isThreadWatched(getActivityContext(), thread);
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (menu == null)
-                                return;
-                            MenuItem item;
-                            if ((item = menu.findItem(R.id.watch_thread_menu)) != null)
-                                item.setVisible(!watched);
-                            if ((item = menu.findItem(R.id.watch_remove_thread_menu)) != null)
-                                item.setVisible(watched);
-                        }
-                    });
+                ChanThread thread = ChanFileStorage.loadThreadData(getActivityContext(), boardCode, threadNo);
+                watchedHolder[0] = ChanFileStorage.isThreadWatched(getActivityContext(), thread);
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (menu == null)
+                    return;
+                MenuItem item;
+                if ((item = menu.findItem(R.id.watch_thread_menu)) != null)
+                    item.setVisible(!watchedHolder[0]);
+                if ((item = menu.findItem(R.id.watch_remove_thread_menu)) != null)
+                    item.setVisible(watchedHolder[0]);
+            }
+        });
     }
 
     protected void setupShareActionProviderOPMenu(final Menu menu) {
@@ -787,7 +804,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
 
     protected void manualRefresh() {
         if (handler != null)
-            handler.removeCallbacks(autoUpdateRunnable); // deschedule autoupdates while refreshing
+            ChanuCoroutines.cancel(autoUpdateJob); // deschedule autoupdates while refreshing
         setProgress(true);
         setActivityIdToFragment();
         NetworkProfileManager.instance().manualRefresh(getChanActivity());
@@ -891,51 +908,46 @@ public class ThreadFragment extends Fragment implements ThreadViewable
 
     public static void addToWatchlist(final Context context, final Handler handler,
                                       final String boardCode, final long threadNo) {
-        new Thread(new Runnable() {
+        final int[] msgId = new int[1];
+        ChanuCoroutines.backgroundThenMain(new Runnable() {
             @Override
             public void run() {
-                int msgId;
                 try {
                     final ChanThread thread = ChanFileStorage.loadThreadData(context, boardCode, threadNo);
                     if (thread == null) {
                         Log.e(TAG, "Couldn't add null thread /" + boardCode + "/" + threadNo + " to watchlist");
-                        msgId = R.string.thread_not_added_to_watchlist;
+                        msgId[0] = R.string.thread_not_added_to_watchlist;
                     }
                     else {
                         ChanFileStorage.addWatchedThread(context, thread);
                         BoardActivity.refreshWatchlist(context);
                         WidgetProviderUtils.scheduleGlobalAlarm(context); // insure watchlist is updated
-                        msgId = R.string.thread_added_to_watchlist;
+                        msgId[0] = R.string.thread_added_to_watchlist;
                         if (DEBUG) Log.i(TAG, "Added /" + boardCode + "/" + threadNo + " to watchlist");
                     }
                 }
                 catch (IOException e) {
-                    msgId = R.string.thread_not_added_to_watchlist;
+                    msgId[0] = R.string.thread_not_added_to_watchlist;
                     Log.e(TAG, "Exception adding /" + boardCode + "/" + threadNo + " to watchlist", e);
                 }
-                final int stringId = msgId;
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            Toast.makeText(context, stringId, Toast.LENGTH_SHORT).show();
-                        }
-                    });
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                Toast.makeText(context, msgId[0], Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     public static void removeFromWatchlist(final Context context, final Handler handler,
                                       final String boardCode, final long threadNo) {
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(new Runnable() {
             @Override
             public void run() {
-                int msgId;
                 try {
                     final ChanThread thread = ChanFileStorage.loadThreadData(context, boardCode, threadNo);
                     if (thread == null) {
                         Log.e(TAG, "Couldn't remove thread /" + boardCode + "/" + threadNo + " from watchlist");
-                        msgId = R.string.thread_watchlist_not_deleted_thread;
                     }
                     else {
                         boolean isDead = thread.isDead;
@@ -943,26 +955,14 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                         BoardActivity.refreshWatchlist(context);
                         if (isDead)
                             BoardActivity.updateBoard(context, boardCode);
-                        msgId = R.string.thread_deleted_from_watchlist;
                         if (DEBUG) Log.i(TAG, "Deleted /" + boardCode + "/" + threadNo + " from watchlist");
                     }
                 }
                 catch (IOException e) {
-                    msgId = R.string.thread_watchlist_not_deleted_thread;
                     Log.e(TAG, "Exception deleting /" + boardCode + "/" + threadNo + " from watchlist", e);
                 }
-                final int stringId = msgId;
-                /*
-                if (handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            Toast.makeText(context, stringId, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-                    */
             }
-        }).start();
+        });
     }
 
     public ChanActivityId getChanActivityId() {
@@ -1131,6 +1131,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
             shouldPlayThread = !shouldPlayThread; // user clicked, invert play status
             getActivity().invalidateOptionsMenu();
             if (!shouldPlayThread) {
+                ChanuCoroutines.cancel(playJob);
                 return false;
             }
             if (!canPlayThread()) {
@@ -1138,68 +1139,28 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                 Toast.makeText(getActivityContext(), R.string.thread_no_start_play, Toast.LENGTH_SHORT).show();
                 return false;
             }
-            new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                //absListView.setFastScrollEnabled(false);
-                            }
-                        });
-                    while (true) {
-                        synchronized (this) {
-                            if (!canPlayThread())
-                                break;
-                            handler.post(new Runnable() {
-                                @Override
-                                public void run() {
-                                    if (absListView == null || adapter == null)
-                                        return;
-                                    absListView.smoothScrollBy(2, 25);
-                                }
-                                /*
-                                private void expandVisibleItem(int first, int pos) {
-                                    View listItem = absListView.getChildAt(pos - first);
-                                    View image = listItem == null ? null : listItem.findViewById(R.id.list_item_image);
-                                    Cursor cursor = adapter.getCursor();
-                                    //if (DEBUG) Log.i(TAG, "pos=" + pos + " listItem=" + listItem + " expandButton=" + expandButton);
-                                    if (listItem != null
-                                            && image != null
-                                            && image.getVisibility() == View.VISIBLE
-                                            && image.getHeight() > 0
-                                            && cursor.moveToPosition(pos))
-                                    {
-                                        long id = cursor.getLong(cursor.getColumnIndex(ChanPost.POST_ID));
-                                        absListView.performItemClick(image, pos, id);
-                                    }
-                                }
-                                */
-                            });
-                        }
-                        try {
-                            Thread.sleep(25);
-                        } catch (InterruptedException e) {
-                            break;
-                        }
-                    }
-                    synchronized (this) {
-                        shouldPlayThread = false;
-                    }
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                //absListView.setFastScrollEnabled(true);
-                                getActivity().invalidateOptionsMenu();
-                            }
-                        });
-                }
-            }).start();
+            ChanuCoroutines.cancel(playJob);
+            playJob = ChanuCoroutines.delayMain(this, 25, playScrollRunnable);
         }
         return true;
     }
+
+    private final Runnable playScrollRunnable = new Runnable() {
+        @Override
+        public void run() {
+            synchronized (ThreadFragment.this) {
+                if (!canPlayThread()) {
+                    shouldPlayThread = false;
+                    if (getActivity() != null)
+                        getActivity().invalidateOptionsMenu();
+                    return;
+                }
+                if (absListView != null && adapter != null)
+                    absListView.smoothScrollBy(2, 25);
+                playJob = ChanuCoroutines.delayMain(ThreadFragment.this, 25, this);
+            }
+        }
+    };
 
     protected boolean canPlayThread() {
         if (shouldPlayThread == false)
@@ -1223,10 +1184,10 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                     provider.setShareIntent(intent);
             }
         else if (handler != null)
-            handler.post(new Runnable() {
+            ChanuCoroutines.mainThread(this, new Runnable() {
                 @Override
                 public void run() {
-                    synchronized (this) {
+                    synchronized (ThreadFragment.this) {
                         if (provider != null && intent != null)
                             provider.setShareIntent(intent);
                     }
@@ -1318,7 +1279,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
     }
 
     public void refreshThread(final String message) {
-        new Thread(new Runnable() {
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 ChanThread thread = ChanFileStorage.loadThreadData(getActivityContext(), boardCode, threadNo);
@@ -1326,23 +1287,18 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                 if (thread != null && thread.isDead) {
                     if (DEBUG) Log.i(TAG, "refreshThread /" + boardCode + "/" + threadNo + " found dead thread");
                 }
-                if (handler != null && getActivity() != null && getActivity().getLoaderManager() != null) {
-                    if (DEBUG) Log.i(TAG, "refreshThread /" + boardCode + "/" + threadNo + " scheduling handler post");
-                    if (handler != null)
-                        handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (DEBUG) Log.i(TAG, "refreshThread /" + boardCode + "/" + threadNo + " restarting loader");
-                            if (getActivity() != null && getActivity().getLoaderManager() != null) {
-                                getLoaderManager().restartLoader(LOADER_ID, null, loaderCallbacks);
-                                if (message != null && !message.isEmpty())
-                                    Toast.makeText(getActivityContext(), message, Toast.LENGTH_SHORT).show();
-                            }
-                        }
-                    });
-                }
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (getActivity() == null || getActivity().getLoaderManager() == null)
+                    return;
+                if (DEBUG) Log.i(TAG, "refreshThread /" + boardCode + "/" + threadNo + " restarting loader");
+                getLoaderManager().restartLoader(LOADER_ID, null, loaderCallbacks);
+                if (message != null && !message.isEmpty())
+                    Toast.makeText(getActivityContext(), message, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     protected View.OnClickListener overflowListener = new View.OnClickListener() {
@@ -1686,19 +1642,19 @@ public class ThreadFragment extends Fragment implements ThreadViewable
     }
 
     public void onUpdateFastScroll(final boolean enabled) {
-        final Handler gridHandler = handler != null ? handler : new Handler();
-        if (gridHandler != null)
-            gridHandler.post(new Runnable() {
-                @Override
-                public void run() {
-                    if (absListView != null)
-                        absListView.setFastScrollEnabled(enabled);
-                }
-            });
+        ChanuCoroutines.mainThread(this, new Runnable() {
+            @Override
+            public void run() {
+                if (absListView != null)
+                    absListView.setFastScrollEnabled(enabled);
+            }
+        });
     }
 
     protected void loadViewPositionAsync() {
-        new Thread(new Runnable() {
+        final int[] positionHolder = new int[2];
+        final boolean[] loaded = new boolean[1];
+        ChanuCoroutines.backgroundThenMain(this, new Runnable() {
             @Override
             public void run() {
                 Context c = getActivityContext();
@@ -1707,27 +1663,30 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                 ChanThread thread = ChanFileStorage.loadThreadData(c, boardCode, threadNo);
                 if (thread == null)
                     return;
-                final int firstVisiblePosition = thread.viewPosition;
-                final int firstVisibleOffset = thread.viewOffset;
-                if (firstVisiblePosition >= 0 && handler != null)
-                    handler.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (DEBUG) Log.i(TAG, "loaded view position /" + boardCode + "/" + threadNo
-                                    + " pos=" + firstVisiblePosition + " offset=" + firstVisibleOffset);
-                            if (absListView == null)
-                                return;
-                            if (absListView instanceof ListView) {
-                                ((ListView)absListView).setSelectionFromTop(firstVisiblePosition, firstVisibleOffset);
-                            }
-                            else {
-                                absListView.requestFocusFromTouch();
-                                absListView.setSelection(firstVisiblePosition);
-                            }
-                        }
-                    });
+                positionHolder[0] = thread.viewPosition;
+                positionHolder[1] = thread.viewOffset;
+                loaded[0] = true;
             }
-        }).start();
+        }, new Runnable() {
+            @Override
+            public void run() {
+                if (!loaded[0])
+                    return;
+                final int firstVisiblePosition = positionHolder[0];
+                final int firstVisibleOffset = positionHolder[1];
+                if (DEBUG) Log.i(TAG, "loaded view position /" + boardCode + "/" + threadNo
+                        + " pos=" + firstVisiblePosition + " offset=" + firstVisibleOffset);
+                if (absListView == null)
+                    return;
+                if (absListView instanceof ListView) {
+                    ((ListView)absListView).setSelectionFromTop(firstVisiblePosition, firstVisibleOffset);
+                }
+                else {
+                    absListView.requestFocusFromTouch();
+                    absListView.setSelection(firstVisiblePosition);
+                }
+            }
+        });
     }
 
     protected void saveViewPositionAsync() {
@@ -1737,7 +1696,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
         final int firstVisibleOffset = absListView.getChildAt(firstVisiblePosition) == null
                 ? 0
                 : absListView.getChildAt(firstVisiblePosition).getTop();
-        new Thread(new Runnable() {
+        ChanuCoroutines.background(new Runnable() {
             @Override
             public void run() {
                 Context c = getActivityContext();
@@ -1757,7 +1716,7 @@ public class ThreadFragment extends Fragment implements ThreadViewable
                     Log.e(TAG, "Exception saving thread view position /" + boardCode + "/" + threadNo);
                 }
             }
-        }).start();
+        });
     }
 
 }

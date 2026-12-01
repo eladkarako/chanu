@@ -1192,19 +1192,13 @@ public class ThreadViewer {
     };
 
     public static void clearBigImageView(final ImageView v) {
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                Drawable d = v.getDrawable();
-                if (d != null && d instanceof BitmapDrawable) {
-                    BitmapDrawable bd = (BitmapDrawable) d;
-                    Bitmap b = bd.getBitmap();
-                    if (b != null)
-                        b.recycle();
-                }
-            }
-        }).start();
+        Drawable d = v.getDrawable();
         v.setImageBitmap(null);
+        if (d instanceof BitmapDrawable) {
+            Bitmap b = ((BitmapDrawable) d).getBitmap();
+            if (b != null)
+                b.recycle();
+        }
     }
 
     public static File fullSizeImageFile(Context context, Cursor cursor) {
@@ -1248,13 +1242,8 @@ public class ThreadViewer {
         if (absListView == null)
             return;
         Adapter adapter = absListView.getAdapter();
-        if (handler != null && adapter != null && adapter.getCount() > 0)
-            handler.post(new Runnable() {
-                @Override
-                public void run() {
-                    absListView.setSelection(0);
-                }
-            });
+        if (adapter != null && adapter.getCount() > 0)
+            absListView.setSelection(0);
     }
 
     public static void jumpToBottom(final AbsListView absListView,
@@ -1265,13 +1254,8 @@ public class ThreadViewer {
         final int n = adapter == null ? -1 : (adapter.getCount() - 1);
         if (DEBUG)
             android.util.Log.i(TAG, "jumping to item n=" + n);
-        if (handler != null && n >= 0)
-            handler.post(new Runnable() {
-                @Override
-                public void run() {
-                    absListView.setSelection(n);
-                }
-            });
+        if (n >= 0)
+            absListView.setSelection(n);
     }
 
     public static boolean toggleExpandedImage(ThreadViewHolder viewHolder) { // returns

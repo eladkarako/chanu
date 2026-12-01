@@ -6,7 +6,6 @@ import android.app.DialogFragment;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
-import android.os.Handler;
 import android.os.IBinder;
 import android.util.Pair;
 import android.view.*;
@@ -118,7 +117,7 @@ public class BlocklistViewAllDialogFragment
         @Override
         public void onClick(View view) {
             adapter.insert(adapter.getCount(), new Pair<String, ChanBlocklist.BlockType>("", ChanBlocklist.BlockType.TEXT));
-            ThreadViewer.jumpToBottom(listView, new Handler());
+            ThreadViewer.jumpToBottom(listView, null);
         }
     };
 
