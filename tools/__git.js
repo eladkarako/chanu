@@ -125,9 +125,10 @@ const COMMANDS = {
     commit: (argv) => {
         const { options, paths } = splitOptions(argv, {
             Message: { type: 'string', default: '' },
+            Paths: { type: 'list', default: [] },
             NoVerify: { type: 'bool', default: false },
         }, 'commit');
-        commit(options, paths);
+        commit(options, [...options.Paths, ...paths]);
     },
     log: (argv) => {
         const { options } = splitOptions(argv, {
