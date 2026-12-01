@@ -88,6 +88,14 @@ a QUIC-capable network stack, and a Glide-backed gallery.
   resource ids are not compile-time constants, so `switch` labels, Intent request
   codes, loader/message ids, database column indexes, bit flags and static-initializer
   capacities remain literals.
+- All asynchronous work runs on Kotlin coroutines through
+  `com.karako.chanu.util.ChanuCoroutines`. Disk, database, network and serialization
+  work never runs on the main thread by accident: call sites use `background`,
+  `backgroundThenMain`, `compute`, `mainThread`, `delayMain` or `delayBackground`, and
+  the lifecycle-bound variants cancel automatically when the activity or fragment is
+  destroyed. The old `AsyncTask` subclasses, raw `Thread`s, `Timer`s and
+  `Thread.sleep` loops are gone; APIs that demand an `Executor`, such as Cronet, use
+  the shared coroutine IO pool through `ioExecutor()`.
 
 <hr/>
 
