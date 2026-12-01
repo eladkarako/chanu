@@ -251,6 +251,20 @@ public class ChanFileStorage {
         }
     }
 
+    /**
+     * Returns the JSON cache file for a thread, or {@code null} when its board
+     * folder cannot be created. This is the file {@link #storeThreadData} writes
+     * and {@link #loadThreadData} reads; {@link #getThreadFile} is the raw copy
+     * kept for the fetch service, which uses a different suffix.
+     */
+    public static File getThreadDataFile(Context context, String boardName, long threadNo) {
+        File boardDir = getBoardCacheDirectory(context, boardName);
+        if (boardDir != null && (boardDir.exists() || boardDir.mkdirs())) {
+            return new File(boardDir, "t_" + threadNo + CACHE_EXT);
+        }
+        return null;
+    }
+
     public static long storeThreadFile(Context context, String boardName, long threadNo, BufferedInputStream stream) throws IOException {
         File threadFile = getThreadFile(context, boardName, threadNo);
         BufferedWriter writer = null;
@@ -292,20 +306,16 @@ public class ChanFileStorage {
             return;
         }
         threadCache.put(thread.board + "/" + thread.no, thread);
-        File boardDir = getBoardCacheDirectory(context, thread.board);
-        if (boardDir != null && (boardDir.exists() || boardDir.mkdirs())) {
-            File threadFile = new File(boardDir, "t_" + thread.no + CACHE_EXT);
-            try {
-                ObjectMapper mapper = BoardParserService.getJsonMapper();
-                mapper.writeValue(threadFile, thread);
-            } finally {
-            }
+        File threadFile = getThreadDataFile(context, thread.board, thread.no);
+        if (threadFile != null) {
+            ObjectMapper mapper = BoardParserService.getJsonMapper();
+            mapper.writeValue(threadFile, thread);
             updateBoardThread(context, thread);
             updateWatchedThread(context, thread);
             if (DEBUG)
                 Log.i(TAG, "Stored " + thread.posts.length + " posts for thread '" + thread.board + FILE_SEP + thread.no + "'");
         } else {
-            Log.e(TAG, "Cannot create board cache folder. " + (boardDir == null ? "null" : boardDir.getAbsolutePath()));
+            Log.e(TAG, "Cannot create board cache folder for " + thread.board + FILE_SEP + thread.no);
         }
     }
 
@@ -478,8 +488,8 @@ public class ChanFileStorage {
         }
         File threadFile = null;
         try {
-            threadFile = new File(getBoardCacheDirectory(context, boardCode), "t_" + threadNo + CACHE_EXT);
-            if (!threadFile.exists()) {
+            threadFile = getThreadDataFile(context, boardCode, threadNo);
+            if (threadFile == null || !threadFile.exists()) {
                 if (DEBUG) Log.d(TAG, "Thread '" + boardCode + FILE_SEP + threadNo + "' doesn't exist.");
                 return getThreadFromBoard(context, boardCode, threadNo);
             }
