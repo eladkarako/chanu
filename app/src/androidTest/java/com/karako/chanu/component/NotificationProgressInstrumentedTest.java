@@ -3,6 +3,7 @@ package com.karako.chanu.component;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import android.app.NotificationManager;
 import android.content.Context;
 import android.preference.PreferenceManager;
 
@@ -12,6 +13,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import com.karako.chanu.activity.SettingsActivity;
 import com.karako.chanu.service.ThreadImageDownloadService;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -37,6 +39,14 @@ public class NotificationProgressInstrumentedTest {
                 .edit()
                 .putBoolean(SettingsActivity.PREF_NOTIFICATIONS, true)
                 .commit();
+    }
+
+    @After
+    public void tearDown() {
+        NotificationManager manager =
+                (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        manager.cancel(NOTIFICATION_ID);
+        manager.cancel(STOPPED_NOTIFICATION_ID);
     }
 
     @Test
